@@ -82,8 +82,10 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 // SỬA LINK Ở ĐÂY: thay "#" bằng link thật của bạn
 var LINKS=[
  {t:"NHẬN CODE UMO CLOUD",d:"Thông tin và hướng dẫn tham gia",u:"https://t.me/+iVkOw0386wo4MTZl",main:true},
- {t:"ĐẶT ĐƠN NHANH",d:"Điền form, gửi đơn qua TikTok",u:"#datdon"},
+ {t:"ĐẶT ĐƠN NHANH",d:"Điền form, gửi đơn qua Messenger",u:"#datdon"},
  {t:"THANH TOÁN QR",d:"Quét mã để chuyển khoản",u:"#qr"},
+ {t:"NHẮN TIN HỖ TRỢ",d:"Chat Messenger để được tư vấn",u:"https://m.me/manhlux.official"},
+ {t:"FANPAGE FACEBOOK",d:"Theo dõi tin tức và feedback",u:"https://www.facebook.com/manhlux.official"},
  
  
  {t:"CHECK UY TÍN",d:"Xem feedback và đơn hàng trên TikTok",u:"https://www.tiktok.com/@manhlux.official"}
@@ -118,11 +120,11 @@ of.addEventListener("submit",function(e){
  function show(ok){
   res.innerHTML="";
   var m=document.createElement("div");
-  m.textContent="Đơn đã sẵn sàng! Bấm SAO CHÉP ĐƠN, rồi mở TikTok và nhắn đơn này cho bên mình để được xử lý.";
+  m.textContent="Đơn đã sẵn sàng! Bấm MỞ MESSENGER, đơn sẽ điền sẵn trong khung chat, bạn chỉ cần bấm Gửi. Nếu khung chat trống thì bấm SAO CHÉP ĐƠN rồi dán vào.";
   var pre=document.createElement("pre");pre.textContent=txt;
   var b=document.createElement("button");b.type="button";b.textContent="SAO CHÉP ĐƠN";
   b.onclick=function(){try{navigator.clipboard.writeText(txt);b.textContent="ĐÃ SAO CHÉP ✓"}catch(x){}};
-  res.appendChild(m);res.appendChild(pre);res.appendChild(b);var t=document.createElement("a");t.href="https://www.tiktok.com/@manhlux.official";t.target="_blank";t.rel="noopener";t.textContent="MỞ TIKTOK ĐỂ GỬI ĐƠN";t.style.cssText="display:block;margin-top:10px;padding:12px;border:1px solid var(--gold);border-radius:12px;color:var(--gold2);text-decoration:none;text-align:center;font-weight:700;font-size:13px;letter-spacing:1px";res.appendChild(t);
+  res.appendChild(m);res.appendChild(pre);res.appendChild(b);var t=document.createElement("a");t.href="https://m.me/manhlux.official?text="+encodeURIComponent(txt);t.target="_blank";t.rel="noopener";t.textContent="MỞ MESSENGER ĐỂ GỬI ĐƠN";t.style.cssText="display:block;margin-top:10px;padding:12px;border:1px solid var(--gold);border-radius:12px;color:var(--gold2);text-decoration:none;text-align:center;font-weight:700;font-size:13px;letter-spacing:1px";res.appendChild(t);
  }
  show(true);
 });
@@ -131,7 +133,7 @@ var QRIMG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXgAAAF4CAAAAAB79r16AAA
 function openQR(){
  ov.innerHTML="";
  var c=document.createElement("div");c.className="qc";
- c.innerHTML='<h3>THANH TOÁN QR</h3><img class="qrimg" alt="QR chuyển khoản"><div class="nm">KHONG MINH DUC MANH</div><div class="ac">TPBank · 75557888999</div><button type="button" id="cp">SAO CHÉP SỐ TÀI KHOẢN</button><p class="nt">Mở app ngân hàng, quét mã và kiểm tra đúng tên người nhận trước khi chuyển. Chuyển xong nhắn TikTok kèm ảnh biên lai để được xử lý.</p>';
+ c.innerHTML='<h3>THANH TOÁN QR</h3><img class="qrimg" alt="QR chuyển khoản"><div class="nm">KHONG MINH DUC MANH</div><div class="ac">TPBank · 75557888999</div><button type="button" id="cp">SAO CHÉP SỐ TÀI KHOẢN</button><p class="nt">Mở app ngân hàng, quét mã và kiểm tra đúng tên người nhận trước khi chuyển. Chuyển xong nhắn Messenger kèm ảnh biên lai để được xử lý.</p>';
  c.querySelector("img").src=QRIMG;
  ov.appendChild(c);
  c.querySelector("#cp").onclick=function(){try{navigator.clipboard.writeText("75557888999");this.textContent="ĐÃ SAO CHÉP ✓"}catch(x){}};
