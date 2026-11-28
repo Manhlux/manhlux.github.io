@@ -51,6 +51,15 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .qc .ac{margin:4px 0 14px;font-size:14px;color:var(--muted)}
 .qc button{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#031024;font-weight:800;font-size:13px;letter-spacing:1px;cursor:pointer}
 .qc .nt{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.form label.ck{display:flex;gap:10px;align-items:flex-start;color:var(--text);font-size:13px}
+.form label.ck input{width:auto;margin:3px 0 0}
+.form .mc{background:#050a14;border:1px dashed var(--gold);border-radius:10px;padding:11px 12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.form .mc b{display:block;margin-top:4px;font-size:18px;letter-spacing:2px;color:var(--gold2)}
+.form .alt{background:transparent;border:1px solid var(--gold);color:var(--gold2);margin-bottom:12px;padding:12px;font-size:13px}
+.faq{text-align:left}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:13.5px;letter-spacing:.3px}
+.faq p{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -68,13 +77,35 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
     <label>Chi tiết gói / số lượng
       <textarea name="chi_tiet" rows="3" required placeholder="VD: Robux VNG 100.000đ, hoặc Cày Level 1-700"></textarea></label>
     <label>Thanh toán
-      <select name="thanh_toan"><option>Chuyển khoản</option><option>Thẻ cào</option></select></label>
+      <select name="thanh_toan" id="tt"><option>Chuyển khoản</option><option>Thẻ cào</option></select></label>
+    <div id="pb">
+      <div class="mc">Mã đơn (ghi vào nội dung chuyển khoản)<b id="mdon">ML00000</b></div>
+      <button type="button" class="alt" id="openqr">XEM MÃ QR CHUYỂN KHOẢN</button>
+      <label>Số tiền đã chuyển (đồng)<input name="so_tien" inputmode="numeric" placeholder="VD: 50000"></label>
+      <label>Giờ chuyển hoặc 4 số cuối mã giao dịch (không bắt buộc)<input name="gio_chuyen"></label>
+      <label class="ck"><input type="checkbox" name="da_chuyen" value="Có"> Tôi đã chuyển khoản đúng số tiền và nội dung mã đơn ở trên</label>
+      <p class="warn">Chuyển xong, bạn gửi ảnh biên lai kèm mã đơn qua Messenger hoặc TikTok để được xử lý nhanh nhất.</p>
+    </div>
+    <div id="pc" style="display:none">
+      <label>Loại thẻ<select name="nha_mang"><option>Viettel</option><option>Mobifone</option><option>Vinaphone</option><option>Garena</option></select></label>
+      <label>Mệnh giá<select name="menh_gia"><option>20.000đ</option><option>40.000đ</option><option>50.000đ</option><option>60.000đ</option><option>70.000đ</option><option>90.000đ</option><option>100.000đ</option><option>120.000đ</option><option>150.000đ</option><option>200.000đ</option><option>300.000đ</option><option>400.000đ</option><option>500.000đ</option><option>600.000đ</option></select></label>
+      <label>Mã thẻ<input name="ma_the" inputmode="numeric" autocomplete="off"></label>
+      <label>Số seri<input name="so_seri" inputmode="numeric" autocomplete="off"></label>
+      <p class="warn">Chọn đúng nhà mạng và mệnh giá. Không nhận mệnh giá lẻ hoặc thẻ đã dùng. Mã thẻ chỉ gửi cho shop, không hiện lại trên trang.</p>
+    </div>
     <label>Cách liên hệ lại (TikTok / Zalo / Discord + tên hoặc ID)
       <input name="lien_he" required placeholder="VD: TikTok @tenban"></label>
     <p class="warn">Không nhập mật khẩu hay mã OTP vào form. Nếu cần thông tin đăng nhập, bên mình sẽ nhắn riêng để hướng dẫn.</p>
-    <button type="submit">TẠO ĐƠN</button>
+    <button type="submit">GỬI ĐƠN</button>
     <div id="res"></div>
   </form>
+  <div class="sec">HỖ TRỢ &amp; LƯU Ý</div>
+  <div class="faq">
+    <details><summary>Shop nhận thanh toán thế nào?</summary><p>Chỉ nhận chuyển khoản và thẻ cào. Thẻ cào chỉ nhận các mệnh giá chẵn theo bảng giá, không nhận mệnh giá lẻ.</p></details>
+    <details><summary>Cày thuê game cần lưu ý gì?</summary><p>Trong lúc đang thuê, bạn không đăng nhập vào tài khoản. Nếu vào tài khoản trong thời gian thuê thì không hoàn tiền. Shop sẽ nhắn riêng để hướng dẫn, bạn không nhập mật khẩu vào form đặt đơn.</p></details>
+    <details><summary>Mua Robux có hoàn tiền không?</summary><p>Không hỗ trợ hoàn tiền sau khi đã nạp, nên bạn kiểm tra kỹ thông tin trước khi giao dịch. Giá có thể thay đổi theo thời điểm.</p></details>
+    <details><summary>Cần hỗ trợ thì liên hệ ở đâu?</summary><p>Bạn nhắn qua Telegram, TikTok hoặc Messenger ở các nút phía trên. Khi nhắn, nhớ gửi kèm mã đơn để được xử lý nhanh hơn.</p></details>
+  </div>
   <footer>MANH LUX SERVICE © 2026</footer>
 </div>
 <div class="ov" id="ov"></div><button class="x" id="x">ĐÓNG ✕</button>
@@ -82,9 +113,11 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 // SỬA LINK Ở ĐÂY: thay "#" bằng link thật của bạn
 var LINKS=[
  {t:"NHẬN CODE UMO CLOUD",d:"Thông tin và hướng dẫn tham gia",u:"https://t.me/+iVkOw0386wo4MTZl",main:true},
- {t:"ĐẶT ĐƠN NHANH",d:"Điền form, gửi đơn qua Messenger",u:"#datdon"},
+ {t:"ĐẶT ĐƠN NHANH",d:"Điền form, gửi đơn qua TikTok hoặc Messenger",u:"#datdon"},
  {t:"THANH TOÁN QR",d:"Quét mã để chuyển khoản",u:"#qr"},
  {t:"NHẮN TIN HỖ TRỢ",d:"Chat Messenger để được tư vấn",u:"https://m.me/manhlux.official"},
+ {t:"HỖ TRỢ TELEGRAM",d:"Nhắn trực tiếp @manhlux",u:"https://t.me/manhlux"},
+ {t:"NHẮN TIN TIKTOK",d:"Nhắn trực tiếp qua TikTok MANH LUX",u:"https://www.tiktok.com/@manhlux.official"},
  {t:"FANPAGE FACEBOOK",d:"Theo dõi tin tức và feedback",u:"https://www.facebook.com/manhlux.official"},
  
  
@@ -113,27 +146,37 @@ xb.onclick=closeOv;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeOv()});
 
 var of=document.getElementById("of"),res=document.getElementById("res");
+function nc(){return "ML"+Math.random().toString(36).slice(2,7).toUpperCase()}
+var tt=document.getElementById("tt"),pb=document.getElementById("pb"),pc=document.getElementById("pc"),md=document.getElementById("mdon"),code=nc();
+md.textContent=code;
+function upd(){var b=tt.value=="Chuyển khoản";pb.style.display=b?"":"none";pc.style.display=b?"none":"";
+ [["so_tien",b],["da_chuyen",b],["ma_the",!b],["so_seri",!b]].forEach(function(x){of.elements[x[0]].required=x[1]})}
+tt.onchange=upd;upd();
+document.getElementById("openqr").onclick=function(){openQR()};
 of.addEventListener("submit",function(e){
  e.preventDefault();
  var fd=new FormData(of);
- var txt="ĐƠN HÀNG MANH LUX\nDịch vụ: "+fd.get("dich_vu")+"\nChi tiết: "+fd.get("chi_tiet")+"\nThanh toán: "+fd.get("thanh_toan")+"\nLiên hệ: "+fd.get("lien_he");
+ var b=fd.get("thanh_toan")=="Chuyển khoản";
+ var txt="ĐƠN HÀNG MANH LUX\nMã đơn: "+code+"\nDịch vụ: "+fd.get("dich_vu")+"\nChi tiết: "+fd.get("chi_tiet")+"\nThanh toán: "+fd.get("thanh_toan")+(b?" (đã chuyển "+fd.get("so_tien")+"đ, nội dung "+code+")":" ("+fd.get("nha_mang")+" "+fd.get("menh_gia")+", thông tin thẻ đã gửi qua web)")+"\nLiên hệ: "+fd.get("lien_he");
  function show(ok){
   res.innerHTML="";
   var m=document.createElement("div");
-  m.textContent="Đơn đã sẵn sàng! Bấm MỞ MESSENGER, đơn sẽ điền sẵn trong khung chat, bạn chỉ cần bấm Gửi. Nếu khung chat trống thì bấm SAO CHÉP ĐƠN rồi dán vào.";
+  m.textContent=ok?"Đã gửi đơn cho shop! Bên mình sẽ liên hệ lại qua cách bạn để lại. Nếu bạn chuyển khoản, hãy gửi ảnh biên lai kèm mã đơn qua Messenger hoặc TikTok bên dưới để được xử lý nhanh.":"Chưa gửi tự động được. Bấm MỞ MESSENGER (đơn điền sẵn) hoặc SAO CHÉP ĐƠN rồi gửi qua TikTok nhé.";
   var pre=document.createElement("pre");pre.textContent=txt;
   var b=document.createElement("button");b.type="button";b.textContent="SAO CHÉP ĐƠN";
   b.onclick=function(){try{navigator.clipboard.writeText(txt);b.textContent="ĐÃ SAO CHÉP ✓"}catch(x){}};
-  res.appendChild(m);res.appendChild(pre);res.appendChild(b);var t=document.createElement("a");t.href="https://m.me/manhlux.official?text="+encodeURIComponent(txt);t.target="_blank";t.rel="noopener";t.textContent="MỞ MESSENGER ĐỂ GỬI ĐƠN";t.style.cssText="display:block;margin-top:10px;padding:12px;border:1px solid var(--gold);border-radius:12px;color:var(--gold2);text-decoration:none;text-align:center;font-weight:700;font-size:13px;letter-spacing:1px";res.appendChild(t);
+  res.appendChild(m);res.appendChild(pre);res.appendChild(b);var t=document.createElement("a");t.href="https://m.me/manhlux.official?text="+encodeURIComponent(txt);t.target="_blank";t.rel="noopener";t.textContent="MỞ MESSENGER ĐỂ GỬI ĐƠN";t.style.cssText="display:block;margin-top:10px;padding:12px;border:1px solid var(--gold);border-radius:12px;color:var(--gold2);text-decoration:none;text-align:center;font-weight:700;font-size:13px;letter-spacing:1px";res.appendChild(t);var k=document.createElement("a");k.href="https://www.tiktok.com/@manhlux.official";k.target="_blank";k.rel="noopener";k.textContent="HOẶC NHẮN QUA TIKTOK (DÁN ĐƠN ĐÃ SAO CHÉP)";k.style.cssText="display:block;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;text-align:center;font-weight:700;font-size:12.5px;letter-spacing:.5px";res.appendChild(k);
  }
- show(true);
+ var sb=of.querySelector("button[type=submit]");sb.disabled=true;sb.textContent="ĐANG GỬI...";
+ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({access_key:"26d2e791-6237-45e0-9b1e-a2ec6ec21930",subject:"Đơn hàng mới "+code+" - MANH LUX",from_name:"Website MANH LUX",dich_vu:fd.get("dich_vu"),chi_tiet:fd.get("chi_tiet"),thanh_toan:fd.get("thanh_toan"),lien_he:fd.get("lien_he"),ma_don:code,nha_mang:fd.get("nha_mang"),menh_gia:fd.get("menh_gia"),ma_the:fd.get("ma_the"),so_seri:fd.get("so_seri"),so_tien:fd.get("so_tien"),gio_chuyen:fd.get("gio_chuyen"),da_chuyen:fd.get("da_chuyen")?"Có":"Không"})})
+  .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;show(true);of.reset();code=nc();md.textContent=code;upd()}).catch(function(){show(false)}).then(function(){sb.disabled=false;sb.textContent="GỬI ĐƠN"});
 });
 
 var QRIMG="data:image/png;base64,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";
 function openQR(){
  ov.innerHTML="";
  var c=document.createElement("div");c.className="qc";
- c.innerHTML='<h3>THANH TOÁN QR</h3><img class="qrimg" alt="QR chuyển khoản"><div class="nm">KHONG MINH DUC MANH</div><div class="ac">TPBank · 75557888999</div><button type="button" id="cp">SAO CHÉP SỐ TÀI KHOẢN</button><p class="nt">Mở app ngân hàng, quét mã và kiểm tra đúng tên người nhận trước khi chuyển. Chuyển xong nhắn Messenger kèm ảnh biên lai để được xử lý.</p>';
+ c.innerHTML='<h3>THANH TOÁN QR</h3><img class="qrimg" alt="QR chuyển khoản"><div class="nm">KHONG MINH DUC MANH</div><div class="ac">TPBank · 75557888999</div><button type="button" id="cp">SAO CHÉP SỐ TÀI KHOẢN</button><p class="nt">Mở app ngân hàng, quét mã, kiểm tra đúng tên người nhận và ghi nội dung chuyển khoản là mã đơn trong form (nếu có) trước khi chuyển. Chuyển xong nhắn TikTok hoặc Messenger kèm ảnh biên lai để được xử lý.</p>';
  c.querySelector("img").src=QRIMG;
  ov.appendChild(c);
  c.querySelector("#cp").onclick=function(){try{navigator.clipboard.writeText("75557888999");this.textContent="ĐÃ SAO CHÉP ✓"}catch(x){}};
