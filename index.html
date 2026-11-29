@@ -60,6 +60,34 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:700;font-size:13.5px;letter-spacing:.3px}
 .faq p{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+.form .pls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.form .pl{background:#050a14;border:1px solid var(--line);color:var(--text);padding:12px 8px;border-radius:12px;font-weight:400;letter-spacing:0;font-size:inherit}
+.form .pl b{display:block;font-size:15px;letter-spacing:1px}
+.form .pl i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
+.form .pl.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#0a1d3a}
+.form .stk{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:16px;line-height:1.5}
+.form .qrow,.form .tot{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.form .qb{display:flex;align-items:center;gap:6px}
+.form .qb button{width:42px;height:42px;padding:0;border-radius:10px;border:1px solid var(--gold);background:#050a14;color:var(--gold2);font-size:22px;font-weight:700;letter-spacing:0}
+.form .qb b{min-width:46px;text-align:center;font-size:18px;color:var(--text)}
+.form .tot b{font-size:21px;color:var(--gold2)}
+#uerr{margin-top:10px;font-size:13px;color:#ff8a8a;line-height:1.5}
+.upc{background:#050a14;border:1px solid var(--gold);border-radius:14px;padding:16px;text-align:center}
+.upc h3{margin:0 0 4px;font-size:15px;letter-spacing:2px;color:var(--gold2)}
+.upc .usum{font-size:13px;color:var(--muted);margin-bottom:12px}
+.upc .qri{width:250px;max-width:100%;background:#fff;border-radius:12px;display:block;margin:0 auto 12px}
+.upc .ur{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.upc .ur b{display:block;font-size:16px;letter-spacing:1px;color:var(--text);margin-top:2px}
+.form .upc .cpb{width:auto;flex:none;padding:8px 11px;font-size:11.5px;letter-spacing:.4px;border-radius:9px;background:transparent;border:1px solid var(--gold);color:var(--gold2)}
+.upc .ubk{font-size:12px;color:var(--muted);margin:2px 0 10px;line-height:1.5}
+.upc .ust{margin:12px 0;font-size:13.5px;line-height:1.55}
+.upc pre{white-space:pre-wrap;word-break:break-all;text-align:left;background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:12px;font:inherit;font-size:14px;letter-spacing:.5px;margin:10px 0}
+.upc .unt{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0}
+.form .upc .gb{margin-bottom:10px}
+.form .upc .gb.alt2{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:12px;font-size:13px}
+.upc a.sp{display:block;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.5px}
+.form .upc .nb{margin-top:10px;background:transparent;border:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:8px;font-weight:400;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -74,6 +102,24 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
   <form id="of" name="order" class="form">
     <label>Dịch vụ
       <select name="dich_vu" required><option>Umo Cloud (code)</option><option>Cày thuê Blox Fruits</option><option>Cày thuê Steal an Egg</option><option>Robux Quốc tế</option><option>Robux VNG</option><option>Dịch vụ khác</option></select></label>
+    <div id="umo" style="display:none">
+      <div id="uchoose">
+        <div class="pls">
+          <button type="button" class="pl on" data-p="neo"><b>NEO</b><i>10.000đ / code</i></button>
+          <button type="button" class="pl" data-p="ultra"><b>ULTRA</b><i>10.000đ / code</i></button>
+        </div>
+        <p class="stk" id="ustock"></p>
+        <div class="qrow"><span>Số lượng</span><div class="qb"><button type="button" id="qm" aria-label="Giảm">−</button><b id="qn">1</b><button type="button" id="qp" aria-label="Tăng">+</button></div></div>
+        <div class="tot"><span>Thành tiền</span><b id="utot">10.000đ</b></div>
+        <label>Cách liên hệ lại (TikTok / Zalo / Discord, không bắt buộc)
+          <input id="ucontact" maxlength="200" autocomplete="off" placeholder="VD: TikTok @tenban"></label>
+        <button type="button" id="ubuy">TẠO ĐƠN &amp; HIỆN MÃ QR</button>
+        <p class="warn" style="margin-top:12px">Chuyển khoản xong, hệ thống tự nhận tiền và hiện code ngay tại đây. Không cần gửi biên lai.</p>
+        <div id="uerr"></div>
+      </div>
+      <div id="upay"></div>
+    </div>
+    <div id="gen">
     <label>Chi tiết gói / số lượng
       <textarea name="chi_tiet" rows="3" required placeholder="VD: Robux VNG 100.000đ, hoặc Cày Level 1-700"></textarea></label>
     <label>Thanh toán
@@ -97,11 +143,13 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
       <input name="lien_he" required placeholder="VD: TikTok @tenban"></label>
     <p class="warn">Không nhập mật khẩu hay mã OTP vào form. Nếu cần thông tin đăng nhập, bên mình sẽ nhắn riêng để hướng dẫn.</p>
     <button type="submit">GỬI ĐƠN</button>
+    </div>
     <div id="res"></div>
   </form>
   <div class="sec">HỖ TRỢ &amp; LƯU Ý</div>
   <div class="faq">
     <details><summary>Shop nhận thanh toán thế nào?</summary><p>Chỉ nhận chuyển khoản và thẻ cào. Thẻ cào chỉ nhận các mệnh giá chẵn theo bảng giá, không nhận mệnh giá lẻ.</p></details>
+    <details><summary>Code Umo Cloud giao như thế nào?</summary><p>Chọn Neo hoặc Ultra, chọn số lượng rồi quét mã QR. Khi tiền về, hệ thống tự động giao code ngay trên trang này, không cần gửi biên lai. Mỗi code chỉ giao cho một đơn. Shop không đổi code qua nút bấm; nếu code không dùng được, bạn gửi ảnh kiểm tra kèm mã đơn qua nút liên hệ hỗ trợ để shop xử lý.</p></details>
     <details><summary>Cày thuê game cần lưu ý gì?</summary><p>Trong lúc đang thuê, bạn không đăng nhập vào tài khoản. Nếu vào tài khoản trong thời gian thuê thì không hoàn tiền. Shop sẽ nhắn riêng để hướng dẫn, bạn không nhập mật khẩu vào form đặt đơn.</p></details>
     <details><summary>Mua Robux có hoàn tiền không?</summary><p>Không hỗ trợ hoàn tiền sau khi đã nạp, nên bạn kiểm tra kỹ thông tin trước khi giao dịch. Giá có thể thay đổi theo thời điểm.</p></details>
     <details><summary>Cần hỗ trợ thì liên hệ ở đâu?</summary><p>Bạn nhắn qua Telegram, TikTok hoặc Messenger ở các nút phía trên. Khi nhắn, nhớ gửi kèm mã đơn để được xử lý nhanh hơn.</p></details>
@@ -182,6 +230,154 @@ function openQR(){
  c.querySelector("#cp").onclick=function(){try{navigator.clipboard.writeText("75557888999");this.textContent="ĐÃ SAO CHÉP ✓"}catch(x){}};
  ov.classList.add("on");ov.scrollTop=0;document.body.style.overflow="hidden";
 }
+</script>
+<script>
+(function(){
+/* ====== CẤU HÌNH: điền 2 dòng này sau khi tạo dự án Supabase ====== */
+var SB_URL="https://vljtfvukylwsoxkwfpvo.supabase.co";
+var SB_KEY="sb_publishable_QcD_eymXtMtD_kXUbZH_dA_op5lDAv4";
+/* ================================================================== */
+var ACC="75557888999",BANK="TPBank",MSG="https://m.me/manhlux.official";
+var OK=SB_URL.indexOf("YOUR-")<0&&SB_KEY.indexOf("YOUR-")<0;
+var form=document.getElementById("of"),sel=form.elements["dich_vu"],umo=document.getElementById("umo"),gen=document.getElementById("gen"),
+ choose=document.getElementById("uchoose"),pay=document.getElementById("upay"),err=document.getElementById("uerr"),
+ stockEl=document.getElementById("ustock"),qn=document.getElementById("qn"),tot=document.getElementById("utot"),
+ buy=document.getElementById("ubuy"),contact=document.getElementById("ucontact");
+var PRICE={neo:10000,ultra:10000},plan="neo",qty=1,stock=null,cur=null,timer=null,t0=0,ui={};
+
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"đ"}
+function isU(){return /^Umo/.test(sel.value)}
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function cp(text,b){try{navigator.clipboard.writeText(text);var o=b.textContent;b.textContent="ĐÃ SAO CHÉP ✓";setTimeout(function(){b.textContent=o},1800)}catch(x){}}
+function rpc(n,a){
+ return fetch(SB_URL+"/rest/v1/rpc/"+n,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||"Lỗi");return j})});
+}
+function save(){try{localStorage.setItem("ml_order",JSON.stringify(cur))}catch(e){}}
+function unsave(){try{localStorage.removeItem("ml_order")}catch(e){}}
+
+/* ---- chế độ hiển thị: Umo Cloud (tự động) hay các dịch vụ khác (form cũ) ---- */
+function mode(){
+ var u=isU();umo.style.display=u?"":"none";gen.style.display=u?"none":"";
+ Array.prototype.forEach.call(gen.querySelectorAll("input,select,textarea,button"),function(e){e.disabled=u});
+ if(!u&&typeof upd=="function")upd();
+}
+sel.addEventListener("change",mode);
+/* chặn form cũ tự gửi khi đang ở chế độ Umo (vd bấm Enter) */
+form.addEventListener("submit",function(e){if(isU()){e.preventDefault();e.stopImmediatePropagation()}},true);
+contact.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();buy.click()}});
+
+/* ---- chọn gói / số lượng ---- */
+function render(){
+ qn.textContent=qty;tot.textContent=money((PRICE[plan]||0)*qty);
+ Array.prototype.forEach.call(document.querySelectorAll(".pl"),function(b){
+  var p=b.getAttribute("data-p");b.classList.toggle("on",p==plan);b.querySelector("i").textContent=money(PRICE[p]||0)+" / code"});
+ if(stock){var n=Number(stock[plan]||0);
+  stockEl.textContent=n>=qty?"Còn "+n+" code":(n>0?"Kho còn "+n+" code, chưa đủ số lượng này. Bạn vẫn đặt được, code tự giao ngay khi shop bổ sung.":"Tạm hết hàng. Bạn vẫn đặt được, code tự giao ngay khi shop bổ sung.")}
+}
+Array.prototype.forEach.call(document.querySelectorAll(".pl"),function(b){b.onclick=function(){plan=b.getAttribute("data-p");render()}});
+document.getElementById("qm").onclick=function(){if(qty>1){qty--;render()}};
+document.getElementById("qp").onclick=function(){if(qty<50){qty++;render()}};
+render();
+if(OK)rpc("get_stock").then(function(s){stock=s;if(s&&s.price)PRICE=s.price;render()}).catch(function(){});
+
+/* ---- tạo đơn ---- */
+buy.onclick=function(){
+ err.textContent="";
+ if(!OK){err.textContent="Trang chưa kết nối kho code. Bạn nhắn shop để được hỗ trợ nhé.";return}
+ buy.disabled=true;buy.textContent="ĐANG TẠO ĐƠN...";
+ rpc("create_order",{p_plan:plan,p_qty:qty,p_contact:contact.value.trim()||null}).then(function(r){
+  cur={c:r.order_code,s:r.secret};save();t0=Date.now();
+  var d={found:true,order_code:r.order_code,plan:r.plan,qty:r.qty,amount:r.amount,paid_amount:0,status:"pending",codes:[]};
+  showPay(d);apply(d,false);loop();
+ }).catch(function(){err.textContent="Chưa tạo được đơn, bạn thử lại sau ít phút hoặc nhắn shop nhé."})
+ .then(function(){buy.disabled=false;buy.textContent="TẠO ĐƠN & HIỆN MÃ QR"});
+};
+
+/* ---- khung thanh toán ---- */
+function qrUrl(amount,code){return "https://qr.sepay.vn/img?acc="+ACC+"&bank="+BANK+"&amount="+amount+"&des="+encodeURIComponent(code)+"&template=compact"}
+function row(label,val,copyText){
+ var r=mk("div","ur"),l=mk("div","",label),b=mk("b","",val);l.appendChild(b);r.appendChild(l);
+ var c=mk("button","cpb","SAO CHÉP");c.type="button";c.onclick=function(){cp(copyText(),c)};r.appendChild(c);
+ return {row:r,val:b};
+}
+function showPay(d){
+ choose.style.display="none";pay.innerHTML="";ui={};
+ var b=mk("div","upc");
+ b.appendChild(mk("h3","","ĐƠN "+d.order_code));
+ b.appendChild(mk("div","usum",String(d.plan).toUpperCase()+" × "+d.qty+" code"));
+ ui.info=mk("div");
+ ui.qr=mk("img","qri");ui.qr.alt="QR chuyển khoản";ui.info.appendChild(ui.qr);
+ var a=row("Số tiền","",function(){return String(ui.need||d.amount)});ui.amt=a.val;ui.info.appendChild(a.row);
+ var c=row("Nội dung chuyển khoản",d.order_code,function(){return d.order_code});ui.info.appendChild(c.row);
+ ui.info.appendChild(mk("div","ubk","TPBank · "+ACC+" · KHONG MINH DUC MANH"));
+ ui.info.appendChild(mk("div","unt","Quét mã, giữ nguyên số tiền và nội dung chuyển khoản để hệ thống nhận diện đơn."));
+ b.appendChild(ui.info);
+ ui.st=mk("div","ust","");b.appendChild(ui.st);
+ ui.codes=mk("pre");ui.codes.style.display="none";b.appendChild(ui.codes);
+ ui.copyAll=mk("button","gb","SAO CHÉP TẤT CẢ CODE");ui.copyAll.type="button";ui.copyAll.style.display="none";
+ ui.copyAll.onclick=function(){cp(ui.codes.textContent,ui.copyAll)};b.appendChild(ui.copyAll);
+ ui.check=mk("button","gb","TÔI ĐÃ THANH TOÁN");ui.check.type="button";
+ ui.check.onclick=function(){ui.check.disabled=true;ui.st.textContent="Đang kiểm tra...";poll(true).then(function(){ui.check.disabled=false})};
+ b.appendChild(ui.check);
+ ui.note=mk("div","unt","");b.appendChild(ui.note);
+ var s1=mk("a","sp","LIÊN HỆ HỖ TRỢ (GỬI KÈM MÃ ĐƠN)");s1.href=MSG+"?text="+encodeURIComponent("Mình cần hỗ trợ đơn "+d.order_code);s1.target="_blank";s1.rel="noopener";b.appendChild(s1);
+ var nb=mk("button","nb","Tạo đơn mới");nb.type="button";
+ nb.onclick=function(){
+  if(ui.done||confirm("Tạo đơn mới? Nếu bạn đã chuyển khoản cho đơn "+d.order_code+", hãy lưu lại mã đơn này để được hỗ trợ.")){
+   stop();unsave();cur=null;pay.innerHTML="";choose.style.display="";err.textContent=""}};
+ b.appendChild(nb);
+ pay.appendChild(b);
+}
+function apply(d,manual){
+ if(!d||d._err||!ui.st)return;
+ if(!d.found){ui.st.textContent="Không tìm thấy đơn này. Bấm \"Tạo đơn mới\" để đặt lại.";ui.check.style.display="none";stop();return}
+ var need=d.amount-d.paid_amount;if(need<=0)need=d.amount;
+ if(ui.need!==need){ui.need=need;ui.amt.textContent=money(need);ui.qr.src=qrUrl(need,d.order_code)}
+ if(d.status=="delivered"){
+  ui.done=true;ui.info.style.display="none";ui.check.style.display="none";
+  ui.st.textContent="✅ Thanh toán thành công! Code của bạn:";
+  ui.codes.textContent=d.codes.join("\n");ui.codes.style.display="";ui.copyAll.style.display="";
+  ui.note.textContent="Hãy lưu lại code. Nếu code không dùng được, gửi ảnh kiểm tra kèm mã đơn "+d.order_code+" qua nút liên hệ hỗ trợ bên dưới.";
+  stop();
+ }else if(d.status=="waiting_stock"){
+  ui.info.style.display="none";ui.check.style.display="none";
+  ui.st.textContent="✅ Đã nhận tiền. Kho tạm hết code, shop sẽ bổ sung và code tự hiện tại đây. Bạn có thể đóng trang, mở lại sau trên cùng trình duyệt.";
+ }else if(d.status=="underpaid"){
+  ui.st.textContent="Đã nhận "+money(d.paid_amount)+" / cần "+money(d.amount)+". Hãy chuyển bù "+money(need)+" với cùng nội dung, hoặc liên hệ hỗ trợ kèm mã đơn.";
+ }else{
+  ui.st.textContent=manual?"Chưa thấy tiền về. Ngân hàng đôi khi chậm vài giây, trang vẫn tự kiểm tra tiếp.":"⏳ Đang chờ tiền về... trang tự kiểm tra, bạn không cần tải lại.";
+ }
+}
+function stop(){clearTimeout(timer);timer=null}
+function poll(manual){
+ if(!cur)return Promise.resolve();
+ return rpc("get_order",{p_order_code:cur.c,p_secret:cur.s}).then(function(d){apply(d,manual);return d})
+ .catch(function(){if(manual&&ui.st)ui.st.textContent="Chưa kiểm tra được, bạn kiểm tra mạng rồi thử lại nhé.";return {_err:1}});
+}
+function loop(){
+ stop();
+ poll(false).then(function(d){
+  if(d&&(d._err||(d.found&&d.status!="delivered"))){
+   var w=(d.status=="waiting_stock")?20000:(Date.now()-t0<600000?4000:15000);
+   timer=setTimeout(loop,w);
+  }
+ });
+}
+
+/* ---- mở lại trang vẫn thấy đơn đang làm dở ---- */
+try{
+ var sv=JSON.parse(localStorage.getItem("ml_order")||"null");
+ if(OK&&sv&&sv.c&&sv.s){
+  cur=sv;t0=Date.now();
+  rpc("get_order",{p_order_code:sv.c,p_secret:sv.s}).then(function(d){
+   if(d&&d.found){showPay(d);apply(d,false);if(d.status!="delivered")loop()}else{unsave();cur=null}
+  }).catch(function(){});
+ }
+}catch(e){}
+
+mode();
+})();
 </script>
 </body>
 </html>
