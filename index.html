@@ -2,14 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#f3f8ff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>manhlux</title>
 <style>
-:root{--bg:#050a14;--card:#0b1424;--gold:#2f8cff;--gold2:#7cc4ff;--text:#eaf3ff;--muted:#8aa0bd;--line:#17305a;
+:root{--bg:#f3f8ff;--card:#ffffff;--gold:#3d7be8;--gold2:#2a62c9;--text:#1b2540;--muted:#64748f;--line:#dbe6f6;--field:#f6f9ff;--soft:#e8f1ff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#0a2347 0%,var(--bg) 60%);color:var(--text);font-family:"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;justify-content:center}
+body{margin:0;background:radial-gradient(ellipse at top,#dcebff 0%,var(--bg) 55%,#ffffff 100%);color:var(--text);font-family:"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;justify-content:center}
 .wrap{width:100%;max-width:460px;padding:36px 20px 28px;text-align:center}
 .logo{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 28px rgba(47,140,255,.5);display:block;object-fit:cover}
 h1{margin:0;font-size:24px;letter-spacing:2px;color:var(--gold2)}
@@ -17,10 +18,10 @@ h1{margin:0;font-size:24px;letter-spacing:2px;color:var(--gold2)}
 .tag{margin:0 0 28px;font-size:13px;color:var(--muted)}
 a.btn{display:block;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:14px;text-align:left;transition:.2s}
 a.btn:hover,a.btn:active{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px rgba(47,140,255,.25)}
-a.btn.main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#031024;border:none}
+a.btn.main{background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff;border:none}
 .t{display:block;font-weight:700;font-size:15px;letter-spacing:.8px}
 .d{display:block;font-size:12.5px;margin-top:3px;color:var(--muted)}
-a.main .d{color:#0b2a55}
+a.main .d{color:rgba(255,255,255,.9)}
 footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .sec{margin:28px 0 12px;font-size:13px;letter-spacing:2px;color:var(--gold)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -30,30 +31,30 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .card b{display:block;padding:9px 6px 2px;font-size:12.5px;letter-spacing:.5px}
 .card i{display:block;padding:0 6px 9px;font-size:11.5px;font-style:normal;color:var(--muted)}
 .hint{margin:12px 0 0;font-size:12px;color:var(--muted)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;overflow:auto;z-index:99;padding:60px 0 24px;-webkit-overflow-scrolling:touch}
+.ov{position:fixed;inset:0;background:rgba(10,25,50,.84);display:none;overflow:auto;z-index:99;padding:60px 0 24px;-webkit-overflow-scrolling:touch}
 .ov.on{display:block}
 .ov img{display:block;margin:0 auto;width:100%;min-width:720px;max-width:960px}
-.x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:100;display:none;background:var(--gold);color:#031024;border:none;border-radius:20px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:100;display:none;background:var(--gold);color:#fff;border:none;border-radius:20px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
 .ov.on+.x{display:block}
 .form{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .form label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:12px;letter-spacing:.4px}
-.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#050a14;color:var(--text);font:inherit;font-size:14px}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:14px}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold)}
 .form .warn{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5}
-.form button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#031024;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer}
+.form button{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer}
 #res{margin-top:12px;font-size:13px;line-height:1.5}
-#res pre{white-space:pre-wrap;word-break:break-word;background:#050a14;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font:inherit;font-size:12.5px;margin:8px 0}
+#res pre{white-space:pre-wrap;word-break:break-word;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font:inherit;font-size:12.5px;margin:8px 0}
 #res button{padding:10px;font-size:13px}
 .qc{max-width:340px;margin:0 auto;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:20px 18px;text-align:center;box-shadow:0 0 30px rgba(47,140,255,.35);color:var(--text)}
 .qc h3{margin:0 0 12px;font-size:15px;letter-spacing:2px;color:var(--gold2)}
 .ov .qrimg{min-width:0;max-width:none;width:250px;border-radius:12px;background:#fff;margin:0 auto 14px}
 .qc .nm{font-weight:700;font-size:15px;letter-spacing:.5px}
 .qc .ac{margin:4px 0 14px;font-size:14px;color:var(--muted)}
-.qc button{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#031024;font-weight:800;font-size:13px;letter-spacing:1px;cursor:pointer}
+.qc button{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff;font-weight:800;font-size:13px;letter-spacing:1px;cursor:pointer}
 .qc .nt{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .form label.ck{display:flex;gap:10px;align-items:flex-start;color:var(--text);font-size:13px}
 .form label.ck input{width:auto;margin:3px 0 0}
-.form .mc{background:#050a14;border:1px dashed var(--gold);border-radius:10px;padding:11px 12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.form .mc{background:var(--field);border:1px dashed var(--gold);border-radius:10px;padding:11px 12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
 .form .mc b{display:block;margin-top:4px;font-size:18px;letter-spacing:2px;color:var(--gold2)}
 .form .alt{background:transparent;border:1px solid var(--gold);color:var(--gold2);margin-bottom:12px;padding:12px;font-size:13px}
 .faq{text-align:left}
@@ -62,18 +63,18 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .faq p{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
 
 .form .pls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
-.form .pl{background:#050a14;border:1px solid var(--line);color:var(--text);padding:12px 8px;border-radius:12px;font-weight:400;letter-spacing:0;font-size:inherit}
+.form .pl{background:var(--field);border:1px solid var(--line);color:var(--text);padding:12px 8px;border-radius:12px;font-weight:400;letter-spacing:0;font-size:inherit}
 .form .pl b{display:block;font-size:15px;letter-spacing:1px}
 .form .pl i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
-.form .pl.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#0a1d3a}
+.form .pl.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--soft)}
 .form .stk{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:16px;line-height:1.5}
 .form .qrow,.form .tot{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--muted)}
 .form .qb{display:flex;align-items:center;gap:6px}
-.form .qb button{width:42px;height:42px;padding:0;border-radius:10px;border:1px solid var(--gold);background:#050a14;color:var(--gold2);font-size:22px;font-weight:700;letter-spacing:0}
+.form .qb button{width:42px;height:42px;padding:0;border-radius:10px;border:1px solid var(--gold);background:var(--field);color:var(--gold2);font-size:22px;font-weight:700;letter-spacing:0}
 .form .qb b{min-width:46px;text-align:center;font-size:18px;color:var(--text)}
 .form .tot b{font-size:21px;color:var(--gold2)}
-#uerr{margin-top:10px;font-size:13px;color:#ff8a8a;line-height:1.5}
-.upc{background:#050a14;border:1px solid var(--gold);border-radius:14px;padding:16px;text-align:center}
+#uerr{margin-top:10px;font-size:13px;color:#d93a3a;line-height:1.5}
+.upc{background:var(--field);border:1px solid var(--gold);border-radius:14px;padding:16px;text-align:center}
 .upc h3{margin:0 0 4px;font-size:15px;letter-spacing:2px;color:var(--gold2)}
 .upc .usum{font-size:13px;color:var(--muted);margin-bottom:12px}
 .upc .qri{width:250px;max-width:100%;background:#fff;border-radius:12px;display:block;margin:0 auto 12px}
@@ -90,21 +91,21 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .form .upc .nb{margin-top:10px;background:transparent;border:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:8px;font-weight:400;letter-spacing:0}
 
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.form .tb{background:#050a14;border:1px solid var(--line);color:var(--muted);padding:11px;border-radius:10px;font-size:13px;letter-spacing:1px;font-weight:700}
-.form .tb.on{border-color:var(--gold);color:var(--gold2);background:#0a1d3a}
-#amsg,#uerr{margin-top:10px;font-size:13px;line-height:1.5;color:#ff8a8a}
-#amsg.ok{color:#7be0a0}
+.form .tb{background:var(--field);border:1px solid var(--line);color:var(--muted);padding:11px;border-radius:10px;font-size:13px;letter-spacing:1px;font-weight:700}
+.form .tb.on{border-color:var(--gold);color:var(--gold2);background:var(--soft)}
+#amsg,#uerr{margin-top:10px;font-size:13px;line-height:1.5;color:#d93a3a}
+#amsg.ok{color:#1f9d57}
 .who{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:12px;word-break:break-all}
 .form .lnk{width:auto;flex:none;background:none;border:none;color:var(--muted);text-decoration:underline;font-size:12px;font-weight:400;letter-spacing:0;padding:6px}
-.wbar{display:flex;align-items:center;justify-content:space-between;background:#050a14;border:1px dashed var(--gold);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.wbar{display:flex;align-items:center;justify-content:space-between;background:var(--field);border:1px dashed var(--gold);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
 .wbar b{font-size:20px;color:var(--gold2)}
 .arow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.anote{font-size:13px;color:#7be0a0;margin:0 0 12px;line-height:1.5;min-height:0}
+.anote{font-size:13px;color:#1f9d57;margin:0 0 12px;line-height:1.5;min-height:0}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-.form .chip{padding:10px 0;font-size:12.5px;letter-spacing:0;background:#050a14;border:1px solid var(--line);color:var(--text);border-radius:10px;font-weight:600}
-.form .chip.on{border-color:var(--gold);color:var(--gold2);background:#0a1d3a}
+.form .chip{padding:10px 0;font-size:12.5px;letter-spacing:0;background:var(--field);border:1px solid var(--line);color:var(--text);border-radius:10px;font-weight:600}
+.form .chip.on{border-color:var(--gold);color:var(--gold2);background:var(--soft)}
 .upc label{text-align:left}
-.hi{background:#050a14;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;text-align:left;font-size:12.5px;color:var(--muted);line-height:1.5}
+.hi{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;text-align:left;font-size:12.5px;color:var(--muted);line-height:1.5}
 .hi b{color:var(--text);letter-spacing:.5px}
 .hi pre{white-space:pre-wrap;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0 0;font:inherit;font-size:13px;color:var(--text)}
 .hh{font-size:12px;letter-spacing:1.5px;color:var(--gold);margin:12px 0 8px;text-align:left}
@@ -120,7 +121,7 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted)}
 .logo{animation:glow 3.6s ease-in-out infinite,floaty 6s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 22px rgba(47,140,255,.4)}50%{box-shadow:0 0 38px rgba(124,196,255,.8)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-h1{background:linear-gradient(90deg,#7cc4ff 0%,#ffffff 45%,#7cc4ff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7cc4ff;animation:sheen 5s linear infinite}
+h1{background:linear-gradient(90deg,#2a62c9 0%,#6aa5ff 45%,#2a62c9 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#2a62c9;animation:sheen 5s linear infinite}
 @keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
 a.btn.main{position:relative;overflow:hidden}
 a.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-70%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
@@ -131,14 +132,14 @@ a.btn:active,.card:active,.form button:active{transform:scale(.97)}
 .form button[type=submit]:hover,#ubuy:hover,#asub:hover,#ugo:hover{box-shadow:0 6px 22px rgba(47,140,255,.45)}
 .form button:disabled{opacity:.65;cursor:progress}
 .flash{animation:flash 1.1s ease}
-@keyframes flash{0%{transform:scale(1)}30%{transform:scale(1.18);color:#7be0a0}100%{transform:scale(1)}}
+@keyframes flash{0%{transform:scale(1)}30%{transform:scale(1.18);color:#1f9d57}100%{transform:scale(1)}}
 .anote:not(:empty){animation:rise .45s cubic-bezier(.2,.8,.2,1)}
 .hi{animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards}
 .upc{animation:pop .45s cubic-bezier(.34,1.56,.64,1) backwards}
 #amsg:not(:empty),#uerr:not(:empty){animation:rise .3s ease}
 
 /* ===== thanh chuyen trang o duoi ===== */
-.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:460px;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(11,20,36,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:460px;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:.3px;position:relative;transition:color .25s}
 .nav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .nav a.on{color:var(--gold2)}
@@ -148,6 +149,42 @@ a.btn:active,.card:active,.form button:active{transform:scale(.97)}
 .nav a:active svg{transform:scale(.9)}
 #slinks{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+a.btn{box-shadow:0 2px 10px rgba(40,90,180,.07)}
+a.btn.main{box-shadow:0 8px 22px rgba(61,123,232,.35)}
+.logo{box-shadow:0 0 22px rgba(61,123,232,.3)}
+.form{box-shadow:0 4px 18px rgba(40,90,180,.08)}
+.card{box-shadow:0 2px 10px rgba(40,90,180,.07)}
+/* ===== form đăng nhập kiểu SePay ===== */
+.ah{text-align:left;margin:2px 0 20px}
+.ah h2{margin:0 0 6px;font-size:26px;line-height:1.2;color:var(--text);letter-spacing:-.3px}
+.ah p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.fld{margin-bottom:14px}
+.form .fld>label{margin:0 0 7px;font-size:13.5px;font-weight:600;color:var(--text);letter-spacing:0}
+.inp{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.inp:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(61,123,232,.16)}
+.inp .ico{flex:none;width:46px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);color:#8a98b2;background:var(--field)}
+.inp svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.form .inp input{flex:1;min-width:0;margin:0;border:none;border-radius:0;background:#fff;padding:13px 12px;font-size:16px}
+.form .inp input:focus{border:none}
+.form .inp .eye{flex:none;width:46px;padding:0;border:none;border-radius:0;background:#fff;color:#8a98b2;letter-spacing:0;font-weight:400;display:flex;align-items:center;justify-content:center}
+.form .inp .eye:hover{box-shadow:none;color:var(--gold2)}
+.frow{text-align:right;margin:-2px 0 16px}
+.form button.tl{width:auto;display:inline;padding:4px 2px;border:none;background:none;color:var(--muted);font-size:13.5px;font-weight:600;letter-spacing:0;border-radius:6px}
+.form button.tl.pri{color:var(--gold2)}
+.form button.tl:hover{box-shadow:none;text-decoration:underline}
+.aswitch{margin:18px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.pwm{height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.pwm i{display:block;height:100%;width:0;border-radius:4px;transition:width .3s,background .3s}
+.pwt{font-size:12px;color:var(--muted);margin-top:5px;min-height:15px}
+#amsg .tl{display:block;margin-top:6px}
+.feed{display:flex;flex-direction:column;gap:8px;text-align:left}
+.fi{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 2px 10px rgba(40,90,180,.06)}
+.fi .av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.fi .tx{flex:1;min-width:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.fi .tx b{color:var(--text);word-break:break-all}
+.fi .am{flex:none;text-align:right;font-weight:700;font-size:13px;color:var(--gold2)}
+.fi .am i{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -158,26 +195,32 @@ a.btn:active,.card:active,.form button:active{transform:scale(.97)}
   <div class="sub">DỊCH VỤ CLOUD PHONE &amp; GAME</div>
   <p class="tag">Uy tín – Nhanh chóng – Hỗ trợ tận tình</p>
   <div id="links"></div>
+  <div id="feed-sec" style="display:none"><div class="sec">ĐƠN MUA GẦN ĐÂY</div><div class="feed" id="feed"></div></div>
   <div class="sec">BẢNG GIÁ DỊCH VỤ</div><div class="grid" id="grid"></div><p class="hint">Bấm vào ảnh để xem bảng giá đầy đủ</p>
 </section>
 <section class="view" id="v-taikhoan" hidden>
   <div class="sec">TÀI KHOẢN &amp; VÍ</div>
   <div class="form" id="acct">
     <div id="aout">
-      <div class="tabs"><button type="button" class="tb on" id="tlogin">ĐĂNG NHẬP</button><button type="button" class="tb" id="treg">ĐĂNG KÝ</button></div>
+      <div class="ah"><h2 id="atitle">Chào mừng trở lại</h2><p id="asubt"></p></div>
       <form id="af" novalidate>
-        <label>Email<input type="email" id="aemail" autocomplete="email" inputmode="email" maxlength="120"></label>
-        <label>Mật khẩu (tối thiểu 8 ký tự)<input type="password" id="apass" autocomplete="current-password" maxlength="72"></label>
-        <label id="a2l" style="display:none">Nhập lại mật khẩu<input type="password" id="apass2" autocomplete="new-password" maxlength="72"></label>
+        <div class="fld" id="f-email"><label for="aemail">Email</label><div class="inp"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><input type="email" id="aemail" placeholder="Email của bạn" autocomplete="email" inputmode="email" maxlength="120"></div></div>
+        <div class="fld" id="f-pass"><label for="apass"><span id='apl'>Mật khẩu</span></label><div class="inp"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><input type="password" id="apass" placeholder="Mật khẩu" autocomplete="current-password" maxlength="72"><button type="button" class="eye" data-t="apass" aria-label="Hiện mật khẩu"></button></div><div class="pwm" id="pwm" style="display:none"><i id="pwb"></i></div><div class="pwt" id="pwt"></div></div>
+        <div class="fld" id="a2l" style="display:none"><label for="apass2">Nhập lại mật khẩu</label><div class="inp"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><input type="password" id="apass2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" maxlength="72"><button type="button" class="eye" data-t="apass2" aria-label="Hiện mật khẩu"></button></div></div>
+        <div class="frow" id="aforgot-row"><button type="button" class="tl" id="aforgot">Quên mật khẩu?</button></div>
         <button type="submit" id="asub">ĐĂNG NHẬP</button>
         <div id="amsg"></div>
       </form>
+      <p class="aswitch" id="asw"></p>
     </div>
     <div id="ain" style="display:none">
       <div class="who"><span id="awho"></span><button type="button" class="lnk" id="alogout">Đăng xuất</button></div>
       <div class="wbar">Số dư ví<b id="abal">...</b></div>
       <div class="anote" id="anote"></div>
       <div class="arow"><button type="button" class="alt" id="btop">NẠP TIỀN</button><button type="button" class="alt" id="bhis">LỊCH SỬ</button></div>
+      <div class="arow"><button type="button" class="alt" id="bpf">TRANG CÁ NHÂN</button><button type="button" class="alt" id="bpw">ĐỔI MẬT KHẨU</button></div>
+      <div id="apf" style="display:none"></div>
+      <div id="apw" style="display:none"></div>
       <div id="atop" style="display:none"></div>
       <div id="ahist" style="display:none"></div>
     </div>
@@ -366,6 +409,9 @@ function vi(m){m=String(m||"");
  if(/INSUFFICIENT_BALANCE/.test(m))return "Số dư không đủ.";
  if(/OUT_OF_STOCK/.test(m))return "Kho không đủ code cho số lượng này. Bạn chưa bị trừ tiền, hãy giảm số lượng hoặc nhắn shop.";
  if(/NOT_LOGGED_IN/.test(m))return "Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.";
+ if(/BAD_NAME/.test(m))return "Tên hiển thị dài 2 đến 20 ký tự, không dùng ký tự đặc biệt như < > & @ / :";
+ if(/different from the old|same.*password/i.test(m))return "Mật khẩu mới phải khác mật khẩu cũ.";
+ if(/jwt|expired|session|otp/i.test(m))return "Link đã hết hạn hoặc đã được dùng. Bạn gửi lại link mới nhé.";
  if(/Invalid login/i.test(m))return "Sai email hoặc mật khẩu.";
  if(/not confirmed/i.test(m))return "Email chưa được xác nhận. Bạn mở email và bấm link xác nhận trước.";
  if(/already|registered/i.test(m))return "Email này đã đăng ký, bạn chuyển sang Đăng nhập.";
@@ -416,41 +462,143 @@ function mode(){
 sel.addEventListener("change",mode);
 form.addEventListener("submit",function(e){if(isU()){e.preventDefault();e.stopImmediatePropagation()}},true);
 
-/* ---------------- đăng nhập / đăng ký ---------------- */
+/* ---------------- đăng nhập / đăng ký / quên mật khẩu ---------------- */
+var AM="login",rtok=null,cdT=null;
+var T={login:["Chào mừng trở lại","Đăng nhập để nạp ví và mua code tự động","ĐĂNG NHẬP"],
+ reg:["Tạo tài khoản mới","Đăng ký bằng email để nạp ví và mua code tự động","TẠO TÀI KHOẢN"],
+ forgot:["Quên mật khẩu?","Nhập email đã đăng ký, mình sẽ gửi link đặt lại mật khẩu cho bạn.","GỬI LINK ĐẶT LẠI"],
+ reset:["Đặt mật khẩu mới","Nhập mật khẩu mới cho tài khoản của bạn (tối thiểu 8 ký tự).","LƯU MẬT KHẨU MỚI"]};
+var EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYEX='<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.7C3.8 8.5 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
 function msg(t,ok){var m=$("amsg");m.textContent=t||"";m.className=ok?"ok":""}
-function setTab(r){reg=r;$("tlogin").classList.toggle("on",!r);$("treg").classList.toggle("on",r);
- $("a2l").style.display=r?"":"none";$("asub").textContent=r?"TẠO TÀI KHOẢN":"ĐĂNG NHẬP";
- $("apass").setAttribute("autocomplete",r?"new-password":"current-password");msg("")}
-$("tlogin").onclick=function(){setTab(false)};
-$("treg").onclick=function(){setTab(true)};
+function redir(){return /^https?:/.test(location.protocol)?"?redirect_to="+encodeURIComponent(location.origin+location.pathname):""}
+function authUser(tok,body){
+ return fetch(SB_URL+"/auth/v1/user",{method:"PUT",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Authorization":"Bearer "+tok},body:JSON.stringify(body)}).then(function(r){
+  return r.text().then(function(t){var j={};try{j=t?JSON.parse(t):{}}catch(e){}
+   if(!r.ok){var e=new Error(j.msg||j.error_description||j.message||j.error||"Lỗi");e.status=r.status;throw e}
+   return j})});
+}
+function strength(inp,bar,txt){
+ var v=inp.value,s=0;
+ if(v.length>=8)s=1;if(v.length>=10&&/\d/.test(v)&&/[A-Za-z]/.test(v))s=2;if(s==2&&(/[^A-Za-z0-9]/.test(v)||(/[A-Z]/.test(v)&&/[a-z]/.test(v))))s=3;
+ bar.style.width=v?(s||.5)*33.3+"%":"0";bar.style.background=["#d93a3a","#e8a317","#3d7be8","#1f9d57"][s];
+ txt.textContent=v?["Quá ngắn (cần 8 ký tự trở lên)","Yếu","Khá","Mạnh"][s]:"";
+}
+function setAuth(m){
+ AM=m;var t=T[m],reg=m==="reg"||m==="reset";
+ clearInterval(cdT);cdT=null;$("asub").disabled=false;
+ $("atitle").textContent=t[0];$("asubt").textContent=t[1];$("asub").textContent=t[2];
+ $("f-email").style.display=m==="reset"?"none":"";
+ $("f-pass").style.display=m==="forgot"?"none":"";
+ $("a2l").style.display=reg?"":"none";
+ $("aforgot-row").style.display=m==="login"?"":"none";
+ $("pwm").style.display=$("pwt").style.display=reg?"":"none";
+ $("apl").textContent=m==="reset"?"Mật khẩu mới":"Mật khẩu";
+ $("apass").setAttribute("autocomplete",m==="login"?"current-password":"new-password");
+ strength($("apass"),$("pwb"),$("pwt"));
+ var sw=$("asw");sw.innerHTML="";
+ function L(pre,lab,to){if(pre)sw.appendChild(document.createTextNode(pre));var b=mk("button","tl pri",lab);b.type="button";b.onclick=function(){if(to==="login")rtok=null;setAuth(to)};sw.appendChild(b)}
+ if(m==="login")L("Chưa có tài khoản? ","Đăng ký ngay →","reg");
+ else if(m==="reg")L("Đã có tài khoản? ","Đăng nhập","login");
+ else if(m==="forgot")L("","← Quay lại đăng nhập","login");
+ else L("","Hủy","login");
+ msg("");
+}
+Array.prototype.forEach.call(document.querySelectorAll(".eye"),function(b){
+ b.innerHTML=EYE;
+ b.onclick=function(){var i=$(b.getAttribute("data-t")),h=i.type==="password";i.type=h?"text":"password";b.innerHTML=h?EYEX:EYE;b.setAttribute("aria-label",h?"Ẩn mật khẩu":"Hiện mật khẩu")};
+});
+$("apass").addEventListener("input",function(){strength($("apass"),$("pwb"),$("pwt"))});
+$("aforgot").onclick=function(){setAuth("forgot")};
+function cool(b){
+ var n=60;b.disabled=true;b.textContent="GỬI LẠI SAU 60s";clearInterval(cdT);
+ cdT=setInterval(function(){n--;if(n<=0){clearInterval(cdT);cdT=null;b.disabled=false;b.textContent=T.forgot[2]}else b.textContent="GỬI LẠI SAU "+n+"s"},1000);
+}
+function resendBtn(mail){
+ var b=mk("button","tl pri","Gửi lại email xác nhận");b.type="button";
+ b.onclick=function(){b.disabled=true;authCall("resend"+redir(),{type:"signup",email:mail}).then(function(){msg("Đã gửi lại email xác nhận tới "+mail+". Bạn kiểm tra cả mục Thư rác nhé.",true)}).catch(function(x){msg(vi(x.message))})};
+ $("amsg").appendChild(b);
+}
 $("af").addEventListener("submit",function(e){
  e.preventDefault();msg("");
  if(!OK){msg("Trang chưa kết nối hệ thống, bạn nhắn shop nhé.");return}
- var mail=$("aemail").value.trim().toLowerCase(),pw=$("apass").value;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg("Email chưa đúng định dạng.");return}
- if(pw.length<8){msg("Mật khẩu tối thiểu 8 ký tự.");return}
- if(reg&&pw!==$("apass2").value){msg("Hai mật khẩu chưa giống nhau.");return}
+ var m=AM,mail=$("aemail").value.trim().toLowerCase(),pw=$("apass").value;
+ if(m!=="reset"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg("Email chưa đúng định dạng.");return}
+ if(m!=="forgot"&&pw.length<8){msg("Mật khẩu tối thiểu 8 ký tự.");return}
+ if((m==="reg"||m==="reset")&&pw!==$("apass2").value){msg("Hai mật khẩu chưa giống nhau.");return}
  var b=$("asub"),old=b.textContent;b.disabled=true;b.textContent="ĐANG XỬ LÝ...";
- (reg?authCall("signup",{email:mail,password:pw}):authCall("token?grant_type=password",{email:mail,password:pw}))
- .then(function(j){
-  if(j.access_token){setSes(j);if(!SES.email){SES.email=mail;saveSes()}$("apass").value="";$("apass2").value="";showIn()}
-  else msg("Đã gửi email xác nhận tới "+mail+". Bạn bấm link trong email rồi quay lại đăng nhập.",true);
- }).catch(function(x){msg(vi(x.message))})
- .then(function(){b.disabled=false;b.textContent=old});
+ var p;
+ if(m==="forgot")p=authCall("recover"+redir(),{email:mail}).then(function(){
+   msg("Nếu email này đã đăng ký, mình vừa gửi link đặt lại mật khẩu tới "+mail+". Bạn kiểm tra cả mục Thư rác nhé.",true);cool(b)});
+ else if(m==="reset")p=authUser(rtok.at,{password:pw}).then(function(u){
+   SES={at:rtok.at,rt:rtok.rt,exp:rtok.exp,email:u.email||""};saveSes();rtok=null;
+   $("apass").value="";$("apass2").value="";showIn();note("✅ Đã đổi mật khẩu thành công.")});
+ else p=(m==="reg"?authCall("signup"+redir(),{email:mail,password:pw}):authCall("token?grant_type=password",{email:mail,password:pw})).then(function(j){
+   if(j.access_token){setSes(j);if(!SES.email){SES.email=mail;saveSes()}$("apass").value="";$("apass2").value="";showIn()}
+   else msg("Đã gửi email xác nhận tới "+mail+". Bạn bấm link trong email (xem cả Thư rác) rồi quay lại đăng nhập.",true)});
+ p.catch(function(x){msg(vi(x.message));if(/not confirmed/i.test(x.message))resendBtn(mail)})
+  .then(function(){if(!cdT){b.disabled=false;b.textContent=old}});
 });
 $("alogout").onclick=function(){
  var t=SES&&SES.at;SES=null;saveSes();if(t)authCall("logout",{},t).catch(function(){});showOut();
+};
+var PF=null;
+function loadProfile(){return rpc("my_profile",{},true).then(function(p){PF=p;$("awho").textContent=(p&&p.nickname)||(SES&&SES.email)||"";return p}).catch(function(){})}
+$("bpf").onclick=function(){
+ var box=$("apf");$("apw").style.display="none";$("atop").style.display="none";$("ahist").style.display="none";stopPoll();
+ if(box.style.display===""){box.style.display="none";return}
+ box.style.display="";box.innerHTML="";
+ var u=mk("div","upc");u.appendChild(mk("h3","","TRANG CÁ NHÂN"));
+ var e=mk("div","ubk","Đang tải...");u.appendChild(e);box.appendChild(u);
+ Promise.all([rpc("my_profile",{},true),rpc("my_orders",{},true)]).then(function(r){
+  var p=r[0]||{},o=r[1]||[],tot=0,n=0;PF=p;
+  o.forEach(function(x){tot+=Number(x.amount)||0;n+=Number(x.qty)||0});
+  u.removeChild(e);
+  var d1=mk("div","hi");d1.appendChild(mk("b","","Email"));d1.appendChild(mk("div","",p.email||(SES&&SES.email)||""));u.appendChild(d1);
+  var d2=mk("div","hi");d2.appendChild(mk("b","","Tổng đã mua"));d2.appendChild(mk("div","",o.length+" đơn · "+n+" code · "+money(tot)));u.appendChild(d2);
+  var l=mk("label","","Tên hiển thị (2 đến 20 ký tự)"),i=mk("input");i.maxLength=20;i.value=p.nickname||"";i.placeholder="VD: Manh Pro";l.appendChild(i);u.appendChild(l);
+  var go=mk("button","gb","LƯU TÊN");go.type="button";u.appendChild(go);
+  var m=mk("div","unt");u.appendChild(m);
+  u.appendChild(mk("div","unt","Tên này hiện ở mục ĐƠN MUA GẦN ĐÂY ngoài trang chủ thay cho email. Để trống thì hiện email đã ẩn bớt."));
+  go.onclick=function(){
+   var v=i.value.trim();m.style.color="#d93a3a";
+   if(v&&(v.length<2||v.length>20)){m.textContent="Tên dài 2 đến 20 ký tự.";return}
+   go.disabled=true;m.textContent="";
+   rpc("set_nickname",{p_name:v},true).then(function(){PF.nickname=v||null;$("awho").textContent=v||(SES&&SES.email)||"";m.style.color="#1f9d57";m.textContent=v?"✅ Đã lưu tên: "+v:"✅ Đã xóa tên hiển thị.";loadFeed()})
+    .catch(function(x){m.textContent=vi(x.message)}).then(function(){go.disabled=false});
+  };
+ }).catch(function(x){e.textContent=vi(x.message)});
+};
+$("bpw").onclick=function(){
+ var box=$("apw");$("apf").style.display="none";$("atop").style.display="none";$("ahist").style.display="none";stopPoll();
+ if(box.style.display===""){box.style.display="none";return}
+ box.style.display="";box.innerHTML="";
+ var u=mk("div","upc");u.appendChild(mk("h3","","ĐỔI MẬT KHẨU"));
+ var l1=mk("label","","Mật khẩu mới (tối thiểu 8 ký tự)"),i1=mk("input");i1.type="password";i1.autocomplete="new-password";i1.maxLength=72;l1.appendChild(i1);u.appendChild(l1);
+ var l2=mk("label","","Nhập lại mật khẩu mới"),i2=mk("input");i2.type="password";i2.autocomplete="new-password";i2.maxLength=72;l2.appendChild(i2);u.appendChild(l2);
+ var go=mk("button","gb","LƯU MẬT KHẨU");go.type="button";u.appendChild(go);
+ var m=mk("div","unt");u.appendChild(m);
+ go.onclick=function(){
+  m.style.color="#d93a3a";
+  if(i1.value.length<8){m.textContent="Mật khẩu tối thiểu 8 ký tự.";return}
+  if(i1.value!==i2.value){m.textContent="Hai mật khẩu chưa giống nhau.";return}
+  go.disabled=true;m.textContent="";
+  token().then(function(t){if(!t)throw new Error("NOT_LOGGED_IN");return authUser(t,{password:i1.value})})
+   .then(function(){m.style.color="#1f9d57";m.textContent="✅ Đã đổi mật khẩu thành công.";i1.value=i2.value=""})
+   .catch(function(x){m.textContent=vi(x.message)}).then(function(){go.disabled=false});
+ };
+ box.appendChild(u);
 };
 
 function showOut(){
  stopPoll();W=null;shown=null;
  $("aout").style.display="";$("ain").style.display="none";$("uout").style.display="";$("uin").style.display="none";
- $("atop").style.display="none";$("ahist").style.display="none";$("atop").innerHTML="";$("ahist").innerHTML="";$("ures").innerHTML="";$("uerr").textContent="";
+ $("atop").style.display="none";$("ahist").style.display="none";$("atop").innerHTML="";$("ahist").innerHTML="";$("ures").innerHTML="";$("uerr").textContent="";$("apw").style.display="none";$("apf").style.display="none";$("apw").innerHTML="";setAuth("login");
 }
 function showIn(){
  $("aout").style.display="none";$("ain").style.display="";$("uout").style.display="none";$("uin").style.display="";
  $("awho").textContent=SES&&SES.email||"";$("abal").textContent="...";$("ubal").textContent="...";
- refreshWallet();loadStock();
+ refreshWallet();loadStock();loadProfile();
 }
 $("ugo").onclick=function(){go("taikhoan");setTimeout(function(){var e=$("aemail");if(e&&e.offsetParent)e.focus()},600)};
 
@@ -480,7 +628,7 @@ function row(label,val,get){
  return {row:r,val:b};
 }
 function openTop(prefill){
- var box=$("atop");$("ahist").style.display="none";
+ var box=$("atop");$("ahist").style.display="none";$("apw").style.display="none";$("apf").style.display="none";
  if(!W){refreshWallet().then(function(){if(W)openTop(prefill)});return}
  if(prefill&&prefill>=10000)topAmt=Math.ceil(prefill/1000)*1000;
  box.style.display="";box.innerHTML="";
@@ -511,7 +659,7 @@ $("btop").onclick=function(){var b=$("atop");if(b.style.display===""){b.style.di
 
 function fdate(t){try{return new Date(t).toLocaleString("vi-VN")}catch(e){return ""}}
 $("bhis").onclick=function(){
- var h=$("ahist");$("atop").style.display="none";stopPoll();
+ var h=$("ahist");$("atop").style.display="none";$("apw").style.display="none";$("apf").style.display="none";stopPoll();
  if(h.style.display===""){h.style.display="none";return}
  h.style.display="";h.innerHTML="";h.appendChild(mk("div","unt","Đang tải..."));
  Promise.all([rpc("my_orders",{},true),rpc("my_ledger",{},true)]).then(function(r){
@@ -574,12 +722,47 @@ $("ubuy").onclick=function(){
  }).then(function(){b.disabled=false;b.textContent=old});
 };
 
+/* ---------------- đơn mua gần đây (công khai, email đã ẩn bớt) ---------------- */
+function ago(t){var s=(Date.now()-new Date(t).getTime())/1000;if(!(s>=0))s=0;if(s<60)return "vừa xong";if(s<3600)return Math.floor(s/60)+" phút trước";if(s<86400)return Math.floor(s/3600)+" giờ trước";return Math.floor(s/86400)+" ngày trước"}
+function loadFeed(){
+ if(!OK)return;
+ rpc("recent_orders",{}).then(function(r){
+  var f=$("feed"),sec=$("feed-sec");f.innerHTML="";
+  if(!r||!r.length){sec.style.display="none";return}
+  sec.style.display="";
+  r.forEach(function(o){
+   var d=mk("div","fi"),nm=String(o.name||"");
+   d.appendChild(mk("div","av",(nm.charAt(0)||"?").toUpperCase()));
+   var tx=mk("div","tx");tx.appendChild(mk("b","",nm));tx.appendChild(document.createTextNode(" đã mua "));tx.appendChild(mk("b","",String(o.plan).toUpperCase()+" × "+o.qty));d.appendChild(tx);
+   var am=mk("div","am",money(o.amount));am.appendChild(mk("i","",ago(o.created_at)));d.appendChild(am);
+   f.appendChild(d);
+  });
+ }).catch(function(){$("feed-sec").style.display="none"});
+}
+setInterval(function(){if(!document.hidden&&curView()==="home")loadFeed()},30000);
+loadFeed();
 /* ---------------- khởi động ---------------- */
+var HM=null;
+(function(){
+ var h=location.hash;if(h.indexOf("=")<0)return;
+ var p=new URLSearchParams(h.replace(/^#/,"")),at=p.get("access_token");
+ if(!at&&!p.get("error"))return;
+ history.replaceState(null,"",location.pathname+location.search+"#taikhoan");
+ if(p.get("error")){HM={err:/expired|invalid|denied/i.test((p.get("error_description")||"")+(p.get("error_code")||""))?"Link đã hết hạn hoặc đã được dùng. Bạn nhập email để gửi lại link mới nhé.":"Có lỗi với link xác thực, bạn thử lại nhé."};return}
+ var ses={at:at,rt:p.get("refresh_token")||"",exp:Date.now()+(parseInt(p.get("expires_in"),10)||3600)*1000,email:""};
+ HM=p.get("type")==="recovery"?{rec:ses}:{ses:ses};
+})();
 show(curView());
 mode();
 loadSes();
-if(OK&&SES){showIn();token().then(function(t){if(!t)showOut()})}
+if(HM&&HM.rec){SES=null;saveSes();showOut();rtok=HM.rec;setAuth("reset");msg("Link hợp lệ. Hãy nhập mật khẩu mới.",true)}
+else if(HM&&HM.ses){
+ SES=HM.ses;saveSes();showIn();note("✅ Email đã được xác nhận, bạn đã đăng nhập.");
+ fetch(SB_URL+"/auth/v1/user",{headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SES.at}}).then(function(r){return r.json()}).then(function(u){if(u&&u.email&&SES){SES.email=u.email;saveSes();$("awho").textContent=(PF&&PF.nickname)||u.email}}).catch(function(){});
+}
+else if(OK&&SES){showIn();token().then(function(t){if(!t)showOut()})}
 else showOut();
+if(HM&&HM.err){showOut();setAuth("forgot");msg(HM.err)}
 loadStock();
 })();
 </script>
