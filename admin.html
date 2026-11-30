@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f8ff">
+<title>MANH LUX · Admin</title>
+<style>
+:root{--bg:#f3f8ff;--card:#fff;--pri:#3d7be8;--pri2:#2a62c9;--text:#1b2540;--muted:#64748f;--line:#dbe6f6;--ok:#1f9d57;--bad:#d93a3a;--warn:#d98a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at top,#dcebff 0%,var(--bg) 55%,#fff 100%) fixed;color:var(--text);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{margin:0;font-size:20px;letter-spacing:.5px;color:var(--pri2);flex:1}
+.live{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+button.pri{background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff;border:none}
+button:disabled{opacity:.6;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(40,90,180,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.st .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.st .v{font-size:24px;font-weight:800;margin:6px 0 2px;letter-spacing:-.3px}
+.st .s{font-size:12.5px;color:var(--muted)}
+.st.warn{border-color:var(--bad)}.st.warn .v{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+h2{margin:0 0 10px;font-size:14px;letter-spacing:1px;color:var(--pri2)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bar i{display:block;width:100%;max-width:38px;background:linear-gradient(180deg,#5a97f7,#3d7be8);border-radius:6px 6px 0 0;min-height:2px}
+.bar b{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:4px}
+.bar span{font-size:10.5px;color:var(--text);margin-bottom:3px;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:none}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bd{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.bd.ok{background:#e4f6ec;color:var(--ok)}.bd.bad{background:#fde8e8;color:var(--bad)}.bd.wn{background:#fff3dc;color:var(--warn)}
+.att{font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.att:last-child{border:none}
+.empty,.muted{color:var(--muted);font-size:13px}
+#login{max-width:380px;margin:12vh auto 0}
+#login input{display:block;width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+#login label{font-size:13px;font-weight:600}
+#err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
+.hide{display:none!important}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style></head><body>
+<div class="wrap">
+
+<div id="login" class="card hide">
+  <h1 style="margin:0 0 4px;font-size:22px;color:var(--pri2)">MANH LUX Admin</h1>
+  <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Đăng nhập bằng tài khoản admin</p>
+  <form id="lf">
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+    <label for="pw">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="pri" type="submit" id="lb" style="width:100%;padding:13px;font-size:14px">ĐĂNG NHẬP</button>
+  </form>
+  <div id="err"></div>
+</div>
+
+<div id="deny" class="card hide" style="max-width:420px;margin:12vh auto 0;text-align:center">
+  <p style="font-weight:700">Tài khoản này không có quyền admin.</p>
+  <button id="dlo">ĐĂNG XUẤT</button>
+</div>
+
+<div id="dash" class="hide">
+  <div class="top">
+    <h1>MANH LUX · DASHBOARD</h1>
+    <div class="live"><span class="dot"></span><span id="lt">đang tải...</span></div>
+    <button id="snd" title="Bật/tắt tiếng báo đơn mới">🔔 Báo đơn: bật</button>
+    <button id="rf">LÀM MỚI</button>
+    <button id="lo">ĐĂNG XUẤT</button>
+  </div>
+
+  <div class="grid">
+    <div class="card st"><div class="l">DOANH THU HÔM NAY</div><div class="v" id="rev">–</div><div class="s" id="revs"></div></div>
+    <div class="card st"><div class="l">TỔNG ĐƠN THÀNH CÔNG</div><div class="v" id="ot">–</div><div class="s" id="ots"></div></div>
+    <div class="card st"><div class="l">KHÁCH ĐĂNG KÝ</div><div class="v" id="us">–</div><div class="s" id="uss"></div></div>
+    <div class="card st"><div class="l">TỔNG SỐ DƯ VÍ KHÁCH</div><div class="v" id="wt">–</div><div class="s" id="wts"></div></div>
+    <div class="card st" id="stc"><div class="l">CODE CÒN TRONG KHO</div><div class="v" id="sk">–</div><div class="s" id="sks"></div></div>
+    <div class="card st"><div class="l">TIỀN NẠP VÍ HÔM NAY</div><div class="v" id="tp">–</div><div class="s">tổng các lần cộng ví trong ngày</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h2>DOANH THU 7 NGÀY</h2><div class="bars" id="bars"></div></div>
+    <div class="card"><h2>ĐƠN THÀNH CÔNG / THẤT BẠI</h2><div id="sum"></div>
+      <div class="row2" style="margin-top:10px"><button class="pri hide" id="fw">GIAO ĐƠN ĐANG CHỜ CODE</button><span class="empty" id="fm"></span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h2>CẦN XỬ LÝ TAY (tiền về nhưng không khớp đơn)</h2><div id="att"></div></div>
+
+  <div class="card"><h2>ĐƠN MỚI NHẤT · TỰ LÀM MỚI MỖI 10 GIÂY</h2>
+    <div class="tw"><table><thead><tr><th>Giờ</th><th>Mã đơn</th><th>Khách</th><th>Gói</th><th>Tiền</th><th>Trạng thái</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+</div>
+</div>
+
+<script>
+var SB_URL="https://vljtfvukylwsoxkwfpvo.supabase.co";
+var SB_KEY="sb_publishable_QcD_eymXtMtD_kXUbZH_dA_op5lDAv4";
+var LOW=5,POLL=10000; // cảnh báo khi code Neo hoặc Ultra còn ít hơn LOW
+var S=null,timer=null,lastId=null,mute=false,busy=false;
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function money(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"đ"}
+function num(n){return String(Number(n)||0).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function pad(n){return ("0"+n).slice(-2)}
+function loadS(){try{S=JSON.parse(sessionStorage.getItem("adm")||"null")}catch(e){S=null}}
+function saveS(){try{if(S)sessionStorage.setItem("adm",JSON.stringify(S));else sessionStorage.removeItem("adm")}catch(e){}}
+function post(path,body,tok){
+ return fetch(SB_URL+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Authorization":"Bearer "+(tok||SB_KEY)},body:JSON.stringify(body||{})}).then(function(r){
+  return r.text().then(function(t){var j={};try{j=t?JSON.parse(t):{}}catch(e){j={message:t}}
+   if(!r.ok){var e=new Error(j.msg||j.message||j.error_description||j.error||"Lỗi");e.status=r.status;throw e}
+   return j})});
+}
+function setS(j,email){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:email||""};saveS()}
+function token(){
+ if(!S)return Promise.reject(new Error("NOT_LOGGED_IN"));
+ if(Date.now()<S.exp-60000)return Promise.resolve(S.at);
+ return post("/auth/v1/token?grant_type=refresh_token",{refresh_token:S.rt}).then(function(j){setS(j,S.email);return S.at});
+}
+function rpc(n,a){return token().then(function(t){return post("/rest/v1/rpc/"+n,a,t)})}
+function view(v){["login","deny","dash"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
+function logout(){S=null;saveS();clearInterval(timer);timer=null;lastId=null;view("login")}
+
+var ST={delivered:["Thành công","ok"],underpaid:["Thiếu tiền","bad"],waiting_stock:["Hết code","bad"]};
+function stat(o){
+ if(ST[o.status])return ST[o.status];
+ if(o.status==="pending")return (Date.now()-new Date(o.created_at).getTime()>30*60000)?["Quá hạn","bad"]:["Chờ thanh toán","wn"];
+ return [o.status,"wn"];
+}
+function beep(){
+ if(mute)return;
+ try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(e){}
+}
+function render(d){
+ var od=d.orders||{},ok=od.delivered||0,fail=(od.underpaid||0)+(od.waiting_stock||0)+(d.pending_stale||0);
+ $("rev").textContent=money(d.rev_today);$("revs").textContent=d.orders_today+" đơn hôm nay · tổng "+money(d.rev_total);
+ $("ot").textContent=num(ok);$("ots").textContent=(od.pending||0)+" đơn đang chờ thanh toán";
+ $("us").textContent=num(d.users);$("uss").textContent="+"+d.users_today+" hôm nay";
+ $("wt").textContent=money(d.wallet_total);$("wts").textContent=d.wallet_count+" ví đang có tiền";
+ var n=d.stock.neo,u=d.stock.ultra;
+ $("sk").textContent="Neo "+num(n)+" · Ultra "+num(u);
+ $("stc").classList.toggle("warn",n<LOW||u<LOW);
+ $("sks").textContent=(n<LOW||u<LOW)?"⚠ Sắp hết, cần nhập thêm code":"Còn đủ để bán";
+ $("tp").textContent=money(d.topup_today);
+ // biểu đồ 7 ngày
+ var b=$("bars");b.innerHTML="";var mx=1;d.week.forEach(function(w){if(w.rev>mx)mx=w.rev});
+ d.week.forEach(function(w){var c=el("div","bar");c.appendChild(el("span","",w.rev?Math.round(w.rev/1000)+"K":""));var i=el("i");i.style.height=Math.max(2,Math.round(w.rev/mx*110))+"px";c.appendChild(i);c.appendChild(el("b","",w.day));b.appendChild(c)});
+ // tổng kết thành công / thất bại
+ var sm=$("sum");sm.innerHTML="";
+ function kv(l,v,col){var r=el("div","kv");r.appendChild(el("span","",l));var x=el("b","",v);if(col)x.style.color=col;r.appendChild(x);sm.appendChild(r)}
+ kv("Thành công (đã giao code)",num(ok),"var(--ok)");
+ kv("Thất bại tổng",num(fail),fail?"var(--bad)":"");
+ kv("  · Khách chuyển thiếu tiền",num(od.underpaid||0));
+ kv("  · Đã trả tiền nhưng hết code",num(od.waiting_stock||0));
+ kv("  · Chưa thanh toán quá 30 phút",num(d.pending_stale||0));
+ $("fw").classList.toggle("hide",!(od.waiting_stock>0));
+ // cần xử lý
+ var a=$("att");a.innerHTML="";
+ if(!d.attention.length)a.appendChild(el("div","empty","Không có giao dịch nào cần xử lý."));
+ d.attention.forEach(function(t){
+  var r=el("div","att"),dt=new Date(t.created_at);
+  r.appendChild(el("b","",(t.result==="extra_payment"?"Chuyển dư: ":"Không khớp đơn: ")+money(t.amount)));
+  r.appendChild(el("span","muted"," · "+pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)+" · nội dung: "+(t.content||"(trống)")));
+  a.appendChild(r);
+ });
+ // bảng đơn
+ var tb=$("tb");tb.innerHTML="";
+ d.recent.forEach(function(o){
+  var tr=el("tr"),dt=new Date(o.created_at),s=stat(o);
+  tr.appendChild(el("td","",pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)));
+  tr.appendChild(el("td","",o.order_code));
+  tr.appendChild(el("td","",o.email||"(khách vãng lai)"));
+  tr.appendChild(el("td","",String(o.plan).toUpperCase()+" × "+o.qty));
+  tr.appendChild(el("td","",money(o.amount)));
+  var td=el("td"),bd=el("span","bd "+s[1],s[0]);td.appendChild(bd);tr.appendChild(td);
+  tb.appendChild(tr);
+ });
+ if(!d.recent.length){var tr=el("tr"),td=el("td","empty","Chưa có đơn nào.");td.colSpan=6;tr.appendChild(td);tb.appendChild(tr)}
+ // báo đơn mới
+ var top=d.recent.length?d.recent[0].id:0;
+ if(lastId!==null&&top>lastId)beep();
+ lastId=top;
+ var now=new Date();$("lt").textContent="cập nhật "+pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
+}
+function refresh(){
+ if(busy)return Promise.resolve();busy=true;
+ return rpc("admin_stats",{}).then(function(d){view("dash");render(d)}).catch(function(x){
+  if(/NOT_ADMIN/.test(x.message))view("deny");
+  else if(x.status===401||/NOT_LOGGED_IN|JWT|refresh/i.test(x.message))logout();
+  else $("lt").textContent="mất kết nối, đang thử lại...";
+ }).then(function(){busy=false});
+}
+function start(){view("dash");refresh();clearInterval(timer);timer=setInterval(function(){if(!document.hidden)refresh()},POLL)}
+$("lf").addEventListener("submit",function(e){
+ e.preventDefault();$("err").textContent="";
+ var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
+ if(!em||!pw){$("err").textContent="Nhập email và mật khẩu.";return}
+ var b=$("lb");b.disabled=true;b.textContent="ĐANG ĐĂNG NHẬP...";
+ post("/auth/v1/token?grant_type=password",{email:em,password:pw}).then(function(j){setS(j,em);$("pw").value="";start()})
+  .catch(function(x){$("err").textContent=/Invalid login/i.test(x.message)?"Sai email hoặc mật khẩu.":"Không đăng nhập được: "+x.message})
+  .then(function(){b.disabled=false;b.textContent="ĐĂNG NHẬP"});
+});
+$("lo").onclick=$("dlo").onclick=logout;
+$("rf").onclick=refresh;
+$("snd").onclick=function(){mute=!mute;this.textContent="🔔 Báo đơn: "+(mute?"tắt":"bật")};
+$("fw").onclick=function(){
+ if(!confirm("Giao code cho các đơn đã trả tiền đang chờ hàng?"))return;
+ var b=this;b.disabled=true;$("fm").textContent="";
+ rpc("admin_fulfill_waiting",{}).then(function(n){$("fm").textContent="Đã giao "+n+" đơn."}).catch(function(x){$("fm").textContent="Lỗi: "+x.message})
+  .then(function(){b.disabled=false;refresh()});
+};
+loadS();
+if(S)start();else view("login");
+</script>
+</body></html>
