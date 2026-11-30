@@ -246,6 +246,10 @@ a.btn.main{box-shadow:0 8px 22px rgba(61,123,232,.35)}
 .dash .anote:not(:empty){background:#e8f8ef;border:1px solid #bfe9cf;border-radius:12px;padding:10px 12px;text-align:left}
 .dsh-badge{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#5a97f7,#3d7be8);box-shadow:0 10px 22px rgba(61,123,232,.35);margin:0 0 14px;animation:floaty 5s ease-in-out infinite}
 .dsh-badge svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.form .dsh-tile.adm{flex-direction:row;grid-column:1/-1;gap:8px;padding:11px;font-size:12.5px}
+.dsh .chip{font-size:11px;padding:9px 2px}
+.dsh .bdg{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:2px 7px;border-radius:99px;background:var(--soft);color:var(--gold2);margin-left:6px;vertical-align:1px}
+.dsh .bdg.warn{background:#fff4d6;color:#9a6a00}.dsh .bdg.me{background:#dcfce7;color:#1f9d57}
 @media(max-width:380px){.dsh-st b{font-size:13px}.dsh-bal b{font-size:30px}}
 </style>
 </head>
@@ -295,11 +299,13 @@ a.btn.main{box-shadow:0 8px 22px rgba(61,123,232,.35)}
         <button type="button" class="dsh-tile" id="bhis"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Lịch sử</button>
         <button type="button" class="dsh-tile" id="bpf"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Trang cá nhân</button>
         <button type="button" class="dsh-tile" id="bpw"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3"/></svg>Đổi mật khẩu</button>
+        <button type="button" class="dsh-tile adm" id="badm" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>Quản trị</button>
       </div>
       <div id="apf" style="display:none"></div>
       <div id="apw" style="display:none"></div>
       <div id="atop" style="display:none"></div>
       <div id="ahist" style="display:none"></div>
+      <div id="aadm" style="display:none"></div>
       <div class="dsh-card dsh-a" id="aover"><div class="dsh-h"><span>GIAO DỊCH GẦN ĐÂY</span><button type="button" class="dsh-all" id="dall">Xem tất cả</button></div><div id="arec"></div></div>
     </div>
   </div>
@@ -484,6 +490,12 @@ function isU(){return /^Umo/.test(sel.value)}
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function cp(text,b){try{navigator.clipboard.writeText(text);var o=b.textContent;b.textContent="ĐÃ SAO CHÉP ✓";setTimeout(function(){b.textContent=o},1800)}catch(x){}}
 function vi(m){m=String(m||"");
+ if(/NOT_ADMIN/.test(m))return "Tài khoản này không có quyền admin.";
+ if(/BAD_AMOUNT/.test(m))return "Số tiền không hợp lệ (tối đa 100.000.000đ mỗi lần).";
+ if(/NEGATIVE_BALANCE/.test(m))return "Số dư không thể âm, hãy trừ ít hơn.";
+ if(/HAS_ORDERS/.test(m))return "Tài khoản đã có đơn mua nên không xóa được (để giữ lịch sử bán hàng).";
+ if(/CANT_DELETE/.test(m))return "Không xóa được tài khoản admin hoặc chính bạn.";
+ if(/NO_USER/.test(m))return "Không tìm thấy tài khoản.";
  if(/INSUFFICIENT_BALANCE/.test(m))return "Số dư không đủ.";
  if(/OUT_OF_STOCK/.test(m))return "Kho không đủ code cho số lượng này. Bạn chưa bị trừ tiền, hãy giảm số lượng hoặc nhắn shop.";
  if(/NOT_LOGGED_IN/.test(m))return "Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.";
@@ -670,7 +682,7 @@ $("bpw").onclick=function(){
 
 function showOut(){
  stopPoll();W=null;shown=null;
- $("aout").style.display="";$("ain").style.display="none";$("acct").classList.remove("dash");statT++;$("uout").style.display="";$("uin").style.display="none";
+ $("aout").style.display="";$("ain").style.display="none";$("acct").classList.remove("dash");statT++;$("badm").style.display="none";$("aadm").style.display="none";$("aadm").innerHTML="";$("uout").style.display="";$("uin").style.display="none";
  $("atop").style.display="none";$("ahist").style.display="none";$("atop").innerHTML="";$("ahist").innerHTML="";$("ures").innerHTML="";$("uerr").textContent="";$("apw").style.display="none";$("apf").style.display="none";$("apw").innerHTML="";setAuth("login");
 }
 function showIn(){
@@ -753,7 +765,7 @@ $("bhis").onclick=function(){
   h.appendChild(mk("div","hh","LỊCH SỬ VÍ"));
   if(!r[1].length)h.appendChild(mk("div","unt","Chưa có giao dịch ví."));
   r[1].forEach(function(l){
-   var d=mk("div","hi");d.appendChild(mk("b","",(l.delta>0?"+":"−")+money(Math.abs(l.delta))+(l.reason==="topup"?" · Nạp tiền":" · Mua code")));
+   var d=mk("div","hi");d.appendChild(mk("b","",(l.delta>0?"+":"−")+money(Math.abs(l.delta))+" · "+rs(l)));
    d.appendChild(mk("div","",fdate(l.created_at)+" · Số dư "+money(l.balance_after)));h.appendChild(d);
   });
  }).catch(function(e){h.innerHTML="";h.appendChild(mk("div","unt",vi(e.message)))});
@@ -820,7 +832,7 @@ function loadFeed(){
 setInterval(function(){if(!document.hidden&&curView()==="home")loadFeed()},30000);
 loadFeed();
 /* ---------------- bảng điều khiển tài khoản (giao diện) ---------------- */
-var DP=[["btop","atop"],["bhis","ahist"],["bpf","apf"],["bpw","apw"]],statT=0;
+var DP=[["btop","atop"],["bhis","ahist"],["bpf","apf"],["bpw","apw"],["badm","aadm"]],statT=0;
 var IC_IN='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',IC_OUT='<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 function dSync(){
  var any=false;
@@ -846,6 +858,8 @@ function dReset(){
  $("sodn")._v=$("sord")._v=0;
  $("arec").innerHTML='<div class="dsh-sk"></div><div class="dsh-sk"></div><div class="dsh-sk"></div>';
  $("dcode").textContent="—";
+ $("badm").style.display="none";$("aadm").style.display="none";$("aadm").innerHTML="";
+ rpc("is_admin",{},true).then(function(v){if(v===true&&SES)$("badm").style.display=""}).catch(function(){});
  dSync();dWho();dAnim();
 }
 function drawRecent(lg){
@@ -854,7 +868,7 @@ function drawRecent(lg){
  lg.slice(0,5).forEach(function(l,i){
   var d=Number(l.delta)||0,up=d>0,r=mk("div","dsh-tx "+(up?"in":"out"));r.style.animationDelay=(i*70)+"ms";
   var ic=mk("span","ic");ic.innerHTML=up?IC_IN:IC_OUT;r.appendChild(ic);
-  var mt=mk("div","mt");mt.appendChild(mk("b","",l.reason==="topup"?"Nạp tiền":(d<0?"Mua code":"Cộng tiền")));
+  var mt=mk("div","mt");mt.appendChild(mk("b","",rs(l)));
   mt.appendChild(mk("i","",fdate(l.created_at)));r.appendChild(mt);
   r.appendChild(mk("div","am",(up?"+":"−")+money(Math.abs(d))));
   b.appendChild(r);
@@ -882,6 +896,87 @@ if(window.MutationObserver){
 }
 $("dcopy").onclick=function(){var t=$("dcode").textContent;if(t&&t!=="—")cp(t,this)};
 $("dall").onclick=function(){$("bhis").click()};
+
+/* ---------------- quản trị (chỉ hiện với admin, quyền kiểm tra ở database) ---------------- */
+function rs(l){return l.reason==="topup"?"Nạp tiền":l.reason==="admin_adjust"?"Admin chỉnh số dư":(Number(l.delta)<0?"Mua code":"Cộng tiền")}
+["btop","bhis","bpf","bpw"].forEach(function(id){$(id).addEventListener("click",function(){$("aadm").style.display="none"})});
+$("badm").onclick=function(){
+ var box=$("aadm"),flt="all";
+ ["apf","apw","atop","ahist"].forEach(function(i){$(i).style.display="none"});stopPoll();
+ if(box.style.display===""){box.style.display="none";return}
+ box.style.display="";box.innerHTML="";
+ var u=mk("div","upc");u.appendChild(mk("h3","","QUẢN TRỊ TÀI KHOẢN"));
+ u.appendChild(mk("div","ubk","Email đã được che bớt. Muốn tìm đúng tài khoản, gõ email đầy đủ hoặc một phần email."));
+ var sr=mk("input");sr.maxLength=80;sr.placeholder="Tìm theo email...";sr.autocomplete="off";
+ var lb=mk("label","","Tìm tài khoản");lb.appendChild(sr);u.appendChild(lb);
+ var ch=mk("div","chips"),cb={},list=mk("div","");
+ function mine(){return (SES&&SES.email)||""}
+ [["all","Tất cả"],["unconfirmed","Chưa xác nhận"],["idle","Chưa dùng"],["me","Của tôi"]].forEach(function(f){
+  var b=mk("button","chip"+(f[0]==="all"?" on":""),f[1]);b.type="button";cb[f[0]]=b;
+  b.onclick=function(){
+   if(f[0]==="me"){sr.value=mine();flt="all"}else{flt=f[0];if(sr.value===mine())sr.value=""}
+   Object.keys(cb).forEach(function(k){cb[k].classList.toggle("on",k===(f[0]==="me"?"all":f[0]))});
+   load();
+  };
+  ch.appendChild(b);
+ });
+ u.appendChild(ch);
+ var go=mk("button","gb","TÌM");go.type="button";go.onclick=function(){load()};u.appendChild(go);
+ sr.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();load()}};
+ u.appendChild(list);box.appendChild(u);
+
+ function row(x){
+  var d=mk("div","hi"),t=mk("b","",x.email||"(không có email)");
+  if(x.is_me)t.appendChild(mk("span","bdg me","TÔI"));
+  if(x.is_admin)t.appendChild(mk("span","bdg","ADMIN"));
+  if(!x.confirmed)t.appendChild(mk("span","bdg warn","CHƯA XÁC NHẬN"));
+  d.appendChild(t);
+  d.appendChild(mk("div","","ID …"+String(x.id).slice(0,6)+" · Tạo "+fdate(x.created_at)));
+  d.appendChild(mk("div","","Đăng nhập cuối: "+(x.last_sign_in_at?fdate(x.last_sign_in_at):"chưa bao giờ")));
+  var bl=mk("div","","");function pb(){bl.textContent="Số dư "+money(x.balance)+" · "+x.orders+" đơn"}pb();d.appendChild(bl);
+  var act=mk("div",""),b1=mk("button","mini","CHỈNH SỐ DƯ");b1.type="button";act.appendChild(b1);
+  var f=mk("div","");f.style.display="none";
+  var ai=mk("input");ai.inputMode="numeric";ai.maxLength=11;ai.placeholder="Số tiền (đồng), vd 50000";
+  var ni=mk("input");ni.maxLength=100;ni.placeholder="Ghi chú (không bắt buộc)";
+  var r1=mk("div","arow"),bp=mk("button","gb","+ CỘNG"),bm=mk("button","gb","− TRỪ"),mm=mk("div","unt");
+  bp.type=bm.type="button";r1.appendChild(bp);r1.appendChild(bm);
+  f.appendChild(ai);f.appendChild(ni);f.appendChild(r1);f.appendChild(mm);
+  b1.onclick=function(){f.style.display=f.style.display==="none"?"":"none";if(f.style.display==="")ai.focus()};
+  function adj(sg){
+   var a=parseInt(ai.value.replace(/\D/g,""),10);mm.style.color="#d93a3a";
+   if(!(a>0)){mm.textContent="Nhập số tiền lớn hơn 0.";return}
+   if(!confirm((sg>0?"CỘNG ":"TRỪ ")+money(a)+(sg>0?" vào":" khỏi")+" ví của "+x.email+"?"))return;
+   bp.disabled=bm.disabled=true;mm.textContent="";
+   rpc("admin_adjust_balance",{p_user:x.id,p_delta:sg*a,p_note:ni.value.trim()},true).then(function(r){
+    x.balance=r.balance;pb();ai.value=ni.value="";
+    mm.style.color="#1f9d57";mm.textContent="✅ Đã "+(sg>0?"cộng ":"trừ ")+money(a)+". Số dư mới: "+money(x.balance);
+    if(x.is_me)refreshWallet();
+   }).catch(function(e){mm.textContent=vi(e.message)}).then(function(){bp.disabled=bm.disabled=false});
+  }
+  bp.onclick=function(){adj(1)};bm.onclick=function(){adj(-1)};
+  if(!x.is_admin){
+   var b2=mk("button","mini","XÓA TÀI KHOẢN");b2.type="button";b2.style.cssText="margin-left:8px;color:#d93a3a;border-color:#d93a3a";act.appendChild(b2);
+   b2.onclick=function(){
+    if(!confirm("XÓA tài khoản "+x.email+"?"+(x.balance>0?"\nVí còn "+money(x.balance)+", số này sẽ mất.":"")+"\nKhông thể hoàn tác."))return;
+    b2.disabled=true;
+    rpc("admin_delete_user",{p_user:x.id,p_force:x.balance>0},true).then(function(){d.remove()})
+     .catch(function(e){b2.disabled=false;alert(vi(e.message))});
+   };
+  }
+  d.appendChild(act);d.appendChild(f);
+  return d;
+ }
+ function load(){
+  list.innerHTML="";list.appendChild(mk("div","unt","Đang tải..."));
+  rpc("admin_list_users",{p_search:sr.value.trim(),p_filter:flt,p_limit:30},true).then(function(r){
+   list.innerHTML="";
+   if(!r||!r.length){list.appendChild(mk("div","unt","Không có tài khoản nào."));return}
+   r.forEach(function(x){list.appendChild(row(x))});
+   list.appendChild(mk("div","unt","Hiện tối đa 30 tài khoản mới nhất."));
+  }).catch(function(e){list.innerHTML="";list.appendChild(mk("div","unt",vi(e.message)))});
+ }
+ load();
+};
 
 /* ---------------- khởi động ---------------- */
 var HM=null;
