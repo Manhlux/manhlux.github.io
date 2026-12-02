@@ -91,6 +91,18 @@ td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>ĐỔI THẺ CÀO TỰ ĐỘNG</h2>
+    <div class="row2" style="margin-bottom:10px">
+      <button id="cen"></button>
+      <span class="muted">Phí shop cộng thêm (%):</span><input id="cex" inputmode="decimal" style="width:70px;padding:7px;border:1px solid var(--line);border-radius:8px">
+      <button id="csv">LƯU</button>
+      <select id="cfl" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="all">Tất cả</option><option value="pending">Đang chờ</option><option value="review">Chờ duyệt</option><option value="failed">Thất bại</option><option value="success">Thành công</option></select>
+      <span class="empty" id="cmg"></span>
+    </div>
+    <div class="muted" id="csm" style="margin-bottom:8px"></div>
+    <div class="tw"><table><thead><tr><th>Giờ</th><th>Khách</th><th>Thẻ</th><th>Mã thẻ</th><th>Seri</th><th>Đã cộng</th><th>Trạng thái</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>CẦN XỬ LÝ TAY (tiền về nhưng không khớp đơn)</h2><div id="att"></div></div>
 
   <div class="card"><h2>ĐƠN MỚI NHẤT · TỰ LÀM MỚI MỖI 10 GIÂY</h2>
@@ -197,7 +209,7 @@ function refresh(){
   else $("lt").textContent="mất kết nối, đang thử lại...";
  }).then(function(){busy=false});
 }
-function start(){view("dash");refresh();clearInterval(timer);timer=setInterval(function(){if(!document.hidden)refresh()},POLL)}
+function start(){view("dash");refresh();loadCards();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -216,6 +228,49 @@ $("fw").onclick=function(){
  rpc("admin_fulfill_waiting",{}).then(function(n){$("fm").textContent="Đã giao "+n+" đơn."}).catch(function(x){$("fm").textContent="Lỗi: "+x.message})
   .then(function(){b.disabled=false;refresh()});
 };
+
+/* ===== đổi thẻ cào ===== */
+var CS={pending:["Đang chờ","wn"],review:["Chờ duyệt","wn"],success:["Thành công","ok"],wrong_value:["Sai mệnh giá","ok"],failed:["Thất bại","bad"]},CEN=true;
+function cmsg(t){$("cmg").textContent=t||""}
+function loadCards(){
+ return rpc("admin_list_cards",{p_filter:$("cfl").value,p_limit:50}).then(function(d){
+  CEN=d.settings.enabled;$("cen").textContent=CEN?"ĐANG BẬT · bấm để tắt":"ĐANG TẮT · bấm để bật";
+  if(document.activeElement!==$("cex"))$("cex").value=d.settings.extra_pct;
+  $("csm").textContent="Hôm nay: thẻ "+money(d.sum.today_face)+" · đã cộng ví khách "+money(d.sum.today_credited)+" · đang chờ "+d.sum.pending+" · chờ duyệt "+d.sum.review;
+  var tb=$("ctb");tb.innerHTML="";
+  d.items.forEach(function(c){
+   var tr=el("tr"),dt=new Date(c.created_at),s=CS[c.status]||[c.status,"wn"];
+   tr.appendChild(el("td","",pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)));
+   tr.appendChild(el("td","",c.email||"?"));
+   tr.appendChild(el("td","",c.telco+" "+money(c.face)));
+   tr.appendChild(el("td","",c.code));tr.appendChild(el("td","",c.serial));
+   tr.appendChild(el("td","",c.credited?money(c.credited):"–"));
+   var td=el("td"),b=el("span","bd "+s[1],s[0]);td.appendChild(b);if(c.message){var m=el("span","muted"," "+c.message);td.appendChild(m)}tr.appendChild(td);
+   var ac=el("td");
+   if(c.status!=="success"&&c.status!=="wrong_value"){
+    var y=el("button","","CỘNG TAY");y.onclick=function(){
+     var v=prompt("Cộng bao nhiêu đồng vào ví "+c.email+"? (thẻ "+c.telco+" "+money(c.face)+", nhà cung cấp báo nhận "+(c.provider_amount||"?")+")",c.provider_amount||"");
+     if(v===null)return;var a=parseInt(String(v).replace(/\D/g,""),10);
+     if(!(a>0)){cmsg("Số tiền không hợp lệ.");return}
+     rpc("admin_resolve_card",{p_id:c.id,p_action:"credit",p_amount:a}).then(function(){cmsg("Đã cộng "+money(a));loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};
+    var n=el("button","","TỪ CHỐI");n.style.marginLeft="6px";n.onclick=function(){
+     if(!confirm("Đánh dấu thẻ này thất bại (không cộng tiền)?"))return;
+     rpc("admin_resolve_card",{p_id:c.id,p_action:"fail"}).then(function(){loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};
+    var k=el("button","","KIỂM TRA");k.style.marginRight="6px";k.onclick=function(){
+     k.disabled=true;cmsg("Đang hỏi muathetot...");
+     token().then(function(t){return fetch(SB_URL+"/functions/v1/card-check",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({id:c.id})})})
+      .then(function(r){return r.json()}).then(function(j){cmsg(j.error?("Lỗi: "+j.error):("Kết quả: "+(j.status||"")+" "+(j.message||"")));loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)}).then(function(){k.disabled=false})};
+    ac.appendChild(k);ac.appendChild(y);ac.appendChild(n);
+   }
+   tr.appendChild(ac);tb.appendChild(tr);
+  });
+  if(!d.items.length){var tr=el("tr"),td=el("td","empty","Chưa có thẻ nào.");td.colSpan=8;tr.appendChild(td);tb.appendChild(tr)}
+ }).catch(function(){});
+}
+$("cen").onclick=function(){rpc("admin_card_settings",{p_enabled:!CEN}).then(function(){loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};
+$("csv").onclick=function(){var v=parseFloat(String($("cex").value).replace(",","."));if(!(v>=0&&v<=50)){cmsg("Phí từ 0 đến 50.");return}
+ rpc("admin_card_settings",{p_extra:v}).then(function(){cmsg("Đã lưu phí "+v+"%");loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};
+$("cfl").onchange=loadCards;
 loadS();
 if(S)start();else view("login");
 </script>
