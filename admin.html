@@ -103,6 +103,11 @@ td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
     <div class="tw"><table><thead><tr><th>Giờ</th><th>Khách</th><th>Thẻ</th><th>Mã thẻ</th><th>Seri</th><th>Đã cộng</th><th>Trạng thái</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>VÍ ĐANG CÒN TIỀN</h2>
+    <div class="muted" id="wsm" style="margin-bottom:8px"></div>
+    <div class="tw"><table><thead><tr><th>Tài khoản</th><th>Số dư</th><th>Giao dịch gần nhất</th><th>Ghi chú</th></tr></thead><tbody id="wtb"></tbody></table></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>CẦN XỬ LÝ TAY (tiền về nhưng không khớp đơn)</h2><div id="att"></div></div>
 
   <div class="card"><h2>ĐƠN MỚI NHẤT · TỰ LÀM MỚI MỖI 10 GIÂY</h2>
@@ -209,7 +214,7 @@ function refresh(){
   else $("lt").textContent="mất kết nối, đang thử lại...";
  }).then(function(){busy=false});
 }
-function start(){view("dash");refresh();loadCards();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards()}},POLL)}
+function start(){view("dash");refresh();loadCards();loadWallets();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards();loadWallets()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -265,6 +270,22 @@ function loadCards(){
    tr.appendChild(ac);tb.appendChild(tr);
   });
   if(!d.items.length){var tr=el("tr"),td=el("td","empty","Chưa có thẻ nào.");td.colSpan=8;tr.appendChild(td);tb.appendChild(tr)}
+ }).catch(function(){});
+}
+function loadWallets(){
+ return rpc("admin_wallet_list",{p_limit:100}).then(function(d){
+  $("wsm").textContent="Tổng ví khách: "+money(d.total_customer)+(d.total_admin?" · Ví admin (không tính): "+money(d.total_admin):"");
+  var tb=$("wtb");tb.innerHTML="";
+  d.items.forEach(function(w){
+   var tr=el("tr"),dt=w.last_tx?new Date(w.last_tx):null;
+   tr.appendChild(el("td","",w.email||"?"));
+   var b=el("td","",money(w.balance));b.style.fontWeight="700";tr.appendChild(b);
+   tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));
+   var td=el("td");
+   if(w.is_admin){td.appendChild(el("span","bd wn","ADMIN"));if(Number(w.self_adjust)!==0)td.appendChild(el("span","muted"," Admin tự chỉnh sửa ("+(w.self_adjust>0?"+":"−")+money(Math.abs(w.self_adjust))+")"))}
+   tr.appendChild(td);tb.appendChild(tr);
+  });
+  if(!d.items.length){var tr=el("tr"),td=el("td","empty","Chưa có ví nào còn tiền.");td.colSpan=4;tr.appendChild(td);tb.appendChild(tr)}
  }).catch(function(){});
 }
 $("cen").onclick=function(){rpc("admin_card_settings",{p_enabled:!CEN}).then(function(){loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};

@@ -528,7 +528,9 @@ var CARDS={
  "Viettel":{10:8000,20:16000,30:24000,50:43000,100:86000,200:172000,300:258000,500:415000,1000:830000},
  "Vinaphone":{10:8350,20:16800,30:25200,50:43500,100:88000,200:178000,300:265500,500:442500},
  "Garena":{5:4350,10:8700,20:17400,50:43500,100:87000,200:174000,500:435000},
- "Zing":{10:8700,20:17400,50:43500,100:87000,200:174000,500:435000,1000:870000}
+ "Zing":{10:8700,20:17400,50:43500,100:87000,200:174000,500:435000,1000:870000},
+ "Mobifone":{10:8450,20:16900,30:25350,50:42250,100:84500,200:169000,300:252000,500:420000},
+ "Vietnamobile":{10:6200,20:12400,30:18600,50:31000,100:62000,200:124000,300:186000,500:310000}
 };
 (function(){
  var t=document.getElementById("cft"),b=document.getElementById("cfb"),n=document.getElementById("cfn");
@@ -543,7 +545,7 @@ var CARDS={
   Array.prototype.forEach.call(t.children,function(x){x.classList.toggle("on",x.textContent===name)});
  }
  Object.keys(CARDS).forEach(function(k,i){var x=document.createElement("button");x.type="button";x.textContent=k;x.onclick=function(){draw(k)};t.appendChild(x)});
- n.textContent="Chọn đúng nhà mạng và mệnh giá. Phí đã gồm thuế. Mobifone và các nhà mạng khác: nhắn shop để báo phí.";
+ n.textContent="Chọn đúng nhà mạng và mệnh giá. Phí đã gồm thuế. Nhà mạng khác: nhắn shop để báo phí.";
  draw("Viettel");
 })();
 function closeOv(){ov.classList.remove("on");document.body.style.overflow=""}
@@ -624,6 +626,7 @@ function vi(m){m=String(m||"");
  if(/NOT_ADMIN/.test(m))return "Tài khoản này không có quyền admin.";
  if(/BAD_AMOUNT/.test(m))return "Số tiền không hợp lệ (tối đa 100.000.000đ mỗi lần).";
  if(/NEGATIVE_BALANCE/.test(m))return "Số dư không thể âm, hãy trừ ít hơn.";
+ if(/HAS_BALANCE/.test(m))return "Tài khoản còn tiền trong ví, bạn cần xác nhận xóa.";
  if(/HAS_ORDERS/.test(m))return "Tài khoản đã có đơn mua nên không xóa được (để giữ lịch sử bán hàng).";
  if(/CANT_DELETE/.test(m))return "Không xóa được tài khoản admin hoặc chính bạn.";
  if(/NO_USER/.test(m))return "Không tìm thấy tài khoản.";
@@ -1034,7 +1037,7 @@ $("dcopy").onclick=function(){var t=$("dcode").textContent;if(t&&t!=="—")cp(t,
 $("dall").onclick=function(){$("bhis").click()};
 
 /* ---------------- quản trị (chỉ hiện với admin, quyền kiểm tra ở database) ---------------- */
-function rs(l){return l.reason==="topup"?"Nạp tiền":l.reason==="admin_adjust"?"Admin chỉnh số dư":l.reason==="purchase_acc"?"Mua acc":l.reason==="card_exchange"?"Đổi thẻ cào":(Number(l.delta)<0?"Mua code":"Cộng tiền")}
+function rs(l){return l.reason==="topup"?"Nạp tiền":l.reason==="admin_adjust"?"Admin chỉnh số dư":l.reason==="admin_self"?"Admin tự chỉnh sửa":l.reason==="purchase_acc"?"Mua acc":l.reason==="card_exchange"?"Đổi thẻ cào":(Number(l.delta)<0?"Mua code":"Cộng tiền")}
 ["btop","bhis","bpf","bpw"].forEach(function(id){$(id).addEventListener("click",function(){$("aadm").style.display="none";$("acard").style.display="none"})});
 $("badm").addEventListener("click",function(){$("acard").style.display="none"});
 $("badm").onclick=function(){
@@ -1043,7 +1046,7 @@ $("badm").onclick=function(){
  if(box.style.display===""){box.style.display="none";return}
  box.style.display="";box.innerHTML="";
  var u=mk("div","upc");u.appendChild(mk("h3","","QUẢN TRỊ TÀI KHOẢN"));
- u.appendChild(mk("div","ubk","Email đã được che bớt. Muốn tìm đúng tài khoản, gõ email đầy đủ hoặc một phần email."));
+ u.appendChild(mk("div","ubk","Gõ email đầy đủ hoặc một phần email để tìm tài khoản. Số dư admin tự chỉnh cho chính mình sẽ không tính vào doanh thu và tổng ví khách."));
  var sr=mk("input");sr.maxLength=80;sr.placeholder="Tìm theo email...";sr.autocomplete="off";
  var lb=mk("label","","Tìm tài khoản");lb.appendChild(sr);u.appendChild(lb);
  var ch=mk("div","chips"),cb={},list=mk("div","");
@@ -1086,7 +1089,7 @@ $("badm").onclick=function(){
    bp.disabled=bm.disabled=true;mm.textContent="";
    rpc("admin_adjust_balance",{p_user:x.id,p_delta:sg*a,p_note:ni.value.trim()},true).then(function(r){
     x.balance=r.balance;pb();ai.value=ni.value="";
-    mm.style.color="#1f9d57";mm.textContent="✅ Đã "+(sg>0?"cộng ":"trừ ")+money(a)+". Số dư mới: "+money(x.balance);
+    mm.style.color="#1f9d57";mm.textContent="✅ Đã "+(sg>0?"cộng ":"trừ ")+money(a)+". Số dư mới: "+money(x.balance)+(x.is_me?" · Admin tự chỉnh sửa (không tính vào doanh thu/ví khách)":"");
     if(x.is_me)refreshWallet();
    }).catch(function(e){mm.textContent=vi(e.message)}).then(function(){bp.disabled=bm.disabled=false});
   }
