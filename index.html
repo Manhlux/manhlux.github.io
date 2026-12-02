@@ -344,6 +344,8 @@ table.pt th:last-child{text-align:right}
 .ptb .warnp{background:#fff4d6;border-radius:10px;padding:9px 11px;color:#7a5400}
 html[data-theme=dark]{--navbg:rgba(24,35,59,.95);--g1:#16233f;--g2:#0b1220;--bg:#0f1729;--card:#18233b;--text:#e6edf9;--muted:#94a3c4;--line:#2a3a5c;--field:#1d2a47;--soft:#1f2f52;color-scheme:dark}
 html[data-theme=dark] img.logo{filter:none}
+#mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:58px;z-index:98;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:0}
+#mus.on{border-color:var(--gold);color:var(--gold2)}
 #thm{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:98;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:0}
 .mq{overflow:hidden;white-space:nowrap;margin:14px 0 4px;padding:9px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .mq span{display:inline-block;padding-left:100%;font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--gold2);animation:mqrun 28s linear infinite!important}
@@ -1503,7 +1505,7 @@ function accEditor(a){
     var base=folder+"/"+i+"-"+rid()+ext(it.blob);
     it.path=base;
     return upImg(base,it.blob,tok).then(function(){return upImg(thumbOf(base),it.tblob,tok)})})},Promise.resolve())
-   .then(function(){return rpc("admin_save_account",{p_id:a?a.id:null,p_title:ti.value.trim(),p_game:gm.value,p_price:price,p_descr:ds.value,p_tags:tags,p_images:items.map(function(it){return it.path}),p_cred:cr.value})})
+   .then(function(){return rpc("admin_save_account",{p_id:a?a.id:null,p_title:ti.value.trim(),p_game:gm.value,p_price:price,p_descr:ds.value,p_tags:tags,p_images:items.map(function(it){return it.path}),p_cred:cr.value},true)})
    .then(function(){delImgs(removed,tok);shClose();accLoad(true)});
   }).catch(function(e){busy=false;save.disabled=false;save.textContent=a?"LƯU THAY ĐỔI":"ĐĂNG ACC";var m=vi(e.message);say(m.indexOf("Có lỗi")===0?e.message:m,"er")});
  };
@@ -1564,6 +1566,20 @@ fetch(SU+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SK,"Conte
  c.appendChild(x);c.appendChild(h);c.appendChild(b);c.appendChild(s);w.appendChild(c);document.body.appendChild(w);
 }).catch(function(){});
 })();
+</script>
+<button id="mus" type="button" aria-label="Bật/tắt nhạc">🔇</button>
+<audio id="aud" src="https://vljtfvukylwsoxkwfpvo.supabase.co/storage/v1/object/public/nhac/nhac-nen.mp3" loop preload="none"></audio>
+<script>
+(function(){var b=document.getElementById("mus"),a=document.getElementById("aud");a.volume=.4;
+function g(){try{return localStorage.getItem("music")}catch(e){return null}}function st(v){try{localStorage.setItem("music",v)}catch(e){}}
+function paint(){var on=!a.paused;b.textContent=on?"🎵":"🔇";b.classList.toggle("on",on)}
+function play(){var p=a.play();if(p&&p.then)p.then(paint).catch(paint);else paint()}
+b.onclick=function(e){e.stopPropagation();if(a.paused){st("on");play()}else{st("off");a.pause();paint()}};
+a.onplay=a.onpause=paint;
+/* trình duyệt không cho tự phát tiếng: nhạc bắt đầu ở lần chạm đầu tiên (trừ khi khách đã tắt) */
+if(g()!=="off"){var first=function(e){if(e&&e.target===b)return;document.removeEventListener("pointerdown",first,true);if(g()!=="off")play()};document.addEventListener("pointerdown",first,true);}
+document.addEventListener("visibilitychange",function(){if(document.hidden&&!a.paused){a.pause();a._h=1}else if(!document.hidden&&a._h){a._h=0;if(g()!=="off")play()}});
+paint()})();
 </script>
 <button id="thm" type="button" aria-label="Đổi giao diện sáng/tối">🌙</button>
 <script>

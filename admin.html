@@ -130,7 +130,7 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
 <script>
 var SB_URL="https://vljtfvukylwsoxkwfpvo.supabase.co";
 var SB_KEY="sb_publishable_QcD_eymXtMtD_kXUbZH_dA_op5lDAv4";
-var LOW=5,POLL=10000; // cảnh báo khi code Neo hoặc Ultra còn ít hơn LOW
+var LOW=5,POLL=10000; // cảnh báo khi code Life, Neo hoặc Ultra còn ít hơn LOW
 var S=null,timer=null,lastId=null,mute=false,busy=false;
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -172,10 +172,10 @@ function render(d){
  $("ot").textContent=num(ok);$("ots").textContent=(od.pending||0)+" đơn đang chờ thanh toán";
  $("us").textContent=num(d.users);$("uss").textContent="+"+d.users_today+" hôm nay";
  $("wt").textContent=money(d.wallet_total);$("wts").textContent=d.wallet_count+" ví đang có tiền";
- var n=d.stock.neo,u=d.stock.ultra;
- $("sk").textContent="Neo "+num(n)+" · Ultra "+num(u);
- $("stc").classList.toggle("warn",n<LOW||u<LOW);
- $("sks").textContent=(n<LOW||u<LOW)?"⚠ Sắp hết, cần nhập thêm code":"Còn đủ để bán";
+ var l=d.stock.life||0,n=d.stock.neo,u=d.stock.ultra;
+ $("sk").textContent="Life "+num(l)+" · Neo "+num(n)+" · Ultra "+num(u);
+ $("stc").classList.toggle("warn",l<LOW||n<LOW||u<LOW);
+ $("sks").textContent=(l<LOW||n<LOW||u<LOW)?"⚠ Sắp hết, cần nhập thêm code":"Còn đủ để bán";
  $("tp").textContent=money(d.topup_today);
  // biểu đồ 7 ngày
  var b=$("bars");b.innerHTML="";var mx=1;d.week.forEach(function(w){if(w.rev>mx)mx=w.rev});
