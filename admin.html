@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f8ff">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f8ff" id="tc">
 <title>MANH LUX · Admin</title>
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
-:root{--bg:#f3f8ff;--card:#fff;--pri:#3d7be8;--pri2:#2a62c9;--text:#1b2540;--muted:#64748f;--line:#dbe6f6;--ok:#1f9d57;--bad:#d93a3a;--warn:#d98a00}
+:root{--g1:#dcebff;--g2:#fff;--inp:#fff;--bg:#f3f8ff;--card:#fff;--pri:#3d7be8;--pri2:#2a62c9;--text:#1b2540;--muted:#64748f;--line:#dbe6f6;--ok:#1f9d57;--bad:#d93a3a;--warn:#d98a00}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at top,#dcebff 0%,var(--bg) 55%,#fff 100%) fixed;color:var(--text);min-height:100vh}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at top,var(--g1) 0%,var(--bg) 55%,var(--g2) 100%) fixed;color:var(--text);min-height:100vh}
 .wrap{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .top h1{margin:0;font-size:20px;letter-spacing:.5px;color:var(--pri2);flex:1}
 .live{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.3}}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--inp);color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
 button.pri{background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff;border:none}
 button:disabled{opacity:.6;cursor:default}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(40,90,180,.07)}
@@ -47,6 +48,9 @@ td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 #err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
 .hide{display:none!important}
 .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+html[data-theme=dark]{--g1:#16233f;--g2:#0b1220;--inp:#1d2a47;--bg:#0f1729;--card:#18233b;--text:#e6edf9;--muted:#94a3c4;--line:#2a3a5c;--pri2:#7fb0ff;color-scheme:dark}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--inp);color:var(--text)}
+html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{background:#401c1c}html[data-theme=dark] .bd.wn{background:#41330f}
 </style></head><body>
 <div class="wrap">
 
@@ -89,6 +93,13 @@ td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
     <div class="card"><h2>ĐƠN THÀNH CÔNG / THẤT BẠI</h2><div id="sum"></div>
       <div class="row2" style="margin-top:10px"><button class="pri hide" id="fw">GIAO ĐƠN ĐANG CHỜ CODE</button><span class="empty" id="fm"></span></div>
     </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h2>THÔNG BÁO CHO KHÁCH</h2>
+    <div class="muted" style="margin-bottom:8px">Hiện khi khách vào web. Khách có thể bấm X hoặc "Bỏ qua 2 giờ". Sửa nội dung thì thông báo hiện lại cho mọi người.</div>
+    <input id="ntt" maxlength="100" placeholder="Tiêu đề" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+    <textarea id="ntb" rows="4" maxlength="1500" placeholder="Nội dung thông báo" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
+    <div class="row2"><label><input type="checkbox" id="nte"> Đang bật</label><button class="pri" id="nts">LƯU THÔNG BÁO</button><span class="empty" id="ntm"></span></div>
   </div>
 
   <div class="card" style="margin-bottom:14px"><h2>ĐỔI THẺ CÀO TỰ ĐỘNG</h2>
@@ -214,7 +225,7 @@ function refresh(){
   else $("lt").textContent="mất kết nối, đang thử lại...";
  }).then(function(){busy=false});
 }
-function start(){view("dash");refresh();loadCards();loadWallets();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards();loadWallets()}},POLL)}
+function start(){view("dash");loadNotice();refresh();loadCards();loadWallets();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards();loadWallets()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -292,7 +303,15 @@ $("cen").onclick=function(){rpc("admin_card_settings",{p_enabled:!CEN}).then(fun
 $("csv").onclick=function(){var v=parseFloat(String($("cex").value).replace(",","."));if(!(v>=0&&v<=50)){cmsg("Phí từ 0 đến 50.");return}
  rpc("admin_card_settings",{p_extra:v}).then(function(){cmsg("Đã lưu phí "+v+"%");loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};
 $("cfl").onchange=loadCards;
+function loadNotice(){fetch(SB_URL+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(!n)return;$("ntt").value=n.title||"";$("ntb").value=n.body||"";$("nte").checked=!!n.enabled}).catch(function(){})}
+$("nts").onclick=function(){rpc("admin_set_notice",{p_enabled:$("nte").checked,p_title:$("ntt").value,p_body:$("ntb").value}).then(function(){$("ntm").textContent="Đã lưu ✓"}).catch(function(x){$("ntm").textContent="Lỗi: "+x.message})};
 loadS();
 if(S)start();else view("login");
+</script>
+<button id="thm" type="button" aria-label="Đổi giao diện sáng/tối" style="position:fixed;bottom:14px;right:14px;z-index:50;width:40px;height:40px;border-radius:50%;padding:0;font-size:18px"></button>
+<script>
+(function(){var b=document.getElementById("thm"),h=document.documentElement,tc=document.getElementById("tc");
+function paint(){var d=h.getAttribute("data-theme")==="dark";b.textContent=d?"☀️":"🌙";if(tc)tc.setAttribute("content",d?"#0f1729":"#f3f8ff")}
+b.onclick=function(){var d=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",d);try{localStorage.setItem("theme",d)}catch(e){}paint()};paint()})();
 </script>
 </body></html>
