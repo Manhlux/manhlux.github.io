@@ -525,12 +525,14 @@ var ov=document.getElementById("ov"),xb=document.getElementById("x");
    Số "net" bên dưới là tiền thực nhận của chỗ đổi thẻ theo từng mệnh giá. */
 var CARD_EXTRA=1;
 var CARDS={
- "Viettel":{10:8000,20:16000,30:24000,50:43000,100:86000,200:172000,300:258000,500:415000,1000:830000},
- "Vinaphone":{10:8350,20:16800,30:25200,50:43500,100:88000,200:178000,300:265500,500:442500},
- "Garena":{5:4350,10:8700,20:17400,50:43500,100:87000,200:174000,500:435000},
- "Zing":{10:8700,20:17400,50:43500,100:87000,200:174000,500:435000,1000:870000},
+ "Viettel":{10:8250,20:16500,30:24750,50:42250,100:84500,200:169000,300:253500,500:415000,1000:830000},
+ "Vinaphone":{10:8350,20:16900,30:25350,50:43750,100:88000,200:179000,300:267000,500:445000},
  "Mobifone":{10:8450,20:16900,30:25350,50:42250,100:84500,200:169000,300:252000,500:420000},
- "Vietnamobile":{10:6200,20:12400,30:18600,50:31000,100:62000,200:124000,300:186000,500:310000}
+ "Vietnamobile":{10:6200,20:12400,30:18600,50:31000,100:62000,200:124000,300:186000,500:310000},
+ "Garena":{5:4325,10:8650,20:17300,50:43250,100:86500,200:173000,500:432500},
+ "Zing":{10:8700,20:17400,50:43500,100:87000,200:174000,500:435000,1000:870000},
+ "Vcoin":{10:8700,20:17400,50:43500,100:87000,200:174000,300:261000,500:432500,1000:865000,2000:1710000,5000:4275000,10000:8550000},
+ "Scoin":{10:8100,20:16200,50:40500,100:81000,200:162000,500:405000,1000:810000,2000:1620000,5000:4050000}
 };
 (function(){
  var t=document.getElementById("cft"),b=document.getElementById("cfb"),n=document.getElementById("cfn");
@@ -544,7 +546,10 @@ var CARDS={
   b.innerHTML=h+'</tbody></table>';
   Array.prototype.forEach.call(t.children,function(x){x.classList.toggle("on",x.textContent===name)});
  }
- Object.keys(CARDS).forEach(function(k,i){var x=document.createElement("button");x.type="button";x.textContent=k;x.onclick=function(){draw(k)};t.appendChild(x)});
+ var cur="Viettel";
+ function btns(){t.innerHTML="";Object.keys(CARDS).forEach(function(k){var x=document.createElement("button");x.type="button";x.textContent=k;x.onclick=function(){cur=k;draw(k)};t.appendChild(x)})}
+ btns();
+ window.cardTableRefresh=function(){btns();draw(CARDS[cur]?cur:"Viettel")};
  n.textContent="Chọn đúng nhà mạng và mệnh giá. Phí đã gồm thuế. Nhà mạng khác: nhắn shop để báo phí.";
  draw("Viettel");
 })();
@@ -1119,7 +1124,7 @@ $("badm").onclick=function(){
 };
 
 /* ---------------- ĐỔI THẺ CÀO TỰ ĐỘNG (gọi Edge Function card-submit, kết quả về qua callback) ---------------- */
-var CTEL={"Viettel":"VIETTEL","Vinaphone":"VINAPHONE","Mobifone":"MOBIFONE","Vietnamobile":"VNMOBI","Garena":"GARENA","Zing":"ZING"},CFACE=[10000,20000,30000,50000,100000,200000,300000,500000];
+var CTEL={"Viettel":"VIETTEL","Vinaphone":"VINAPHONE","Mobifone":"MOBIFONE","Vietnamobile":"VNMOBI","Garena":"GARENA","Zing":"ZING","Vcoin":"VCOIN","Scoin":"SCOIN"},CFACE=[10000,20000,30000,50000,100000,200000,300000,500000];
 var CST={pending:["Đang xử lý","#9a6a00"],success:["Thành công","#1f9d57"],wrong_value:["Sai mệnh giá","#1f9d57"],failed:["Thất bại","#d93a3a"],review:["Chờ shop duyệt","#9a6a00"]};
 var cardT=null;
 function stopCardPoll(){if(cardT){clearInterval(cardT);cardT=null}}
@@ -1190,6 +1195,19 @@ $("bcard").onclick=function(){
  }).catch(function(){cfg.textContent="Không tải được, bạn thử lại sau."});
 };
 
+/* tự lấy biểu phí thật từ muathetot (function card-fees); lỗi thì dùng bảng cố định ở trên */
+(function(){
+ if(!OK)return;
+ fetch(SB_URL+"/functions/v1/card-fees").then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ok||!j.fees)return;
+  Object.keys(CTEL).forEach(function(name){
+   var f=j.fees[CTEL[name]];if(!f)return;
+   var o={};Object.keys(f).forEach(function(face){o[Number(face)/1000]=Math.round(Number(face)*(100-f[face])/100)});
+   if(Object.keys(o).length)CARDS[name]=o;
+  });
+  if(window.cardTableRefresh)window.cardTableRefresh();
+ }).catch(function(){});
+})();
 window.cardGate=function(){
  window.WANTCARD=true;
  if(SES){window.WANTCARD=false;if($("acard").style.display!=="")setTimeout(function(){$("bcard").click()},350)}
