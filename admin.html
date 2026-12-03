@@ -48,6 +48,7 @@ td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 #err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
 .hide{display:none!important}
 .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body.hide-pii .pii{filter:blur(6px);user-select:none}
 html[data-theme=dark]{--g1:#16233f;--g2:#0b1220;--inp:#1d2a47;--bg:#0f1729;--card:#18233b;--text:#e6edf9;--muted:#94a3c4;--line:#2a3a5c;--pri2:#7fb0ff;color-scheme:dark}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--inp);color:var(--text)}
 html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{background:#401c1c}html[data-theme=dark] .bd.wn{background:#41330f}
@@ -75,6 +76,7 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <h1>MANH LUX · DASHBOARD</h1>
     <div class="live"><span class="dot"></span><span id="lt">đang tải...</span></div>
     <button id="snd" title="Bật/tắt tiếng báo đơn mới">🔔 Báo đơn: bật</button>
+    <button id="eye" title="Ẩn/hiện email">👁 Email</button>
     <button id="rf">LÀM MỚI</button>
     <button id="lo">ĐĂNG XUẤT</button>
   </div>
@@ -93,6 +95,14 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <div class="card"><h2>ĐƠN THÀNH CÔNG / THẤT BẠI</h2><div id="sum"></div>
       <div class="row2" style="margin-top:10px"><button class="pri hide" id="fw">GIAO ĐƠN ĐANG CHỜ CODE</button><span class="empty" id="fm"></span></div>
     </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h2>ĐƠN CÀY THUÊ (BLOX / STEAL)</h2>
+    <div class="row2" style="margin-bottom:10px">
+      <select id="sfl" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="open">Đang mở (chờ + đang làm)</option><option value="pending">Chờ nhận</option><option value="doing">Đang làm</option><option value="done">Hoàn thành</option><option value="cancelled">Đã hủy</option><option value="all">Tất cả</option></select>
+      <span class="muted" id="ssm"></span><span class="empty" id="smg"></span>
+    </div>
+    <div class="tw"><table><thead><tr><th>Giờ</th><th>Khách</th><th>Hạng mục</th><th>Giá</th><th>Nhân vật</th><th>Đăng nhập</th><th>Ghi chú khách</th><th>Trạng thái</th><th></th></tr></thead><tbody id="stb"></tbody></table></div>
   </div>
 
   <div class="card" style="margin-bottom:14px"><h2>THÔNG BÁO CHO KHÁCH</h2>
@@ -204,7 +214,7 @@ function render(d){
   var tr=el("tr"),dt=new Date(o.created_at),s=stat(o);
   tr.appendChild(el("td","",pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)));
   tr.appendChild(el("td","",o.order_code));
-  tr.appendChild(el("td","",o.email||"(khách vãng lai)"));
+  tr.appendChild(el("td","pii",o.email||"(khách vãng lai)"));
   tr.appendChild(el("td","",String(o.plan).toUpperCase()+" × "+o.qty));
   tr.appendChild(el("td","",money(o.amount)));
   var td=el("td"),bd=el("span","bd "+s[1],s[0]);td.appendChild(bd);tr.appendChild(td);
@@ -225,7 +235,7 @@ function refresh(){
   else $("lt").textContent="mất kết nối, đang thử lại...";
  }).then(function(){busy=false});
 }
-function start(){view("dash");loadNotice();refresh();loadCards();loadWallets();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards();loadWallets()}},POLL)}
+function start(){view("dash");loadNotice();refresh();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards();loadWallets();loadSvc()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -257,7 +267,7 @@ function loadCards(){
   d.items.forEach(function(c){
    var tr=el("tr"),dt=new Date(c.created_at),s=CS[c.status]||[c.status,"wn"];
    tr.appendChild(el("td","",pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)));
-   tr.appendChild(el("td","",c.email||"?"));
+   tr.appendChild(el("td","pii",c.email||"?"));
    tr.appendChild(el("td","",c.telco+" "+money(c.face)));
    tr.appendChild(el("td","",c.code));tr.appendChild(el("td","",c.serial));
    tr.appendChild(el("td","",c.credited?money(c.credited):"–"));
@@ -289,7 +299,7 @@ function loadWallets(){
   var tb=$("wtb");tb.innerHTML="";
   d.items.forEach(function(w){
    var tr=el("tr"),dt=w.last_tx?new Date(w.last_tx):null;
-   tr.appendChild(el("td","",w.email||"?"));
+   tr.appendChild(el("td","pii",w.email||"?"));
    var b=el("td","",money(w.balance));b.style.fontWeight="700";tr.appendChild(b);
    tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));
    var td=el("td");
@@ -303,6 +313,43 @@ $("cen").onclick=function(){rpc("admin_card_settings",{p_enabled:!CEN}).then(fun
 $("csv").onclick=function(){var v=parseFloat(String($("cex").value).replace(",","."));if(!(v>=0&&v<=50)){cmsg("Phí từ 0 đến 50.");return}
  rpc("admin_card_settings",{p_extra:v}).then(function(){cmsg("Đã lưu phí "+v+"%");loadCards()}).catch(function(x){cmsg("Lỗi: "+x.message)})};
 $("cfl").onchange=loadCards;
+
+/* ===== đơn cày thuê ===== */
+var SVS={pending:["Chờ nhận","wn"],doing:["Đang làm","wn"],done:["Hoàn thành","ok"],cancelled:["Đã hủy","bad"]},svNew=null;
+function smsg(t){$("smg").textContent=t||""}
+function wrapTd(t){var d=el("td","",t);d.style.whiteSpace="normal";d.style.maxWidth="220px";d.style.wordBreak="break-word";return d}
+function svSet(o,st){
+ var q={doing:null,done:"Lời nhắn cho khách (không bắt buộc):",cancelled:"Lý do hủy, khách sẽ thấy (không bắt buộc). Tiền sẽ hoàn vào ví khách:"}[st],note="";
+ if(st==="cancelled"&&!confirm("Hủy đơn #"+o.id+" và hoàn "+money(o.price)+" vào ví khách?"))return;
+ if(q){note=prompt(q,"");if(note===null)return}
+ rpc("admin_set_service_status",{p_id:o.id,p_status:st,p_note:note}).then(function(){smsg("Đã cập nhật đơn #"+o.id);loadSvc()}).catch(function(x){smsg("Lỗi: "+(/ORDER_FINAL/.test(x.message)?"đơn đã xong hoặc đã hủy":x.message))});
+}
+function loadSvc(){
+ return rpc("admin_list_service_orders",{p_filter:$("sfl").value,p_limit:60}).then(function(d){
+  $("ssm").textContent="Đơn đang mở: "+d.open+" (mới chưa nhận: "+d.new+") · Hoàn thành hôm nay: "+money(d.done_today);
+  if(svNew!==null&&d.new>svNew)beep();svNew=d.new;
+  var tb=$("stb");tb.innerHTML="";
+  d.items.forEach(function(o){
+   var tr=el("tr"),dt=new Date(o.created_at),s=SVS[o.status]||[o.status,"wn"];
+   tr.appendChild(el("td","",pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)));
+   tr.appendChild(el("td","pii",o.email||"?"));
+   tr.appendChild(wrapTd((o.game==="blox"?"Blox · ":"Steal · ")+o.item));
+   tr.appendChild(el("td","",money(o.price)));
+   tr.appendChild(wrapTd(o.char));tr.appendChild(wrapTd(o.cred||"–"));tr.appendChild(wrapTd(o.note||"–"));
+   var td=el("td"),b=el("span","bd "+s[1],s[0]);td.appendChild(b);if(o.admin_note)td.appendChild(el("span","muted"," "+o.admin_note));tr.appendChild(td);
+   var ac=el("td");
+   if(o.status==="pending"){var a1=el("button","","NHẬN LÀM");a1.onclick=function(){svSet(o,"doing")};ac.appendChild(a1)}
+   if(o.status==="pending"||o.status==="doing"){
+    var a2=el("button","pri","XONG");a2.style.marginLeft="6px";a2.onclick=function(){svSet(o,"done")};ac.appendChild(a2);
+    var a3=el("button","","HỦY & HOÀN TIỀN");a3.style.marginLeft="6px";a3.onclick=function(){svSet(o,"cancelled")};ac.appendChild(a3)}
+   tr.appendChild(ac);tb.appendChild(tr);
+  });
+  if(!d.items.length){var tr=el("tr"),td=el("td","empty","Không có đơn nào.");td.colSpan=9;tr.appendChild(td);tb.appendChild(tr)}
+ }).catch(function(){});
+}
+$("sfl").onchange=loadSvc;
+$("eye").onclick=function(){var h=!document.body.classList.contains("hide-pii");document.body.classList.toggle("hide-pii",h);try{localStorage.setItem("hidepii",h?"1":"0")}catch(e){}$("eye").textContent=h?"🙈 Email":"👁 Email"};
+try{if(localStorage.getItem("hidepii")==="1"){document.body.classList.add("hide-pii");$("eye").textContent="🙈 Email"}}catch(e){}
 function loadNotice(){fetch(SB_URL+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(!n)return;$("ntt").value=n.title||"";$("ntb").value=n.body||"";$("nte").checked=!!n.enabled}).catch(function(){})}
 $("nts").onclick=function(){rpc("admin_set_notice",{p_enabled:$("nte").checked,p_title:$("ntt").value,p_body:$("ntb").value}).then(function(){$("ntm").textContent="Đã lưu ✓"}).catch(function(x){$("ntm").textContent="Lỗi: "+x.message})};
 loadS();
