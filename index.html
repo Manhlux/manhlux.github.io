@@ -156,6 +156,7 @@ a.btn.main{box-shadow:0 8px 22px rgba(61,123,232,.35)}
 .logo{box-shadow:0 0 22px rgba(61,123,232,.3)}
 .form{box-shadow:0 4px 18px rgba(40,90,180,.08)}
 .card{box-shadow:0 2px 10px rgba(40,90,180,.07)}
+#cfts{margin:2px 0 12px}
 /* ===== form đăng nhập kiểu SePay ===== */
 .ah{text-align:left;margin:2px 0 20px}
 .ah h2{margin:0 0 6px;font-size:26px;line-height:1.2;color:var(--text);letter-spacing:-.3px}
@@ -636,6 +637,7 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
         <div class="fld" id="f-pass"><label for="apass"><span id='apl'>Mật khẩu</span></label><div class="inp"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><input type="password" id="apass" placeholder="Mật khẩu" autocomplete="current-password" maxlength="72"><button type="button" class="eye" data-t="apass" aria-label="Hiện mật khẩu"></button></div><div class="pwm" id="pwm" style="display:none"><i id="pwb"></i></div><div class="pwt" id="pwt"></div></div>
         <div class="fld" id="a2l" style="display:none"><label for="apass2">Nhập lại mật khẩu</label><div class="inp"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><input type="password" id="apass2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" maxlength="72"><button type="button" class="eye" data-t="apass2" aria-label="Hiện mật khẩu"></button></div></div>
         <div class="frow" id="aforgot-row"><button type="button" class="tl" id="aforgot">Quên mật khẩu?</button></div>
+        <div id="cfts"></div>
         <button type="submit" id="asub">ĐĂNG NHẬP</button>
         <div id="amsg"></div>
       </form>
@@ -944,6 +946,7 @@ function vi(m){m=String(m||"");
  if(/BAD_NAME/.test(m))return "Tên hiển thị dài 2 đến 20 ký tự, không dùng ký tự đặc biệt như < > & @ / :";
  if(/different from the old|same.*password/i.test(m))return "Mật khẩu mới phải khác mật khẩu cũ.";
  if(/jwt|expired|session|otp/i.test(m))return "Link đã hết hạn hoặc đã được dùng. Bạn gửi lại link mới nhé.";
+ if(/captcha/i.test(m))return "Xác minh con người chưa hợp lệ hoặc đã hết hạn, bạn thử lại nhé.";
  if(/Invalid login/i.test(m))return "Sai email hoặc mật khẩu.";
  if(/not confirmed/i.test(m))return "Email chưa được xác nhận. Bạn mở email và bấm link xác nhận trước.";
  if(/already|registered/i.test(m))return "Email này đã đăng ký, bạn chuyển sang Đăng nhập.";
@@ -1061,6 +1064,27 @@ setInterval(function(){if(!document.hidden&&SES&&svcGame()&&$("svc").style.displ
 form.addEventListener("submit",function(e){if(isU()||svcGame()){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* ---------------- đăng nhập / đăng ký / quên mật khẩu ---------------- */
+/* ---------------- CAPTCHA Cloudflare Turnstile (chống bot) ----------------
+   Dán Site Key (khóa công khai) lấy ở Cloudflare > Turnstile vào dòng dưới.
+   Để trống = tắt captcha (trang vẫn chạy bình thường). */
+var TS_KEY="0x4AAAAAAGgBST-6_ELmnLNX";
+var tsW=null,tsTok="",tsQ=null;
+function tsLoad(cb){
+ if(window.turnstile){cb();return}
+ if(tsQ){tsQ.push(cb);return}
+ tsQ=[cb];var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
+ s.onload=function(){var q=tsQ;tsQ=null;q.forEach(function(f){f()})};
+ s.onerror=function(){tsQ=null};
+ document.head.appendChild(s);
+}
+function tsMount(){
+ if(!TS_KEY||tsW!==null)return;var box=document.getElementById("cfts");if(!box)return;
+ tsLoad(function(){if(tsW!==null)return;
+  tsW=window.turnstile.render(box,{sitekey:TS_KEY,theme:"auto",language:"vi",size:"flexible",
+   callback:function(t){tsTok=t},"expired-callback":function(){tsTok=""},"error-callback":function(){tsTok=""}})});
+}
+function tsReset(){tsTok="";if(window.turnstile&&tsW!==null){try{window.turnstile.reset(tsW)}catch(e){}}}
+function cap(o){if(TS_KEY&&tsTok)o.gotrue_meta_security={captcha_token:tsTok};return o}
 var AM="login",rtok=null,cdT=null;
 var T={login:["Chào mừng trở lại","Đăng nhập để nạp ví và mua code tự động","ĐĂNG NHẬP"],
  reg:["Tạo tài khoản mới","Đăng ký bằng email để nạp ví và mua code tự động","TẠO TÀI KHOẢN"],
@@ -1100,6 +1124,7 @@ function setAuth(m){
  else if(m==="reg")L("Đã có tài khoản? ","Đăng nhập","login");
  else if(m==="forgot")L("","← Quay lại đăng nhập","login");
  else L("","Hủy","login");
+ tsMount();$("cfts").style.display=(m==="reset"||!TS_KEY)?"none":"";
  msg("");
 }
 Array.prototype.forEach.call(document.querySelectorAll(".eye"),function(b){
@@ -1114,7 +1139,7 @@ function cool(b){
 }
 function resendBtn(mail){
  var b=mk("button","tl pri","Gửi lại email xác nhận");b.type="button";
- b.onclick=function(){b.disabled=true;authCall("resend"+redir(),{type:"signup",email:mail}).then(function(){msg("Đã gửi lại email xác nhận tới "+mail+". Bạn kiểm tra cả mục Thư rác nhé.",true)}).catch(function(x){msg(vi(x.message))})};
+ b.onclick=function(){if(TS_KEY&&!tsTok){msg("Bạn hãy hoàn tất ô xác minh con người rồi bấm gửi lại.");return}b.disabled=true;authCall("resend"+redir(),cap({type:"signup",email:mail})).then(function(){msg("Đã gửi lại email xác nhận tới "+mail+". Bạn kiểm tra cả mục Thư rác nhé.",true)}).catch(function(x){msg(vi(x.message))}).then(tsReset)};
  $("amsg").appendChild(b);
 }
 $("af").addEventListener("submit",function(e){
@@ -1124,18 +1149,19 @@ $("af").addEventListener("submit",function(e){
  if(m!=="reset"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg("Email chưa đúng định dạng.");return}
  if(m!=="forgot"&&pw.length<8){msg("Mật khẩu tối thiểu 8 ký tự.");return}
  if((m==="reg"||m==="reset")&&pw!==$("apass2").value){msg("Hai mật khẩu chưa giống nhau.");return}
+ if(TS_KEY&&m!=="reset"&&!tsTok){msg("Bạn hãy hoàn tất ô xác minh con người trước nhé.");return}
  var b=$("asub"),old=b.textContent;b.disabled=true;b.textContent="ĐANG XỬ LÝ...";
  var p;
- if(m==="forgot")p=authCall("recover"+redir(),{email:mail}).then(function(){
+ if(m==="forgot")p=authCall("recover"+redir(),cap({email:mail})).then(function(){
    msg("Nếu email này đã đăng ký, mình vừa gửi link đặt lại mật khẩu tới "+mail+". Bạn kiểm tra cả mục Thư rác nhé.",true);cool(b)});
  else if(m==="reset")p=authUser(rtok.at,{password:pw}).then(function(u){
    SES={at:rtok.at,rt:rtok.rt,exp:rtok.exp,email:u.email||""};saveSes();rtok=null;
    $("apass").value="";$("apass2").value="";showIn();note("✅ Đã đổi mật khẩu thành công.")});
- else p=(m==="reg"?authCall("signup"+redir(),{email:mail,password:pw}):authCall("token?grant_type=password",{email:mail,password:pw})).then(function(j){
+ else p=(m==="reg"?authCall("signup"+redir(),cap({email:mail,password:pw})):authCall("token?grant_type=password",cap({email:mail,password:pw}))).then(function(j){
    if(j.access_token){setSes(j);if(!SES.email){SES.email=mail;saveSes()}$("apass").value="";$("apass2").value="";showIn()}
    else msg("Đã gửi email xác nhận tới "+mail+". Bạn bấm link trong email (xem cả Thư rác) rồi quay lại đăng nhập.",true)});
  p.catch(function(x){msg(vi(x.message));if(/not confirmed/i.test(x.message))resendBtn(mail)})
-  .then(function(){if(!cdT){b.disabled=false;b.textContent=old}});
+  .then(function(){tsReset();if(!cdT){b.disabled=false;b.textContent=old}});
 });
 $("alogout").onclick=function(){
  var t=SES&&SES.at;SES=null;saveSes();if(t)authCall("logout",{},t).catch(function(){});showOut();

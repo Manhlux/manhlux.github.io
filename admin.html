@@ -61,6 +61,7 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
   <form id="lf">
     <label for="em">Email</label><input id="em" type="email" autocomplete="email">
     <label for="pw">Mật khẩu</label><input id="pw" type="password" autocomplete="current-password">
+    <div id="cfts" style="margin:4px 0 12px"></div>
     <button class="pri" type="submit" id="lb" style="width:100%;padding:13px;font-size:14px">ĐĂNG NHẬP</button>
   </form>
   <div id="err"></div>
@@ -152,6 +153,27 @@ function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function money(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"đ"}
 function num(n){return String(Number(n)||0).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+/* ---------------- CAPTCHA Cloudflare Turnstile (chống bot) ----------------
+   Dán Site Key (khóa công khai) lấy ở Cloudflare > Turnstile vào dòng dưới.
+   Để trống = tắt captcha (trang vẫn chạy bình thường). */
+var TS_KEY="0x4AAAAAAGgBST-6_ELmnLNX";
+var tsW=null,tsTok="",tsQ=null;
+function tsLoad(cb){
+ if(window.turnstile){cb();return}
+ if(tsQ){tsQ.push(cb);return}
+ tsQ=[cb];var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
+ s.onload=function(){var q=tsQ;tsQ=null;q.forEach(function(f){f()})};
+ s.onerror=function(){tsQ=null};
+ document.head.appendChild(s);
+}
+function tsMount(){
+ if(!TS_KEY||tsW!==null)return;var box=document.getElementById("cfts");if(!box)return;
+ tsLoad(function(){if(tsW!==null)return;
+  tsW=window.turnstile.render(box,{sitekey:TS_KEY,theme:"auto",language:"vi",size:"flexible",
+   callback:function(t){tsTok=t},"expired-callback":function(){tsTok=""},"error-callback":function(){tsTok=""}})});
+}
+function tsReset(){tsTok="";if(window.turnstile&&tsW!==null){try{window.turnstile.reset(tsW)}catch(e){}}}
+function cap(o){if(TS_KEY&&tsTok)o.gotrue_meta_security={captcha_token:tsTok};return o}
 function pad(n){return ("0"+n).slice(-2)}
 function loadS(){try{S=JSON.parse(sessionStorage.getItem("adm")||"null")}catch(e){S=null}}
 function saveS(){try{if(S)sessionStorage.setItem("adm",JSON.stringify(S));else sessionStorage.removeItem("adm")}catch(e){}}
@@ -168,7 +190,7 @@ function token(){
  return post("/auth/v1/token?grant_type=refresh_token",{refresh_token:S.rt}).then(function(j){setS(j,S.email);return S.at});
 }
 function rpc(n,a){return token().then(function(t){return post("/rest/v1/rpc/"+n,a,t)})}
-function view(v){["login","deny","dash"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
+function view(v){if(v==="login")setTimeout(tsMount,0);["login","deny","dash"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
 function logout(){S=null;saveS();clearInterval(timer);timer=null;lastId=null;view("login")}
 
 var ST={delivered:["Thành công","ok"],underpaid:["Thiếu tiền","bad"],waiting_stock:["Hết code","bad"]};
@@ -269,10 +291,11 @@ $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
  if(!em||!pw){$("err").textContent="Nhập email và mật khẩu.";return}
+ if(TS_KEY&&!tsTok){$("err").textContent="Bạn hãy hoàn tất ô xác minh con người trước.";return}
  var b=$("lb");b.disabled=true;b.textContent="ĐANG ĐĂNG NHẬP...";
- post("/auth/v1/token?grant_type=password",{email:em,password:pw}).then(function(j){setS(j,em);$("pw").value="";start()})
-  .catch(function(x){$("err").textContent=/Invalid login/i.test(x.message)?"Sai email hoặc mật khẩu.":"Không đăng nhập được: "+x.message})
-  .then(function(){b.disabled=false;b.textContent="ĐĂNG NHẬP"});
+ post("/auth/v1/token?grant_type=password",cap({email:em,password:pw})).then(function(j){setS(j,em);$("pw").value="";start()})
+  .catch(function(x){$("err").textContent=/Invalid login/i.test(x.message)?"Sai email hoặc mật khẩu.":"Không đăng nhập được: "+(/captcha/i.test(x.message)?"xác minh con người chưa hợp lệ, thử lại":x.message)})
+  .then(function(){tsReset();b.disabled=false;b.textContent="ĐĂNG NHẬP"});
 });
 $("lo").onclick=$("dlo").onclick=logout;
 $("rf").onclick=refresh;
