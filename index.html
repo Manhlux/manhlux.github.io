@@ -644,8 +644,8 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
     <div id="ain" class="dsh" style="display:none">
       <div class="dsh-hero dsh-a">
         <div class="dsh-top">
-          <div class="dsh-av pii" id="dav">?</div>
-          <div class="dsh-who"><b id="awho" class="pii"></b><small id="dmail" class="pii"></small></div>
+          <div class="dsh-av" id="dav">?</div>
+          <div class="dsh-who"><b id="awho"></b><small id="dmail" class="pii"></small></div>
           <button type="button" class="dsh-eye" id="eye" aria-label="Ẩn/hiện email"><svg viewBox="0 0 24 24" id="eyei"></svg></button>
           <button type="button" class="dsh-out" id="alogout" aria-label="Đăng xuất"><svg viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg>Đăng xuất</button>
         </div>
@@ -925,7 +925,7 @@ function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function cp(text,b){try{navigator.clipboard.writeText(text);var o=b.textContent;b.textContent="ĐÃ SAO CHÉP ✓";setTimeout(function(){b.textContent=o},1800)}catch(x){}}
 function vi(m){m=String(m||"");
  if(/NOT_ADMIN/.test(m))return "Tài khoản này không có quyền admin.";
- if(/BAD_AMOUNT/.test(m))return "Số tiền không hợp lệ (tối đa 100.000.000đ mỗi lần).";
+ if(/BAD_AMOUNT/.test(m))return "Số tiền không hợp lệ (tối đa 1.000.000.000.000.000đ mỗi lần).";
  if(/NEGATIVE_BALANCE/.test(m))return "Số dư không thể âm, hãy trừ ít hơn.";
  if(/HAS_BALANCE/.test(m))return "Tài khoản còn tiền trong ví, bạn cần xác nhận xóa.";
  if(/HAS_ORDERS/.test(m))return "Tài khoản đã có đơn mua nên không xóa được (để giữ lịch sử bán hàng).";
@@ -1363,6 +1363,7 @@ function dWho(){
  var n=$("awho").textContent||"",e=(SES&&SES.email)||(PF&&PF.email)||"";
  $("dav").textContent=(n||e||"?").charAt(0).toUpperCase();
  $("dmail").textContent=(n&&e&&n!==e)?e:"";
+ $("awho").classList.toggle("pii",n.indexOf("@")>=0);
 }
 function pCode(){var c=$("dcode");if(c&&W&&W.topup_code)c.textContent=W.topup_code}
 function cnt(el,to,fmt){
@@ -1457,7 +1458,7 @@ $("badm").onclick=function(){
   var bl=mk("div","","");function pb(){bl.textContent="Số dư "+money(x.balance)+" · "+x.orders+" đơn"}pb();d.appendChild(bl);
   var act=mk("div",""),b1=mk("button","mini","CHỈNH SỐ DƯ");b1.type="button";act.appendChild(b1);
   var f=mk("div","");f.style.display="none";
-  var ai=mk("input");ai.inputMode="numeric";ai.maxLength=11;ai.placeholder="Số tiền (đồng), vd 50000";
+  var ai=mk("input");ai.inputMode="numeric";ai.maxLength=16;ai.placeholder="Số tiền (đồng), vd 50000";
   var ni=mk("input");ni.maxLength=100;ni.placeholder="Ghi chú (không bắt buộc)";
   var r1=mk("div","arow"),bp=mk("button","gb","+ CỘNG"),bm=mk("button","gb","− TRỪ"),mm=mk("div","unt");
   bp.type=bm.type="button";r1.appendChild(bp);r1.appendChild(bm);

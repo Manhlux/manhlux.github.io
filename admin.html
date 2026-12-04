@@ -88,6 +88,7 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <div class="card st"><div class="l">TỔNG SỐ DƯ VÍ KHÁCH</div><div class="v" id="wt">–</div><div class="s" id="wts"></div></div>
     <div class="card st" id="stc"><div class="l">CODE CÒN TRONG KHO</div><div class="v" id="sk">–</div><div class="s" id="sks"></div></div>
     <div class="card st"><div class="l">TIỀN NẠP VÍ HÔM NAY</div><div class="v" id="tp">–</div><div class="s">tổng các lần cộng ví trong ngày</div></div>
+    <div class="card st"><div class="l">CHỈNH TAY HÔM NAY</div><div class="v" id="mn">–</div><div class="s" id="mns"></div></div>
   </div>
 
   <div class="two">
@@ -127,6 +128,11 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
   <div class="card" style="margin-bottom:14px"><h2>VÍ ĐANG CÒN TIỀN</h2>
     <div class="muted" id="wsm" style="margin-bottom:8px"></div>
     <div class="tw"><table><thead><tr><th>Tài khoản</th><th>Số dư</th><th>Giao dịch gần nhất</th><th>Ghi chú</th></tr></thead><tbody id="wtb"></tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h2>TÀI KHOẢN ĐÃ NẠP &amp; MÃ NẠP</h2>
+    <div class="row2" style="margin-bottom:10px"><input id="tsr" placeholder="Tìm email hoặc mã nạp (NAPxxxxxx)" style="flex:1;min-width:200px;padding:8px;border:1px solid var(--line);border-radius:8px"><button id="tsb">TÌM</button><span class="muted" id="tsm"></span></div>
+    <div class="tw"><table><thead><tr><th>Tài khoản</th><th>Mã nạp</th><th>Đã nạp</th><th>Số lần</th><th>Nạp gần nhất</th><th>Số dư</th></tr></thead><tbody id="ttb"></tbody></table></div>
   </div>
 
   <div class="card" style="margin-bottom:14px"><h2>CẦN XỬ LÝ TAY (tiền về nhưng không khớp đơn)</h2><div id="att"></div></div>
@@ -235,7 +241,30 @@ function refresh(){
   else $("lt").textContent="mất kết nối, đang thử lại...";
  }).then(function(){busy=false});
 }
-function start(){view("dash");loadNotice();refresh();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadCards();loadWallets();loadSvc()}},POLL)}
+function loadManual(){
+ return rpc("admin_manual_today",{}).then(function(d){
+  var net=Number(d.adj_plus)-Number(d.adj_minus);
+  $("mn").textContent=(net<0?"−":"+")+money(Math.abs(net));
+  $("mns").textContent=d.adj_count+" lần · cộng "+money(d.adj_plus)+" · trừ "+money(d.adj_minus)+(d.self_count?" · admin tự chỉnh "+d.self_count+" lần ("+(d.self_net<0?"−":"+")+money(Math.abs(d.self_net))+")":"");
+ }).catch(function(){$("mns").textContent="chưa cài admin_extra.sql"});
+}
+function loadTopups(){
+ return rpc("admin_topup_overview",{p_search:$("tsr").value.trim(),p_limit:100}).then(function(l){
+  var tb=$("ttb");tb.innerHTML="";
+  var n=0;l.forEach(function(w){if(Number(w.topup_count)>0)n++;
+   var tr=el("tr"),dt=w.last_topup?new Date(w.last_topup):null;
+   tr.appendChild(el("td","pii",w.email||"?"));
+   var c=el("td","",w.topup_code||"–");c.style.fontWeight="700";c.style.letterSpacing="1px";tr.appendChild(c);
+   tr.appendChild(el("td","",Number(w.topup_total)?money(w.topup_total):"Chưa nạp"));
+   tr.appendChild(el("td","",String(w.topup_count)));
+   tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));
+   tr.appendChild(el("td","",money(w.balance)));tb.appendChild(tr)});
+  $("tsm").textContent=l.length+" tài khoản · "+n+" đã từng nạp";
+  if(!l.length){var tr=el("tr"),td=el("td","empty","Không có tài khoản nào.");td.colSpan=6;tr.appendChild(td);tb.appendChild(tr)}
+ }).catch(function(){$("tsm").textContent="chưa cài admin_extra.sql"});
+}
+$("tsb").onclick=loadTopups;$("tsr").onkeydown=function(e){if(e.key==="Enter")loadTopups()};
+function start(){view("dash");loadNotice();refresh();loadManual();loadTopups();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadCards();loadWallets();loadSvc()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
