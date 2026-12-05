@@ -125,6 +125,15 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>KIỂM TRA CODE HÀNG LOẠT</h2>
+    <div class="muted" style="margin-bottom:8px">Dán cả đoạn ghi chú vào đây (chữ thừa kệ nó, không báo lỗi). Hệ thống tự lấy các code ra và cho biết từng code đang ở đâu: còn kho, đã bán cho ai, đã dùng, hay không có trong kho.</div>
+    <textarea id="bcr" rows="6" placeholder="Dán code / nguyên văn ghi chú vào đây" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
+    <div class="row2" style="margin-bottom:10px"><button class="pri" id="bcb">KIỂM TRA</button>
+      <select id="bcf" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="">Hiện tất cả</option><option value="available">Còn trong kho</option><option value="sold">Đã bán cho khách</option><option value="used">Đã dùng / không giao</option><option value="none">Không có trong kho</option></select>
+      <button id="bcc">SAO CHÉP CODE ĐANG HIỆN</button><span class="muted" id="bcm"></span></div>
+    <div class="tw" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Code</th><th>Kết quả</th><th>Gói</th><th>Khách</th><th>Mã đơn</th><th>Giờ bán</th></tr></thead><tbody id="bctb"></tbody></table></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>CODE ĐÃ BÁN / ĐÃ DÙNG</h2>
     <div class="row2" style="margin-bottom:10px">
       <select id="clst" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="sold">Đã bán cho khách</option><option value="used">Đã dùng / không giao</option><option value="available">Còn trong kho</option><option value="admin">Admin mua (test)</option><option value="">Tất cả</option></select>
@@ -469,7 +478,7 @@ function loadCodes(){
    tr.appendChild(ac);tb.appendChild(tr)});
   if(!d.items.length){var tr=el("tr"),td=el("td","empty","Không có code nào.");td.colSpan=7;tr.appendChild(td);tb.appendChild(tr)}
   $("clm").textContent="Có "+num(d.total)+" code"+(d.total>d.items.length?" (đang hiện "+d.items.length+" mới nhất)":"");
- }).catch(function(x){$("clm").textContent="Lỗi: "+x.message+" (đã chạy them-admin-code-nap.sql chưa?)"});
+ }).catch(function(x){$("clm").textContent="Lỗi: "+x.message+" (đã chạy admin-kiem-tra-code.sql chưa?)"});
 }
 function codeSet(c,act){
  if(act==="restock"&&!confirm("Trả code "+c.code+" về kho để bán lại? Chỉ làm khi bạn CHƯA dùng code này."))return;
@@ -479,6 +488,30 @@ $("clst").onchange=$("clpl").onchange=loadCodes;
 $("clc").onclick=function(){var t=clList.join("\n");
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("clm").textContent="Đã sao chép "+clList.length+" code"}).catch(function(){
   var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");$("clm").textContent="Đã sao chép "+clList.length+" code"}catch(e){$("clm").textContent="Không sao chép được"}document.body.removeChild(x)})};
+var bcList=[];
+function bcKey(c){return c.found?c.status:"none"}
+function bcDraw(){
+ var f=$("bcf").value,tb=$("bctb");tb.innerHTML="";var shown=bcList.filter(function(c){return !f||bcKey(c)===f});
+ shown.forEach(function(c){var tr=el("tr"),k=bcKey(c),dt=c.sold_at?new Date(c.sold_at):null;
+  var cd=el("td","",c.code);cd.style.fontFamily="monospace";tr.appendChild(cd);
+  var m={available:["Còn kho","ok"],sold:["Đã bán","bad"],used:["Đã dùng","wn"],none:["Không có trong kho","wn"]}[k]||[k,"wn"];
+  var td=el("td");td.appendChild(el("span","bd "+m[1],m[0]));if(c.by_admin)td.appendChild(el("span","bd wn","ADMIN MUA")).style.marginLeft="6px";tr.appendChild(td);
+  tr.appendChild(el("td","",c.plan?String(c.plan).toUpperCase():"–"));tr.appendChild(el("td","pii",c.email||"–"));tr.appendChild(el("td","",c.order_code||"–"));
+  tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));tb.appendChild(tr)});
+ if(!shown.length){var tr=el("tr"),td=el("td","empty",bcList.length?"Không có code nào ở mục này.":"Chưa kiểm tra.");td.colSpan=6;tr.appendChild(td);tb.appendChild(tr)}
+ return shown;
+}
+$("bcb").onclick=function(){
+ var raw=$("bcr").value;if(!raw.trim()){$("bcm").textContent="Dán code vào trước.";return}
+ var b=this;b.disabled=true;$("bcm").textContent="Đang kiểm tra...";
+ rpc("admin_check_codes",{p_raw:raw}).then(function(l){bcList=l;var n={available:0,sold:0,used:0,none:0};l.forEach(function(c){n[bcKey(c)]++});
+  $("bcm").textContent="Lấy được "+l.length+" code · còn kho "+n.available+" · đã bán "+n.sold+" · đã dùng "+n.used+" · không có trong kho "+n.none;bcDraw()})
+ .catch(function(x){$("bcm").textContent="Lỗi: "+x.message+" (đã chạy admin-kiem-tra-code.sql chưa?)"}).then(function(){b.disabled=false});
+};
+$("bcf").onchange=bcDraw;
+$("bcc").onclick=function(){var t=bcDraw().map(function(c){return c.code}).join("\n"),n=t?t.split("\n").length:0;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("bcm").textContent="Đã sao chép "+n+" code"}).catch(function(){
+  var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");$("bcm").textContent="Đã sao chép "+n+" code"}catch(e){$("bcm").textContent="Không sao chép được"}document.body.removeChild(x)})};
 loadS();
 if(S)start();else view("login");
 </script>
