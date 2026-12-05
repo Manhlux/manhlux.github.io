@@ -619,7 +619,7 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
       <div class="panel"><div class="cap">CHỌN NHANH DỊCH VỤ</div><div id="herolinks"></div></div>
     </div>
   </div>
-  <div class="mq"><span>CHÀO MỪNG QUÝ KHÁCH HÀNG ĐÃ ĐẾN SHOP MẠNH LUX. SHOP MẠNH LUX DO KH MINH DUC MANH LÊN Ý TƯỞNG VÀ THỰC HIỆN. CẢM ƠN QUÝ KHÁCH VÌ ĐÃ TIN TƯỞNG CHÚNG TÔI!</span></div>
+  <div class="mq"><span id="mqt">CHÀO MỪNG QUÝ KHÁCH HÀNG ĐÃ ĐẾN SHOP MẠNH LUX. SHOP MẠNH LUX DO KH MINH DUC MANH LÊN Ý TƯỞNG VÀ THỰC HIỆN. CẢM ƠN QUÝ KHÁCH VÌ ĐÃ TIN TƯỞNG CHÚNG TÔI!</span></div>
   <div class="sec">DỊCH VỤ KHÁC</div>
   <div id="links"></div>
   <div class="sec">LIÊN HỆ NHANH</div>
@@ -2014,6 +2014,10 @@ b.onclick=function(){var d=h.getAttribute("data-theme")==="dark"?"light":"dark";
   r.style.transform="translate3d("+rx+"px,"+ry+"px,0)";
   requestAnimationFrame(loop)})();
 })();
+</script>
+<script>
+fetch("https://vljtfvukylwsoxkwfpvo.supabase.co/rest/v1/rpc/marquee_get",{method:"POST",headers:{apikey:"sb_publishable_QcD_eymXtMtD_kXUbZH_dA_op5lDAv4","Content-Type":"application/json"},body:"{}"})
+.then(function(r){return r.json()}).then(function(t){if(typeof t==="string"&&t.trim())document.getElementById("mqt").textContent=t}).catch(function(){});
 </script>
 </body>
 </html>

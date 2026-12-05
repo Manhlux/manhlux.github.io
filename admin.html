@@ -114,6 +114,17 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <div class="row2"><label><input type="checkbox" id="nte"> Đang bật</label><button class="pri" id="nts">LƯU THÔNG BÁO</button><span class="empty" id="ntm"></span></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>NHẬP CODE VÀO KHO</h2>
+    <div class="muted" style="margin-bottom:8px">Mỗi dòng 1 code. Dòng có code + ghi chú sẽ tính là đã dùng, không bao giờ giao. Chọn "Tự nhận" thì chữ đầu N = Neo, U = Ultra, L = Life.</div>
+    <textarea id="icr" rows="6" placeholder="Dán code vào đây" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
+    <div class="row2"><select id="icp" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="">Tự nhận (N/U/L)</option><option value="life">Life</option><option value="neo">Neo</option><option value="ultra">Ultra</option></select><button class="pri" id="icb">NHẬP CODE</button><span class="empty" id="icm"></span></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h2>DẢI CHỮ CHẠY TRÊN WEB</h2>
+    <textarea id="mqx" rows="3" maxlength="600" placeholder="Nội dung chữ chạy (để trống = dùng câu mặc định)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
+    <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>ĐỔI THẺ CÀO TỰ ĐỘNG</h2>
     <div class="row2" style="margin-bottom:10px">
       <button id="cen"></button>
@@ -286,7 +297,7 @@ function loadTopups(){
  }).catch(function(){$("tsm").textContent="chưa cài admin_extra.sql"});
 }
 $("tsb").onclick=loadTopups;$("tsr").onkeydown=function(e){if(e.key==="Enter")loadTopups()};
-function start(){view("dash");loadNotice();refresh();loadManual();loadTopups();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadCards();loadWallets();loadSvc()}},POLL)}
+function start(){view("dash");loadNotice();loadMarquee();refresh();loadManual();loadTopups();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadCards();loadWallets();loadSvc()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -404,6 +415,16 @@ $("eye").onclick=function(){var h=!document.body.classList.contains("hide-pii");
 try{if(localStorage.getItem("hidepii")==="1"){document.body.classList.add("hide-pii");$("eye").textContent="🙈 Email"}}catch(e){}
 function loadNotice(){fetch(SB_URL+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(!n)return;$("ntt").value=n.title||"";$("ntb").value=n.body||"";$("nte").checked=!!n.enabled}).catch(function(){})}
 $("nts").onclick=function(){rpc("admin_set_notice",{p_enabled:$("nte").checked,p_title:$("ntt").value,p_body:$("ntb").value}).then(function(){$("ntm").textContent="Đã lưu ✓"}).catch(function(x){$("ntm").textContent="Lỗi: "+x.message})};
+function loadMarquee(){fetch(SB_URL+"/rest/v1/rpc/marquee_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(t){if(typeof t==="string"&&document.activeElement!==$("mqx"))$("mqx").value=t}).catch(function(){})}
+$("mqs").onclick=function(){rpc("admin_set_marquee",{p_text:$("mqx").value}).then(function(){$("mqm").textContent="Đã lưu ✓"}).catch(function(x){$("mqm").textContent="Lỗi: "+x.message})};
+$("icb").onclick=function(){
+ var raw=$("icr").value.trim();if(!raw){$("icm").textContent="Dán code vào trước.";return}
+ var b=this;b.disabled=true;$("icm").textContent="Đang nhập...";
+ rpc("admin_import_codes",{p_raw:raw,p_plan:$("icp").value}).then(function(r){
+  $("icm").textContent="Mới (còn dùng): "+r.them_code_con_dung+" · đã dùng: "+r.them_code_da_dung+" · trùng: "+r.trung_bo_qua+" · bỏ qua dòng: "+r.dong_khong_co_code+" · giao đơn chờ: "+r.giao_don_dang_cho;
+  $("icr").value="";refresh();
+ }).catch(function(x){$("icm").textContent="Lỗi: "+x.message}).then(function(){b.disabled=false});
+};
 loadS();
 if(S)start();else view("login");
 </script>
