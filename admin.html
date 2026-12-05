@@ -125,6 +125,16 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>CODE ĐÃ BÁN / ĐÃ DÙNG</h2>
+    <div class="row2" style="margin-bottom:10px">
+      <select id="clst" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="sold">Đã bán cho khách</option><option value="used">Đã dùng / không giao</option><option value="available">Còn trong kho</option><option value="admin">Admin mua (test)</option><option value="">Tất cả</option></select>
+      <select id="clpl" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="">Mọi gói</option><option value="life">Life</option><option value="neo">Neo</option><option value="ultra">Ultra</option></select>
+      <input id="clq" placeholder="Tìm code, email hoặc mã đơn" style="flex:1;min-width:180px;padding:8px;border:1px solid var(--line);border-radius:8px">
+      <button id="clb">LỌC</button><button id="clc">SAO CHÉP CODE</button><span class="muted" id="clm"></span>
+    </div>
+    <div class="tw" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Giờ bán</th><th>Code</th><th>Gói</th><th>Khách</th><th>Mã đơn</th><th>Trạng thái</th><th></th></tr></thead><tbody id="cltb"></tbody></table></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>ĐỔI THẺ CÀO TỰ ĐỘNG</h2>
     <div class="row2" style="margin-bottom:10px">
       <button id="cen"></button>
@@ -140,6 +150,10 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
   <div class="card" style="margin-bottom:14px"><h2>VÍ ĐANG CÒN TIỀN</h2>
     <div class="muted" id="wsm" style="margin-bottom:8px"></div>
     <div class="tw"><table><thead><tr><th>Tài khoản</th><th>Số dư</th><th>Giao dịch gần nhất</th><th>Ghi chú</th></tr></thead><tbody id="wtb"></tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h2>NẠP GẦN ĐÂY</h2>
+    <div class="tw" style="max-height:320px;overflow-y:auto"><table><thead><tr><th>Giờ</th><th>Tài khoản</th><th>Số tiền</th><th>Loại</th></tr></thead><tbody id="rctb"></tbody></table></div>
   </div>
 
   <div class="card" style="margin-bottom:14px"><h2>TÀI KHOẢN ĐÃ NẠP &amp; MÃ NẠP</h2>
@@ -290,14 +304,14 @@ function loadTopups(){
    var c=el("td","",w.topup_code||"–");c.style.fontWeight="700";c.style.letterSpacing="1px";tr.appendChild(c);
    tr.appendChild(el("td","",Number(w.topup_total)?money(w.topup_total):"Chưa nạp"));
    tr.appendChild(el("td","",String(w.topup_count)));
-   tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));
+   tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)+(w.last_amount?" · +"+money(w.last_amount):""):"–"));
    tr.appendChild(el("td","",money(w.balance)));tb.appendChild(tr)});
   $("tsm").textContent=l.length+" tài khoản · "+n+" đã từng nạp";
   if(!l.length){var tr=el("tr"),td=el("td","empty","Không có tài khoản nào.");td.colSpan=6;tr.appendChild(td);tb.appendChild(tr)}
  }).catch(function(){$("tsm").textContent="chưa cài admin_extra.sql"});
 }
 $("tsb").onclick=loadTopups;$("tsr").onkeydown=function(e){if(e.key==="Enter")loadTopups()};
-function start(){view("dash");loadNotice();loadMarquee();refresh();loadManual();loadTopups();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadCards();loadWallets();loadSvc()}},POLL)}
+function start(){view("dash");loadNotice();loadMarquee();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -425,6 +439,46 @@ $("icb").onclick=function(){
   $("icr").value="";refresh();
  }).catch(function(x){$("icm").textContent="Lỗi: "+x.message}).then(function(){b.disabled=false});
 };
+function loadRecent(){
+ return rpc("admin_recent_topups",{p_limit:30}).then(function(l){
+  var tb=$("rctb");tb.innerHTML="";
+  l.forEach(function(w){var tr=el("tr"),dt=new Date(w.created_at);
+   tr.appendChild(el("td","",pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1)));
+   tr.appendChild(el("td","pii",w.email||"?"));
+   var m=el("td","","+"+money(w.amount));m.style.fontWeight="700";m.style.color="var(--ok)";tr.appendChild(m);
+   tr.appendChild(el("td","",w.reason==="card_exchange"?"Đổi thẻ cào":"Chuyển khoản"));tb.appendChild(tr)});
+  if(!l.length){var tr=el("tr"),td=el("td","empty","Chưa có lần nạp nào.");td.colSpan=4;tr.appendChild(td);tb.appendChild(tr)}
+ }).catch(function(){});
+}
+var CLS={sold:["Đã bán","ok"],used:["Đã dùng","wn"],available:["Còn kho","wn"]},clList=[];
+function loadCodes(){
+ $("clm").textContent="Đang tải...";
+ return rpc("admin_list_codes",{p_status:$("clst").value,p_plan:$("clpl").value,p_search:$("clq").value.trim(),p_limit:500}).then(function(d){
+  clList=d.items.map(function(c){return c.code});
+  var tb=$("cltb");tb.innerHTML="";
+  d.items.forEach(function(c){var tr=el("tr"),dt=c.sold_at?new Date(c.sold_at):null,s=CLS[c.status]||[c.status,"wn"];
+   tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));
+   var cd=el("td","",c.code);cd.style.fontFamily="monospace";tr.appendChild(cd);
+   tr.appendChild(el("td","",String(c.plan).toUpperCase()));
+   tr.appendChild(el("td","pii",c.email||"–"));tr.appendChild(el("td","",c.order_code||"–"));
+   var td=el("td");td.appendChild(el("span","bd "+s[1],s[0]));if(c.by_admin)td.appendChild(el("span","bd wn","ADMIN MUA")).style.marginLeft="6px";tr.appendChild(td);
+   var ac=el("td");
+   if(c.by_admin){
+    if(c.status==="sold"){var u=el("button","","ĐÃ DÙNG");u.onclick=function(){codeSet(c,"used")};ac.appendChild(u)}
+    var r=el("button","pri","TRẢ VỀ KHO");r.style.marginLeft="6px";r.onclick=function(){codeSet(c,"restock")};ac.appendChild(r)}
+   tr.appendChild(ac);tb.appendChild(tr)});
+  if(!d.items.length){var tr=el("tr"),td=el("td","empty","Không có code nào.");td.colSpan=7;tr.appendChild(td);tb.appendChild(tr)}
+  $("clm").textContent="Có "+num(d.total)+" code"+(d.total>d.items.length?" (đang hiện "+d.items.length+" mới nhất)":"");
+ }).catch(function(x){$("clm").textContent="Lỗi: "+x.message+" (đã chạy them-admin-code-nap.sql chưa?)"});
+}
+function codeSet(c,act){
+ if(act==="restock"&&!confirm("Trả code "+c.code+" về kho để bán lại? Chỉ làm khi bạn CHƯA dùng code này."))return;
+ rpc("admin_set_code",{p_id:c.id,p_action:act}).then(function(){$("clm").textContent=act==="restock"?"Đã trả về kho: "+c.code:"Đã đánh dấu đã dùng: "+c.code;loadCodes();refresh()}).catch(function(x){$("clm").textContent="Lỗi: "+(/NOT_ADMIN_CODE/.test(x.message)?"chỉ xử lý được code do tài khoản admin mua":x.message)})}
+$("clb").onclick=loadCodes;$("clq").onkeydown=function(e){if(e.key==="Enter")loadCodes()};
+$("clst").onchange=$("clpl").onchange=loadCodes;
+$("clc").onclick=function(){var t=clList.join("\n");
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("clm").textContent="Đã sao chép "+clList.length+" code"}).catch(function(){
+  var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");$("clm").textContent="Đã sao chép "+clList.length+" code"}catch(e){$("clm").textContent="Không sao chép được"}document.body.removeChild(x)})};
 loadS();
 if(S)start();else view("login");
 </script>
