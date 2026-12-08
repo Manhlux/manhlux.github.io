@@ -1267,7 +1267,7 @@ $("ugo").onclick=function(){go("taikhoan");setTimeout(function(){var e=$("aemail
 /* ---------------- ví ---------------- */
 var shown=null;
 function paintBal(){
- if(!W)return;pCode();var to=W.balance,a=$("abal"),u=$("ubal");
+ if(!W)return;saveBal(W.balance);pCode();var to=W.balance,a=$("abal"),u=$("ubal");
  if(shown==null||shown===to){a.textContent=u.textContent=money(to);shown=to;return}
  var from=shown,t0=performance.now();shown=to;
  if(to>from){a.classList.remove("flash");void a.offsetWidth;a.classList.add("flash")}
@@ -1276,10 +1276,31 @@ function paintBal(){
 function note(t){var n=$("anote");n.textContent=t||"";clearTimeout(noteT);if(t)noteT=setTimeout(function(){n.textContent=""},12000)}
 function refreshWallet(){
  return rpc("my_wallet",{},true).then(function(w){
-  var old=W?W.balance:null;W=w;paintBal();if(old!==w.balance)loadStats();
-  if(old!=null&&w.balance>old)note("✅ Đã nạp +"+money(w.balance-old)+". Số dư mới: "+money(w.balance));
+  var old=W?W.balance:lastBal();W=w;paintBal();if(old!==w.balance)loadStats();
+  if(old!=null&&w.balance>old){note("✅ Đã nạp +"+money(w.balance-old)+". Số dư mới: "+money(w.balance));paidPopup(w.balance-old,w.balance)}
   return w}).catch(function(){});
 }
+/* thông báo cộng tiền */
+function balKey(){return "ml_bal_"+((SES&&SES.email)||"")}
+function lastBal(){try{var v=localStorage.getItem(balKey());return v==null?null:Number(v)}catch(e){return null}}
+function saveBal(v){try{localStorage.setItem(balKey(),v)}catch(e){}}
+function paidPopup(add,bal){
+ var old=$("paidpop");if(old)old.remove();
+ var top=$("atop"),paying=top.style.display==="";
+ if(paying){top.style.display="none";top.innerHTML="";stopPoll()}
+ var o=mk("div");o.id="paidpop";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+ o.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,15,30,.6)";
+ var c=mk("div");c.style.cssText="width:100%;max-width:340px;background:#fff;color:#14213d;border-radius:18px;padding:26px 22px;text-align:center";
+ function line(t,css){var d=mk("div","",t);d.style.cssText=css;c.appendChild(d)}
+ line("✅","font-size:52px");
+ line(paying?"Thanh toán thành công!":"Ví vừa được cộng tiền","font-size:20px;font-weight:800;margin-top:6px");
+ line("+"+money(add),"font-size:32px;font-weight:800;color:#1f9d57;margin:10px 0");
+ line("Số dư mới: "+money(bal),"font-size:15px");
+ var b=mk("button","","OK");b.type="button";
+ b.style.cssText="margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:#1f9d57;color:#fff;font-weight:800;font-size:16px;cursor:pointer";
+ b.onclick=function(){o.remove()};c.appendChild(b);o.appendChild(c);document.body.appendChild(o);b.focus();
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&SES)refreshWallet()});
 function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}}
 function startPoll(){stopPoll();pollT=setInterval(function(){if(!document.hidden)refreshWallet()},5000)}
 
