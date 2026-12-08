@@ -813,6 +813,14 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
   <a href="#datdon" data-v="datdon"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg><span>Đặt đơn</span></a>
   <a href="#hotro" data-v="hotro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 4"/><circle cx="12" cy="17.4" r=".7"/></svg><span>Hỗ trợ</span></a>
 </nav>
+<button id="chatfab" type="button" aria-label="Chat với shop">💬<i id="chatbdg" hidden>0</i></button>
+<div id="chatbox" hidden>
+  <div class="chh"><span>CHAT VỚI SHOP</span><button id="chatx" type="button" aria-label="Đóng chat">✕</button></div>
+  <div id="chatout" hidden><div>Bạn cần đăng nhập để chat với shop. Tin nhắn được lưu lại, shop trả lời ngay trong khung này.</div><button id="chatgo" type="button">ĐĂNG NHẬP / ĐĂNG KÝ</button></div>
+  <div id="chatmsgs"></div>
+  <div id="chaterr"></div>
+  <form id="chatf" autocomplete="off"><input id="chati" maxlength="1000" placeholder="Nhập tin nhắn..." autocomplete="off"><button id="chats" type="submit">GỬI</button></form>
+</div>
 <div class="asheet" id="asheet" hidden><div class="abody" id="abody"></div></div>
 <div class="ov" id="ov"></div><button class="x" id="x">ĐÓNG ✕</button>
 <script>
@@ -2029,14 +2037,6 @@ fetch(SU+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SK,"Conte
 }).catch(function(){});
 })();
 </script>
-<button id="chatfab" type="button" aria-label="Chat với shop">💬<i id="chatbdg" hidden>0</i></button>
-<div id="chatbox" hidden>
-  <div class="chh"><span>CHAT VỚI SHOP</span><button id="chatx" type="button" aria-label="Đóng chat">✕</button></div>
-  <div id="chatout" hidden><div>Bạn cần đăng nhập để chat với shop. Tin nhắn được lưu lại, shop trả lời ngay trong khung này.</div><button id="chatgo" type="button">ĐĂNG NHẬP / ĐĂNG KÝ</button></div>
-  <div id="chatmsgs"></div>
-  <div id="chaterr"></div>
-  <form id="chatf" autocomplete="off"><input id="chati" maxlength="1000" placeholder="Nhập tin nhắn..." autocomplete="off"><button id="chats" type="submit">GỬI</button></form>
-</div>
 <button id="mus" type="button" aria-label="Bật/tắt nhạc">🔇</button>
 <audio id="aud" src="https://vljtfvukylwsoxkwfpvo.supabase.co/storage/v1/object/public/nhac/nhac-nen.mp3" loop preload="none"></audio>
 <script>
