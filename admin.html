@@ -52,6 +52,39 @@ body.hide-pii .pii{filter:blur(6px);user-select:none}
 html[data-theme=dark]{--g1:#16233f;--g2:#0b1220;--inp:#1d2a47;--bg:#0f1729;--card:#18233b;--text:#e6edf9;--muted:#94a3c4;--line:#2a3a5c;--pri2:#7fb0ff;color-scheme:dark}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--inp);color:var(--text)}
 html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{background:#401c1c}html[data-theme=dark] .bd.wn{background:#41330f}
+
+.chw{display:grid;grid-template-columns:280px 1fr;gap:12px}
+@media(max-width:760px){.chw{grid-template-columns:1fr}}
+#cht{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+.chr{padding:9px 11px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.chr:last-child{border:none}
+.chr:hover{background:var(--g1)}
+.chr.on{background:var(--g1);border-left:3px solid var(--pri)}
+.chr b{display:flex;align-items:center;gap:6px;word-break:break-all}
+.chr .muted{margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chp{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;min-height:260px}
+.chhd{padding:9px 11px;border-bottom:1px solid var(--line);font-weight:700;font-size:13px;word-break:break-all}
+#chm{flex:1;overflow-y:auto;max-height:320px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.cx{max-width:80%;display:flex;flex-direction:column;gap:2px}
+.cx .cb{padding:7px 10px;border-radius:12px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.cx small{font-size:10.5px;color:var(--muted);padding:0 3px}
+.cx.u{align-self:flex-start}.cx.u .cb{background:var(--g1);border:1px solid var(--line)}
+.cx.a{align-self:flex-end;align-items:flex-end}.cx.a .cb{background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff}
+.chf{display:flex;gap:8px;padding:9px;border-top:1px solid var(--line)}
+.chf input{flex:1;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 0;margin:0 0 12px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:none;position:relative;padding:9px 14px;border-radius:10px;white-space:nowrap}
+.tb.on{background:linear-gradient(135deg,#5a97f7,#3d7be8);color:#fff;border-color:transparent}
+.nb{display:inline-block;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-style:normal;font-weight:800;line-height:18px;text-align:center}
+.nb[hidden]{display:none}
+.tcol{flex:none;margin-left:auto;padding:9px 12px;border-radius:10px;white-space:nowrap;color:var(--muted)}
+#dash .card>h2{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dash .card>h2::after{content:"▾";color:var(--muted);font-size:13px}
+#dash .card.col>h2{margin-bottom:0}
+#dash .card.col>h2::after{content:"▸"}
+#dash .card.col>*:not(h2){display:none}
 </style></head><body>
 <div class="wrap">
 
@@ -82,6 +115,17 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <button id="lo">ĐĂNG XUẤT</button>
   </div>
 
+  <div class="tabs" id="tabs">
+    <button type="button" class="tb" data-t="tq">📊 Tổng quan<i class="nb" id="bg-tq" hidden>0</i></button>
+    <button type="button" class="tb" data-t="don">🛠 Đơn cày thuê<i class="nb" id="bg-don" hidden>0</i></button>
+    <button type="button" class="tb" data-t="chat">💬 Tin nhắn<i class="nb" id="bg-chat" hidden>0</i></button>
+    <button type="button" class="tb" data-t="kho">📦 Kho code<i class="nb" id="bg-kho" hidden>0</i></button>
+    <button type="button" class="tb" data-t="vi">💰 Ví &amp; Nạp<i class="nb" id="bg-vi" hidden>0</i></button>
+    <button type="button" class="tb" data-t="web">⚙ Cài đặt web<i class="nb" id="bg-web" hidden>0</i></button>
+    <button type="button" class="tcol" id="tcol" title="Thu gọn hoặc mở tất cả mục trong tab này">⇕ Thu/mở hết</button>
+  </div>
+
+  <div class="tp hide" data-t="tq">
   <div class="grid">
     <div class="card st"><div class="l">DOANH THU HÔM NAY</div><div class="v" id="rev">–</div><div class="s" id="revs"></div></div>
     <div class="card st"><div class="l">TỔNG ĐƠN THÀNH CÔNG</div><div class="v" id="ot">–</div><div class="s" id="ots"></div></div>
@@ -99,6 +143,14 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>CẦN XỬ LÝ TAY (tiền về nhưng không khớp đơn)</h2><div id="att"></div></div>
+
+  <div class="card"><h2>ĐƠN MỚI NHẤT · TỰ LÀM MỚI MỖI 10 GIÂY</h2>
+    <div class="tw"><table><thead><tr><th>Giờ</th><th>Mã đơn</th><th>Khách</th><th>Gói</th><th>Tiền</th><th>Trạng thái</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  </div>
+
+  <div class="tp hide" data-t="don">
   <div class="card" style="margin-bottom:14px"><h2>ĐƠN CÀY THUÊ (BLOX / STEAL)</h2>
     <div class="row2" style="margin-bottom:10px">
       <select id="sfl" style="padding:7px;border:1px solid var(--line);border-radius:8px"><option value="open">Đang mở (chờ + đang làm)</option><option value="pending">Chờ nhận</option><option value="doing">Đang làm</option><option value="done">Hoàn thành</option><option value="cancelled">Đã hủy</option><option value="all">Tất cả</option></select>
@@ -106,23 +158,28 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     </div>
     <div class="tw"><table><thead><tr><th>Giờ</th><th>Khách</th><th>Hạng mục</th><th>Giá</th><th>Nhân vật</th><th>Đăng nhập</th><th>Ghi chú khách</th><th>Trạng thái</th><th></th></tr></thead><tbody id="stb"></tbody></table></div>
   </div>
-
-  <div class="card" style="margin-bottom:14px"><h2>THÔNG BÁO CHO KHÁCH</h2>
-    <div class="muted" style="margin-bottom:8px">Hiện khi khách vào web. Khách có thể bấm X hoặc "Bỏ qua 2 giờ". Sửa nội dung thì thông báo hiện lại cho mọi người.</div>
-    <input id="ntt" maxlength="100" placeholder="Tiêu đề" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
-    <textarea id="ntb" rows="4" maxlength="1500" placeholder="Nội dung thông báo" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
-    <div class="row2"><label><input type="checkbox" id="nte"> Đang bật</label><button class="pri" id="nts">LƯU THÔNG BÁO</button><span class="empty" id="ntm"></span></div>
   </div>
 
+  <div class="tp hide" data-t="chat">
+  <div class="card" style="margin-bottom:14px"><h2>TIN NHẮN KHÁCH</h2>
+    <div class="muted" id="chsm" style="margin-bottom:8px"></div>
+    <div class="chw">
+      <div id="cht"><div class="empty" style="padding:10px">Đang tải...</div></div>
+      <div class="chp">
+        <div class="chhd" id="chhd"><span class="muted">Chọn một khách ở bên trái để xem và trả lời.</span></div>
+        <div id="chm"></div>
+        <form class="chf hide" id="chf" autocomplete="off"><input id="chi" maxlength="1000" placeholder="Nhập câu trả lời..." autocomplete="off"><button class="pri" type="submit" id="chb">GỬI</button></form>
+      </div>
+    </div>
+    <div class="empty" id="chmsg" style="margin-top:6px"></div>
+  </div>
+  </div>
+
+  <div class="tp hide" data-t="kho">
   <div class="card" style="margin-bottom:14px"><h2>NHẬP CODE VÀO KHO</h2>
     <div class="muted" style="margin-bottom:8px">Mỗi dòng 1 code. Dòng có code + ghi chú sẽ tính là đã dùng, không bao giờ giao. Chọn "Tự nhận" thì chữ đầu N = Neo, U = Ultra, L = Life.</div>
     <textarea id="icr" rows="6" placeholder="Dán code vào đây" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
     <div class="row2"><select id="icp" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="">Tự nhận (N/U/L)</option><option value="life">Life</option><option value="neo">Neo</option><option value="ultra">Ultra</option></select><button class="pri" id="icb">NHẬP CODE</button><span class="empty" id="icm"></span></div>
-  </div>
-
-  <div class="card" style="margin-bottom:14px"><h2>DẢI CHỮ CHẠY TRÊN WEB</h2>
-    <textarea id="mqx" rows="3" maxlength="600" placeholder="Nội dung chữ chạy (để trống = dùng câu mặc định)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
-    <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
   </div>
 
   <div class="card" style="margin-bottom:14px"><h2>KIỂM TRA CODE HÀNG LOẠT</h2>
@@ -144,7 +201,9 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     </div>
     <div class="tw" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Giờ bán</th><th>Code</th><th>Gói</th><th>Khách</th><th>Mã đơn</th><th>Trạng thái</th><th></th></tr></thead><tbody id="cltb"></tbody></table></div>
   </div>
+  </div>
 
+  <div class="tp hide" data-t="vi">
   <div class="card" style="margin-bottom:14px"><h2>ĐỔI THẺ CÀO TỰ ĐỘNG</h2>
     <div class="row2" style="margin-bottom:10px">
       <button id="cen"></button>
@@ -170,11 +229,20 @@ html[data-theme=dark] .bd.ok{background:#12372a}html[data-theme=dark] .bd.bad{ba
     <div class="row2" style="margin-bottom:10px"><input id="tsr" placeholder="Tìm email hoặc mã nạp (NAPxxxxxx)" style="flex:1;min-width:200px;padding:8px;border:1px solid var(--line);border-radius:8px"><button id="tsb">TÌM</button><span class="muted" id="tsm"></span></div>
     <div class="tw"><table><thead><tr><th>Tài khoản</th><th>Mã nạp</th><th>Đã nạp</th><th>Số lần</th><th>Nạp gần nhất</th><th>Số dư</th></tr></thead><tbody id="ttb"></tbody></table></div>
   </div>
+  </div>
 
-  <div class="card" style="margin-bottom:14px"><h2>CẦN XỬ LÝ TAY (tiền về nhưng không khớp đơn)</h2><div id="att"></div></div>
+  <div class="tp hide" data-t="web">
+  <div class="card" style="margin-bottom:14px"><h2>THÔNG BÁO CHO KHÁCH</h2>
+    <div class="muted" style="margin-bottom:8px">Hiện khi khách vào web. Khách có thể bấm X hoặc "Bỏ qua 2 giờ". Sửa nội dung thì thông báo hiện lại cho mọi người.</div>
+    <input id="ntt" maxlength="100" placeholder="Tiêu đề" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+    <textarea id="ntb" rows="4" maxlength="1500" placeholder="Nội dung thông báo" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
+    <div class="row2"><label><input type="checkbox" id="nte"> Đang bật</label><button class="pri" id="nts">LƯU THÔNG BÁO</button><span class="empty" id="ntm"></span></div>
+  </div>
 
-  <div class="card"><h2>ĐƠN MỚI NHẤT · TỰ LÀM MỚI MỖI 10 GIÂY</h2>
-    <div class="tw"><table><thead><tr><th>Giờ</th><th>Mã đơn</th><th>Khách</th><th>Gói</th><th>Tiền</th><th>Trạng thái</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="card" style="margin-bottom:14px"><h2>DẢI CHỮ CHẠY TRÊN WEB</h2>
+    <textarea id="mqx" rows="3" maxlength="600" placeholder="Nội dung chữ chạy (để trống = dùng câu mặc định)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
+    <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
+  </div>
   </div>
 </div>
 </div>
@@ -248,6 +316,7 @@ function render(d){
  var l=d.stock.life||0,n=d.stock.neo,u=d.stock.ultra;
  $("sk").textContent="Life "+num(l)+" · Neo "+num(n)+" · Ultra "+num(u);
  $("stc").classList.toggle("warn",l<LOW||n<LOW||u<LOW);
+ tbadge("kho",(l<LOW||n<LOW||u<LOW)?"!":0);
  $("sks").textContent=(l<LOW||n<LOW||u<LOW)?"⚠ Sắp hết, cần nhập thêm code":"Còn đủ để bán";
  $("tp").textContent=money(d.topup_today);
  // biểu đồ 7 ngày
@@ -262,6 +331,7 @@ function render(d){
  kv("  · Đã trả tiền nhưng hết code",num(od.waiting_stock||0));
  kv("  · Chưa thanh toán quá 30 phút",num(d.pending_stale||0));
  $("fw").classList.toggle("hide",!(od.waiting_stock>0));
+ tbadge("tq",(d.attention||[]).length);
  // cần xử lý
  var a=$("att");a.innerHTML="";
  if(!d.attention.length)a.appendChild(el("div","empty","Không có giao dịch nào cần xử lý."));
@@ -321,7 +391,7 @@ function loadTopups(){
  }).catch(function(){$("tsm").textContent="chưa cài admin_extra.sql"});
 }
 $("tsb").onclick=loadTopups;$("tsr").onkeydown=function(e){if(e.key==="Enter")loadTopups()};
-function start(){view("dash");loadNotice();loadMarquee();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc()}},POLL)}
+function start(){view("dash");loadNotice();loadMarquee();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();loadChat();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc();loadChat()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;
@@ -414,7 +484,7 @@ function svSet(o,st){
 function loadSvc(){
  return rpc("admin_list_service_orders",{p_filter:$("sfl").value,p_limit:60}).then(function(d){
   $("ssm").textContent="Đơn đang mở: "+d.open+" (mới chưa nhận: "+d.new+") · Hoàn thành hôm nay: "+money(d.done_today);
-  if(svNew!==null&&d.new>svNew)beep();svNew=d.new;
+  if(svNew!==null&&d.new>svNew)beep();svNew=d.new;tbadge("don",d.new);
   var tb=$("stb");tb.innerHTML="";
   d.items.forEach(function(o){
    var tr=el("tr"),dt=new Date(o.created_at),s=SVS[o.status]||[o.status,"wn"];
@@ -524,6 +594,86 @@ $("bsb").onclick=bcSuffix;$("bsx").onkeydown=function(e){if(e.key==="Enter")bcSu
 $("bcc").onclick=function(){var t=bcDraw().map(function(c){return c.code}).join("\n"),n=t?t.split("\n").length:0;
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("bcm").textContent="Đã sao chép "+n+" code"}).catch(function(){
   var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");$("bcm").textContent="Đã sao chép "+n+" code"}catch(e){$("bcm").textContent="Không sao chép được"}document.body.removeChild(x)})};
+/* ===== chat với khách ===== */
+var CHU=null,CHL=0,CHTOT=null,CHBUSY=false;
+function ctm(t){var d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1)}
+function chmsg(t){$("chmsg").textContent=t||""}
+function loadChat(){
+ return rpc("admin_chat_threads",{}).then(function(l){
+  var tot=0;l.forEach(function(x){tot+=Number(x.unread)||0});
+  if(CHTOT!==null&&tot>CHTOT)beep();CHTOT=tot;tbadge("chat",tot);
+  $("chsm").textContent=l.length+" cuộc trò chuyện · "+(tot?tot+" tin chưa đọc":"không có tin mới");
+  var b=$("cht");b.innerHTML="";
+  l.forEach(function(x){
+   var d=el("div","chr"+(x.user_id===CHU?" on":"")),t=el("b","");
+   t.appendChild(el("span","pii",x.email||"(không rõ)"));
+   if(Number(x.unread)>0)t.appendChild(el("span","bd bad",x.unread));
+   d.appendChild(t);
+   d.appendChild(el("div","muted",(x.last_sender==="admin"?"Bạn: ":"")+String(x.last_body||"").slice(0,60)));
+   d.appendChild(el("div","muted",ctm(x.last_at)));
+   d.onclick=function(){chOpen(x.user_id,x.email)};
+   b.appendChild(d)});
+  if(!l.length)b.appendChild(el("div","empty","Chưa có khách nào nhắn."));
+  if(CHU)chPoll(false);
+ }).catch(function(x){$("chsm").textContent="Chưa cài chat.sql trên Supabase ("+(x.message||"lỗi")+")"});
+}
+function chDraw(l,reset){
+ var m=$("chm");
+ if(reset){m.innerHTML="";CHL=0}
+ var near=reset||m.scrollHeight-m.scrollTop-m.clientHeight<80;
+ l.forEach(function(x){
+  if(x.id<=CHL)return;CHL=x.id;
+  var r=el("div","cx "+(x.sender==="admin"?"a":"u"));
+  r.appendChild(el("div","cb",x.body));
+  r.appendChild(el("small","",(x.sender==="admin"?"Bạn · ":"Khách · ")+ctm(x.created_at)));
+  m.appendChild(r)});
+ if(near)m.scrollTop=m.scrollHeight;
+}
+function chPoll(reset){
+ if(!CHU||CHBUSY)return Promise.resolve();
+ var u=CHU;CHBUSY=true;
+ return rpc("admin_chat_thread",{p_user:u,p_after:reset?0:CHL}).then(function(l){if(u===CHU)chDraw(l,reset)}).catch(function(x){chmsg("Lỗi: "+x.message)}).then(function(){CHBUSY=false});
+}
+function chOpen(uid,email){
+ CHU=uid;CHL=0;$("chm").innerHTML="";chmsg("");
+ var h=$("chhd");h.innerHTML="";h.appendChild(el("span","pii",email||"(không rõ)"));
+ $("chf").classList.remove("hide");
+ chPoll(true).then(function(){loadChat();$("chi").focus()});
+}
+$("chf").addEventListener("submit",function(e){
+ e.preventDefault();var v=$("chi").value.trim();if(!v||!CHU)return;
+ var b=$("chb");b.disabled=true;chmsg("");
+ rpc("admin_chat_send",{p_user:CHU,p_body:v}).then(function(){$("chi").value="";return chPoll(false)}).then(loadChat)
+  .catch(function(x){chmsg("Lỗi: "+x.message)}).then(function(){b.disabled=false});
+});
+setInterval(function(){if(!document.hidden&&S&&CHU&&document.activeElement!==$("chi"))chPoll(false);else if(!document.hidden&&S&&CHU)chPoll(false)},4000);
+/* ===== tab + thu gọn mục ===== */
+function tbadge(k,n){var b=$("bg-"+k);if(!b)return;b.textContent=n;b.hidden=!n}
+function tab(k){
+ if(!document.querySelector('.tp[data-t="'+k+'"]'))k="tq";
+ Array.prototype.forEach.call(document.querySelectorAll(".tp"),function(p){p.classList.toggle("hide",p.getAttribute("data-t")!==k)});
+ Array.prototype.forEach.call(document.querySelectorAll("#tabs .tb"),function(b){b.classList.toggle("on",b.getAttribute("data-t")===k)});
+ try{localStorage.setItem("adm_tab",k)}catch(e){}
+ if(k==="chat"){var m=$("chm");m.scrollTop=m.scrollHeight}
+ window.scrollTo(0,0);
+}
+Array.prototype.forEach.call(document.querySelectorAll("#tabs .tb"),function(b){b.onclick=function(){tab(b.getAttribute("data-t"))}});
+var COL={};try{COL=JSON.parse(localStorage.getItem("adm_col")||"{}")}catch(e){COL={}}
+function saveCol(){try{localStorage.setItem("adm_col",JSON.stringify(COL))}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll("#dash .card"),function(c){
+ var h=c.firstElementChild;if(!h||h.tagName!=="H2")return;
+ var key=h.textContent.trim().slice(0,30);
+ if(COL[key])c.classList.add("col");
+ h.onclick=function(){var v=c.classList.toggle("col");if(v)COL[key]=1;else delete COL[key];saveCol()};
+});
+$("tcol").onclick=function(){
+ var cs=Array.prototype.filter.call(document.querySelectorAll(".tp:not(.hide) .card"),function(c){return c.firstElementChild&&c.firstElementChild.tagName==="H2"});
+ var anyOpen=cs.some(function(c){return !c.classList.contains("col")});
+ cs.forEach(function(c){var key=c.firstElementChild.textContent.trim().slice(0,30);c.classList.toggle("col",anyOpen);if(anyOpen)COL[key]=1;else delete COL[key]});
+ saveCol();
+};
+var t0="tq";try{t0=localStorage.getItem("adm_tab")||"tq"}catch(e){}
+tab(t0);
 loadS();
 if(S)start();else view("login");
 </script>

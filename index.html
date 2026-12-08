@@ -590,6 +590,34 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
 .burst{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid #0b0b0f;background:#fb923c;border-radius:50%;pointer-events:none;z-index:9998;animation:burst .5s ease-out forwards}
 @keyframes burst{to{transform:scale(3.4);opacity:0}}
 </style>
+<style>
+/* ===== CHAT khách <-> shop ===== */
+#chatfab{position:fixed;right:12px;bottom:calc(184px + env(safe-area-inset-bottom,0px));z-index:98;width:46px;height:46px;padding:0;border-radius:50%;border:3px solid var(--line);background:var(--cy);color:#0b0b0f;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--sh)}
+#chatfab:active{transform:translate(3px,3px);box-shadow:none}
+#chatbdg{position:absolute;top:-9px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#d93a3a;color:#fff;border:2px solid #0b0b0f;font:800 11px/17px "Be Vietnam Pro",sans-serif;font-style:normal;text-align:center}
+#chatbox{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:130;width:min(390px,calc(100% - 24px));height:min(540px,calc(100vh - 150px));display:flex;flex-direction:column;background:var(--card);color:var(--text);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--sh);overflow:hidden}
+#chatbox [hidden],#chatbox[hidden],#chatbdg[hidden]{display:none!important}
+.chh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--cy);color:#0b0b0f;border-bottom:3px solid var(--line);font-weight:900;letter-spacing:.04em;font-size:13px}
+.chh button{width:32px;height:32px;padding:0;border-radius:50%;border:3px solid var(--line);background:#fff;color:#0b0b0f;font-weight:800;cursor:pointer}
+#chatmsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cm{max-width:82%;display:flex;flex-direction:column;gap:2px}
+.cm .cb{padding:8px 11px;border:2px solid var(--line);border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word;text-align:left}
+.cm small{font-size:10.5px;color:var(--muted);padding:0 4px}
+.cm.me{align-self:flex-end;align-items:flex-end}
+.cm.me .cb{background:var(--cy);color:#0b0b0f;border-bottom-right-radius:4px}
+.cm.sh{align-self:flex-start}
+.cm.sh .cb{background:var(--soft);color:var(--text);border-bottom-left-radius:4px}
+.cempty{margin:auto;text-align:center;font-size:13px;line-height:1.55;color:var(--muted);padding:0 10px}
+#chatout{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;font-size:14px;line-height:1.55}
+#chatout button,#chatf button{padding:11px 16px;border:3px solid var(--line);border-radius:12px;background:var(--cy);color:#0b0b0f;font:inherit;font-weight:900;font-size:13px;letter-spacing:.04em;cursor:pointer;box-shadow:3px 3px 0 var(--sh)}
+#chatf{display:flex;gap:8px;padding:10px;border-top:3px solid var(--line);background:var(--card)}
+#chatf input{flex:1;min-width:0;padding:11px 12px;border:3px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);font:inherit;font-size:16px;font-weight:600}
+#chatf input:focus{outline:none;box-shadow:3px 3px 0 var(--cy)}
+#chatf button:disabled{opacity:.6}
+#chaterr{padding:0 12px 8px;font-size:12px;color:#d93a3a}
+#chaterr:empty{display:none}
+@media(min-width:900px){#chatfab{right:22px;bottom:130px}#chatbox{right:80px;bottom:22px}}
+</style>
 </head>
 <body>
 <header class="top" id="top">
@@ -1919,6 +1947,59 @@ function accManage(){
 $("anew").onclick=function(){accEditor(null)};
 $("amgr").onclick=accManage;
 
+/* ================= CHAT khách <-> shop =================
+   Tin nhắn lưu ở bảng chat_messages (chạy chat.sql một lần). Web hỏi tin mới mỗi 4 giây khi đang mở khung chat,
+   và hỏi số tin chưa đọc mỗi 20 giây khi đóng. */
+var cF=$("chatfab"),cB=$("chatbox"),cM=$("chatmsgs"),cG=$("chatbdg"),cOut=$("chatout"),cFm=$("chatf"),cI=$("chati"),cE=$("chaterr");
+var cLast=0,cT=null,cOpen=false,cSend=false;
+function cTime(t){var d=new Date(t);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" "+("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)}
+function cEmpty(){if(!cM.children.length)cM.appendChild(mk("div","cempty","Chào bạn! Nhắn gì cho shop ở đây nhé, shop sẽ trả lời sớm nhất có thể."))}
+function cDraw(l,reset){
+ if(reset){cM.innerHTML="";cLast=0}
+ var near=reset||cM.scrollHeight-cM.scrollTop-cM.clientHeight<90,e=cM.querySelector(".cempty");
+ (l||[]).forEach(function(m){
+  if(m.id<=cLast)return;cLast=m.id;
+  if(e){e.remove();e=null}
+  var r=mk("div","cm "+(m.sender==="admin"?"sh":"me"));
+  r.appendChild(mk("div","cb",m.body));
+  r.appendChild(mk("small","",(m.sender==="admin"?"Shop · ":"")+cTime(m.created_at)));
+  cM.appendChild(r)});
+ cEmpty();
+ if(near)cM.scrollTop=cM.scrollHeight;
+}
+function cBadge(n){cG.hidden=!(n>0);cG.textContent=n>99?"99+":String(n)}
+function cShow(){var inn=!!SES;cOut.hidden=inn;cFm.hidden=!inn;cM.hidden=!inn;cE.hidden=!inn}
+function cPoll(reset){
+ if(!SES||!cOpen)return Promise.resolve();
+ return rpc("chat_my",{p_after:reset?0:cLast},true).then(function(l){if(!cOpen)return;cDraw(l,reset);cBadge(0)}).catch(function(x){
+  if(reset)cE.textContent=/function|schema|find/i.test(x.message)?"Chat chưa được cài trên hệ thống (cần chạy chat.sql).":vi(x.message)});
+}
+function cUnread(){
+ if(!SES||cOpen){if(!SES)cBadge(0);return}
+ rpc("chat_unread",{},true).then(function(n){cBadge(Number(n)||0)}).catch(function(){});
+}
+function cOpenBox(){
+ cOpen=true;cB.hidden=false;cShow();cE.textContent="";clearInterval(cT);cT=null;
+ if(!SES)return;
+ cPoll(true).then(function(){setTimeout(function(){try{cI.focus()}catch(e){}},50)});
+ cT=setInterval(function(){if(!document.hidden){if(!SES){cShow();return}cPoll(false)}},4000);
+}
+function cClose(){cOpen=false;cB.hidden=true;clearInterval(cT);cT=null;cUnread()}
+cF.onclick=function(){cOpen?cClose():cOpenBox()};
+$("chatx").onclick=cClose;
+$("chatgo").onclick=function(){cClose();$("ugo").click()};
+cFm.addEventListener("submit",function(e){
+ e.preventDefault();if(cSend)return;
+ var v=cI.value.trim();if(!v)return;
+ cSend=true;$("chats").disabled=true;cE.textContent="";
+ rpc("chat_send",{p_body:v},true).then(function(){cI.value="";return cPoll(false)})
+  .catch(function(x){var m=String(x.message||"");cE.textContent=/CHAT_RATE/.test(m)?"Bạn nhắn nhanh quá, đợi một chút nhé.":/BAD_MSG/.test(m)?"Tin nhắn từ 1 đến 1000 ký tự.":vi(m)})
+  .then(function(){cSend=false;$("chats").disabled=false});
+});
+setInterval(function(){if(!document.hidden)cUnread()},20000);
+setTimeout(cUnread,2000);
+
+
 })();
 </script>
 <script>
@@ -1948,6 +2029,14 @@ fetch(SU+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SK,"Conte
 }).catch(function(){});
 })();
 </script>
+<button id="chatfab" type="button" aria-label="Chat với shop">💬<i id="chatbdg" hidden>0</i></button>
+<div id="chatbox" hidden>
+  <div class="chh"><span>CHAT VỚI SHOP</span><button id="chatx" type="button" aria-label="Đóng chat">✕</button></div>
+  <div id="chatout" hidden><div>Bạn cần đăng nhập để chat với shop. Tin nhắn được lưu lại, shop trả lời ngay trong khung này.</div><button id="chatgo" type="button">ĐĂNG NHẬP / ĐĂNG KÝ</button></div>
+  <div id="chatmsgs"></div>
+  <div id="chaterr"></div>
+  <form id="chatf" autocomplete="off"><input id="chati" maxlength="1000" placeholder="Nhập tin nhắn..." autocomplete="off"><button id="chats" type="submit">GỬI</button></form>
+</div>
 <button id="mus" type="button" aria-label="Bật/tắt nhạc">🔇</button>
 <audio id="aud" src="https://vljtfvukylwsoxkwfpvo.supabase.co/storage/v1/object/public/nhac/nhac-nen.mp3" loop preload="none"></audio>
 <script>
