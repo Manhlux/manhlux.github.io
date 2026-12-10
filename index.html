@@ -623,6 +623,21 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
 #chaterr{padding:0 12px 8px;font-size:12px;color:#d93a3a}
 #chaterr:empty{display:none}
 @media(min-width:900px){#chatfab{right:22px;bottom:130px}#chatbox{right:80px;bottom:22px}}
+/* chat to + liên hệ nhanh */
+#chatfab{width:auto;height:58px;padding:0 16px 0 14px;border-radius:99px;gap:9px;font-size:24px}
+#chatfab span{display:flex;flex-direction:column;text-align:left;font:900 14px/1.25 "Be Vietnam Pro",sans-serif}
+#chatfab span small{font-size:11px;font-weight:600}
+#chatbox{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 16px));height:min(720px,88vh);height:min(720px,88dvh)}
+#chatout{justify-content:flex-start;overflow-y:auto;padding:12px}
+.cauto{display:flex;flex-direction:column;gap:8px;width:100%;flex:none;text-align:left}
+.cauto p{margin:0;padding:10px 12px;border:2px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--soft);font-size:14px;line-height:1.45}
+.cauto a,.cauto .off{display:block;padding:10px 12px;border:3px solid var(--line);border-radius:12px;background:var(--field);color:var(--text);text-decoration:none;font-size:14px;font-weight:900;box-shadow:3px 3px 0 var(--sh)}
+.cauto small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.cauto .off{opacity:.6}
+.cauto p{align-self:flex-start;max-width:88%}
+.cauto a{margin-top:8px;font-size:13px;padding:8px 10px}
+.cauto span{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+@media(min-width:900px){#chatbox{right:22px;bottom:22px}}
 </style>
 </head>
 <body>
@@ -820,9 +835,9 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
   <a href="#datdon" data-v="datdon"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg><span>Đặt đơn</span></a>
   <a href="#hotro" data-v="hotro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 4"/><circle cx="12" cy="17.4" r=".7"/></svg><span>Hỗ trợ</span></a>
 </nav>
-<button id="chatfab" type="button" aria-label="Chat với shop">💬<i id="chatbdg" hidden>0</i></button>
+<button id="chatfab" type="button" aria-label="Nhắn tin ngay, liên hệ chúng tôi">💬<span>Nhắn tin ngay<small>Liên hệ chúng tôi</small></span><i id="chatbdg" hidden>0</i></button>
 <div id="chatbox" hidden>
-  <div class="chh"><span>CHAT VỚI SHOP</span><button id="chatx" type="button" aria-label="Đóng chat">✕</button></div>
+  <div class="chh"><span>LIÊN HỆ CHÚNG TÔI</span><button id="chatx" type="button" aria-label="Đóng chat">✕</button></div>
   <div id="chatout" hidden><div>Bạn cần đăng nhập để chat với shop. Tin nhắn được lưu lại, shop trả lời ngay trong khung này.</div><button id="chatgo" type="button">ĐĂNG NHẬP / ĐĂNG KÝ</button></div>
   <div id="chatmsgs"></div>
   <div id="chaterr"></div>
@@ -1994,10 +2009,56 @@ $("amgr").onclick=accManage;
    và hỏi số tin chưa đọc mỗi 20 giây khi đóng. */
 var cF=$("chatfab"),cB=$("chatbox"),cM=$("chatmsgs"),cG=$("chatbdg"),cOut=$("chatout"),cFm=$("chatf"),cI=$("chati"),cE=$("chaterr");
 var cLast=0,cT=null,cOpen=false,cSend=false;
+/* SỬA LINK ZALO Ở ĐÂY: dán link vào giữa hai dấu "" */
+var ZALO_CA_NHAN="";   /* dạng https://zalo.me/số_điện_thoại */
+var ZALO_NHOM="";      /* dạng https://zalo.me/g/mã_nhóm */
+function cAuto(){
+ var w=mk("div","cauto"),q=[];
+ function add(text,label,url){
+  var b=mk("p","",text);
+  if(label){
+   var a=mk(url?"a":"span","",url?label:label+" (đang cập nhật link)");
+   if(url){a.href=url;a.target="_blank";a.rel="noopener"}
+   b.appendChild(a)}
+  b.hidden=true;w.appendChild(b);q.push(b)}
+ add("Chào bạn 👋 Shop có thể giúp gì cho bạn? Cứ nhắn vào ô bên dưới nhé. Nhắn qua Zalo hoặc Mess sẽ được hỗ trợ nhanh nhất.");
+ add("Liên hệ Zalo của shop tại đây:","💙 Nhắn Zalo",ZALO_CA_NHAN);
+ add("AE nên tham gia nhóm Zalo cộng đồng, khỏi lo TikTok bị ban:","👥 Vào nhóm Zalo",ZALO_NHOM);
+ add("Tham gia Fanpage để cập nhật tin tức:","📣 Vào Fanpage","https://www.facebook.com/manhlux.official");
+ add("Cần hỗ trợ qua Messenger:","💬 Nhắn Messenger","https://m.me/manhlux.official");
+ add("Hoặc hỗ trợ qua Telegram:","✈️ Nhắn Telegram","https://t.me/manhlux");
+ var t=mk("p","","Shop đang nhập...");w.appendChild(t);
+ (function next(){setTimeout(function(){
+  if(cM.querySelector(".cm:not(.cauto .cm)")){q.forEach(function(b){b.hidden=false});t.remove();return}
+  q.shift().hidden=false;
+  if(q.length)next();else t.remove();
+ },700)})();
+ return w;
+}
+/* BOT TRẢ LỜI SẴN (không dùng AI, không tốn token). Thêm câu: [/từ khóa không dấu/,"câu trả lời"] */
+var BOT=[
+ [/robux/,"Robux có loại Quốc tế và VNG, chuyển khoản từ 18.000đ được 40 RB. Xem đủ giá ở bảng ROBUX trên web. Nạp rồi không hoàn tiền."],
+ [/\bumo\b|code cloud/,"Code Umo Cloud đồng giá 10K. Mua tự động bằng số dư ví (cần đăng nhập)."],
+ [/cay|blox|mastery/,"Shop có cày thuê Blox Fruits (từ 10K) và Steal an Egg (từ 20K). Xem bảng giá trên web. Đang thuê thì không vào acc, vào là không hoàn tiền."],
+ [/\bnap\b/,"Nạp ví: chuyển khoản đúng mã nạp NAPxxxxxx trong mục Nạp tiền. Lỡ sai nội dung thì gửi ảnh biên lai cho shop."],
+ [/mua acc/,"Vào mục Mua acc, xem kỹ ảnh và mô tả rồi bấm Mua bằng số dư ví. Mua xong nên đổi mật khẩu ngay."],
+ [/thanh toan|chuyen khoan|the cao/,"Shop nhận chuyển khoản và thẻ cào (chỉ nhận mệnh giá theo bảng giá)."],
+ [/ho tro|lien he|zalo|\bmess|\bloi\b/,"Bạn nhắn Zalo hoặc Mess sẽ được hỗ trợ nhanh nhất, nhớ kèm mã đơn nếu có."]
+];
+function botReply(v){
+ var k=v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+ for(var i=0;i<BOT.length;i++)if(BOT[i][0].test(k))return BOT[i][1];
+ return "";
+}
+function botSay(box,sc,who,text){
+ var r=mk("div","cm "+who);r.appendChild(mk("div","cb",text));
+ if(who==="sh")r.appendChild(mk("small","","Bot tự động"));
+ box.appendChild(r);sc.scrollTop=sc.scrollHeight;
+}
 function cTime(t){var d=new Date(t);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+" "+("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)}
 function cEmpty(){if(!cM.children.length)cM.appendChild(mk("div","cempty","Chào bạn! Nhắn gì cho shop ở đây nhé, shop sẽ trả lời sớm nhất có thể."))}
 function cDraw(l,reset){
- if(reset){cM.innerHTML="";cLast=0}
+ if(reset){cM.innerHTML="";cLast=0;cM.appendChild(cAuto())}
  var near=reset||cM.scrollHeight-cM.scrollTop-cM.clientHeight<90,e=cM.querySelector(".cempty");
  (l||[]).forEach(function(m){
   if(m.id<=cLast)return;cLast=m.id;
@@ -2006,11 +2067,10 @@ function cDraw(l,reset){
   r.appendChild(mk("div","cb",m.body));
   r.appendChild(mk("small","",(m.sender==="admin"?"Shop · ":"")+cTime(m.created_at)));
   cM.appendChild(r)});
- cEmpty();
- if(near)cM.scrollTop=cM.scrollHeight;
+ if(near)cM.scrollTop=cLast?cM.scrollHeight:0;
 }
 function cBadge(n){cG.hidden=!(n>0);cG.textContent=n>99?"99+":String(n)}
-function cShow(){var inn=!!SES;cOut.hidden=inn;cFm.hidden=!inn;cM.hidden=!inn;cE.hidden=!inn}
+function cShow(){var inn=!!SES;cOut.hidden=inn;cFm.hidden=false;cM.hidden=!inn;cE.hidden=!inn}
 function cPoll(reset){
  if(!SES||!cOpen)return Promise.resolve();
  return rpc("chat_my",{p_after:reset?0:cLast},true).then(function(l){if(!cOpen)return;cDraw(l,reset);cBadge(0)}).catch(function(x){
@@ -2021,7 +2081,8 @@ function cUnread(){
  rpc("chat_unread",{},true).then(function(n){cBadge(Number(n)||0)}).catch(function(){});
 }
 function cOpenBox(){
- cOpen=true;cB.hidden=false;cShow();cE.textContent="";clearInterval(cT);cT=null;
+ cOpen=true;cB.hidden=false;cShow();
+ if(!SES){var o=cOut.querySelector(".cauto");if(o)o.remove();cOut.insertBefore(cAuto(),cOut.firstChild)}cE.textContent="";clearInterval(cT);cT=null;
  if(!SES)return;
  cPoll(true).then(function(){setTimeout(function(){try{cI.focus()}catch(e){}},50)});
  cT=setInterval(function(){if(!document.hidden){if(!SES){cShow();return}cPoll(false)}},4000);
@@ -2032,9 +2093,14 @@ $("chatx").onclick=cClose;
 $("chatgo").onclick=function(){cClose();$("ugo").click()};
 cFm.addEventListener("submit",function(e){
  e.preventDefault();if(cSend)return;
+ if(!SES){
+  var q=cI.value.trim(),w=cOut.querySelector(".cauto");if(!q||!w)return;cI.value="";
+  botSay(w,cOut,"me",q);
+  botSay(w,cOut,"sh",botReply(q)||"Tin này chưa gửi tới shop. Bạn đăng nhập hoặc nhắn Zalo / Mess nhé.");
+  return}
  var v=cI.value.trim();if(!v)return;
  cSend=true;$("chats").disabled=true;cE.textContent="";
- rpc("chat_send",{p_body:v},true).then(function(){cI.value="";return cPoll(false)})
+ rpc("chat_send",{p_body:v},true).then(function(){cI.value="";return cPoll(false).then(function(){var a=botReply(v);if(a)botSay(cM,cM,"sh",a)})})
   .catch(function(x){var m=String(x.message||"");cE.textContent=/CHAT_RATE/.test(m)?"Bạn nhắn nhanh quá, đợi một chút nhé.":/BAD_MSG/.test(m)?"Tin nhắn từ 1 đến 1000 ký tự.":vi(m)})
   .then(function(){cSend=false;$("chats").disabled=false});
 });
