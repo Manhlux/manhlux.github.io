@@ -853,6 +853,8 @@ var LINKS=[
  {t:"ĐỔI THẺ CÀO RA TIỀN",d:"Gửi thẻ, tiền cộng tự động vào ví (cần đăng nhập)",u:"#taikhoan",card:true},
  {h:2,t:"NHẬN CODE 2",d:"Nhóm Telegram nhận code thứ hai",u:"https://t.me/+02Kv68Zn2cYyYzll"},
  {h:3,t:"ĐẶT ĐƠN NHANH",d:"Mua code Umo hoặc đặt dịch vụ khác",u:"#datdon"},
+ {g:"s",t:"NHẮN ZALO",d:"Nhắn trực tiếp cho shop qua Zalo",u:"https://zaloapp.com/qr/p/1t6todold6m2r"},
+ {g:"s",t:"NHÓM ZALO",d:"Vào nhóm Zalo cộng đồng MANH LUX",u:"https://zalo.me/g/26h3qez2oblkavbskfbe"},
  {g:"s",t:"NHẮN TIN HỖ TRỢ",d:"Chat Messenger để được tư vấn",u:"https://m.me/manhlux.official"},
  {g:"s",t:"HỖ TRỢ TELEGRAM",d:"Nhắn trực tiếp @manhlux",u:"https://t.me/manhlux"},
  {g:"s",t:"NHẮN TIN TIKTOK",d:"Nhắn trực tiếp qua TikTok MANH LUX",u:"https://www.tiktok.com/@manhlux.official"},
@@ -2010,8 +2012,8 @@ $("amgr").onclick=accManage;
 var cF=$("chatfab"),cB=$("chatbox"),cM=$("chatmsgs"),cG=$("chatbdg"),cOut=$("chatout"),cFm=$("chatf"),cI=$("chati"),cE=$("chaterr");
 var cLast=0,cT=null,cOpen=false,cSend=false;
 /* SỬA LINK ZALO Ở ĐÂY: dán link vào giữa hai dấu "" */
-var ZALO_CA_NHAN="";   /* dạng https://zalo.me/số_điện_thoại */
-var ZALO_NHOM="";      /* dạng https://zalo.me/g/mã_nhóm */
+var ZALO_CA_NHAN="https://zaloapp.com/qr/p/1t6todold6m2r";   /* dạng https://zalo.me/số_điện_thoại */
+var ZALO_NHOM="https://zalo.me/g/26h3qez2oblkavbskfbe";      /* dạng https://zalo.me/g/mã_nhóm */
 function cAuto(){
  var w=mk("div","cauto"),q=[];
  function add(text,label,url){
