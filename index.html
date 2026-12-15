@@ -815,6 +815,9 @@ a.abtn{display:block;text-align:center;text-decoration:none;box-sizing:border-bo
 .nav a{font-size:10px;padding:6px 0}
 .nav a span{text-align:center;line-height:1.15}
 .tpthx{text-align:left;margin:-4px 0 12px;font-size:13px;line-height:1.5;color:var(--muted);font-weight:600}
+.tpthx.tpnote{font-size:12.5px;color:var(--muted)}
+.fi.tp.own{background:linear-gradient(135deg,rgba(250,204,21,.16),rgba(245,158,11,.08));border:1px solid rgba(245,158,11,.45)}
+.ownbdg{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:1px;color:#5b3b00;background:linear-gradient(135deg,#fde047,#f59e0b)}
 .tpthx.tpend{margin:12px 0 0;color:#0284c7}
 .fi.tp .tx .tpn{font-size:11.5px;color:var(--muted);margin-top:2px}
 .fi.t1 .tx .tpn{color:#b7791f;font-weight:700}
@@ -878,6 +881,7 @@ details.col:not([open])>summary.sec{margin-bottom:0}
     <div id="feed-sec"><details class="col" id="col-feed" open><summary class="sec">ĐƠN MUA GẦN ĐÂY</summary><div class="feed" id="feed"><div class="aempty">Đang tải...</div></div></details></div>
     <div id="top-sec"><details class="col" id="col-top" open><summary class="sec">🏆 TOP NẠP</summary>
       <p class="tpthx">Cảm ơn các bạn đã tin tưởng và ủng hộ MANH LUX 💙 Mỗi lượt nạp là động lực để shop phát triển hơn.</p>
+      <p class="tpthx tpnote">💡 Muốn hiện tên thay cho email? Vào <b>Trang cá nhân</b> → đặt <b>Tên hiển thị</b>. Hãy đặt tên văn minh nhé 🙏</p>
       <div class="ttabs" id="ttabs"><button type="button" class="on" data-p="month">Tháng này</button><button type="button" data-p="all">Tất cả</button></div>
       <div class="feed" id="toplist"><div class="aempty">Đang tải...</div></div>
       <p class="tpthx tpend">Xin cảm ơn tất cả khách đã nạp ủng hộ shop! Nạp càng nhiều, lên top càng cao 🚀</p></details></div>
@@ -1215,6 +1219,7 @@ function isU(){return /^Umo/.test(sel.value)}
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function cp(text,b){try{navigator.clipboard.writeText(text);var o=b.textContent;b.textContent="ĐÃ SAO CHÉP ✓";setTimeout(function(){b.textContent=o},1800)}catch(x){}}
 function vi(m){m=String(m||"");
+ if(/BAD_NAME/.test(m))return "Hãy đặt tên văn minh nhé 🙏";
  if(/NOT_ADMIN/.test(m))return "Tài khoản này không có quyền admin.";
  if(/BAD_AMOUNT/.test(m))return "Số tiền không hợp lệ (tối đa 1.000.000.000.000.000đ mỗi lần).";
  if(/NEGATIVE_BALANCE/.test(m))return "Số dư không thể âm, hãy trừ ít hơn.";
@@ -1474,12 +1479,12 @@ $("bpf").onclick=function(){
   var l=mk("label","","Tên hiển thị (2 đến 20 ký tự)"),i=mk("input");i.maxLength=20;i.value=p.nickname||"";i.placeholder="VD: Manh Pro";l.appendChild(i);u.appendChild(l);
   var go=mk("button","gb","LƯU TÊN");go.type="button";u.appendChild(go);
   var m=mk("div","unt");u.appendChild(m);
-  u.appendChild(mk("div","unt","Tên này hiện ở mục ĐƠN MUA GẦN ĐÂY ngoài trang chủ thay cho email. Để trống thì hiện email đã ẩn bớt."));
+  u.appendChild(mk("div","unt","Tên này hiện ở mục ĐƠN MUA GẦN ĐÂY và BẢNG XẾP HẠNG NẠP ngoài trang chủ thay cho email. Hãy đặt tên văn minh nhé. Để trống thì hiện email đã ẩn bớt."));
   go.onclick=function(){
    var v=i.value.trim();m.style.color="#d93a3a";
    if(v&&(v.length<2||v.length>20)){m.textContent="Tên dài 2 đến 20 ký tự.";return}
    go.disabled=true;m.textContent="";
-   rpc("set_nickname",{p_name:v},true).then(function(){PF.nickname=v||null;$("awho").textContent=v||(SES&&SES.email)||"";m.style.color="#1f9d57";m.textContent=v?"✅ Đã lưu tên: "+v:"✅ Đã xóa tên hiển thị.";loadFeed()})
+   rpc("set_nickname_safe",{p_name:v},true).then(function(){PF.nickname=v||null;$("awho").textContent=v||(SES&&SES.email)||"";m.style.color="#1f9d57";m.textContent=v?"✅ Đã lưu tên: "+v:"✅ Đã xóa tên hiển thị.";loadFeed()})
     .catch(function(x){m.textContent=vi(x.message)}).then(function(){go.disabled=false});
   };
  }).catch(function(x){e.textContent=vi(x.message)});
@@ -1695,13 +1700,16 @@ function loadTop(){
  rpc("top_topups",{p_period:TOPP}).then(function(r){
   f.innerHTML="";
   if(!r||!r.length){f.appendChild(mk("div","aempty","Chưa có ai nạp trong kỳ này."));return}
-  r.slice(0,10).forEach(function(o,i){
-   var d=mk("div","fi tp"+(i<3?" t"+(i+1):""));
-   d.appendChild(mk("div","av",i<3?["🥇","🥈","🥉"][i]:String(i+1)));
-   var tx=mk("div","tx");tx.appendChild(mk("b","",String(o.name||"")));
-   if(i<3)tx.appendChild(mk("div","tpn",(i===0?"👑 Top 1 · ":"")+"Cảm ơn bạn đã ủng hộ shop 💙"));
+  var rk=0;
+  r.slice(0,11).forEach(function(o){
+   var ow=o.is_owner===true,i=ow?-1:rk++;
+   var d=mk("div","fi tp"+(ow?" own":(i<3?" t"+(i+1):"")));
+   d.appendChild(mk("div","av",ow?"👑":(i<3?["🥇","🥈","🥉"][i]:String(i+1))));
+   var tx=mk("div","tx"),b=mk("b","",String(o.name||""));tx.appendChild(b);
+   if(ow){tx.appendChild(mk("span","ownbdg","CHỦ SHOP"));tx.appendChild(mk("div","tpn","Chủ shop MANH LUX · cảm ơn mọi người đã ủng hộ 💙"))}
+   else if(i<3)tx.appendChild(mk("div","tpn",(i===0?"👑 Top 1 · ":"")+"Cảm ơn bạn đã ủng hộ shop 💙"));
    d.appendChild(tx);
-   d.appendChild(mk("div","am",money(o.total)));
+   if(!ow||Number(o.total)>0)d.appendChild(mk("div","am",money(o.total)));
    f.appendChild(d);
   });
  }).catch(function(){f.innerHTML="";f.appendChild(mk("div","aempty","Bảng xếp hạng đang cập nhật."))});

@@ -297,6 +297,11 @@ body:has(#login:not(.hide)){background:radial-gradient(ellipse at 50% -10%,#1639
     <div class="row2"><label><input type="checkbox" id="nte"> Đang bật</label><button class="pri" id="nts">LƯU THÔNG BÁO</button><span class="empty" id="ntm"></span></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>BẢNG XẾP HẠNG NẠP</h2>
+    <div class="muted" style="margin-bottom:8px">Bật: tên bạn hiện ở CUỐI bảng xếp hạng nạp ngoài trang chủ kèm huy hiệu CHỦ SHOP. Bấm LƯU bằng tài khoản admin của bạn thì web mới biết tài khoản nào là chủ shop.</div>
+    <div class="row2"><label><input type="checkbox" id="rkon"> Hiện chủ shop trên bảng xếp hạng</label><button class="pri" id="rks">LƯU</button><span class="empty" id="rkm"></span></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>DẢI CHỮ CHẠY TRÊN WEB</h2>
     <textarea id="mqx" rows="3" maxlength="600" placeholder="Nội dung chữ chạy (để trống = dùng câu mặc định)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
     <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
@@ -449,7 +454,9 @@ function loadTopups(){
  }).catch(function(){$("tsm").textContent="chưa cài admin_extra.sql"});
 }
 $("tsb").onclick=loadTopups;$("tsr").onkeydown=function(e){if(e.key==="Enter")loadTopups()};
-function start(){view("dash");loadNotice();loadMarquee();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();loadChat();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc();loadChat()}},POLL)}
+function loadRankOwner(){rpc("admin_get_rank_owner",{}).then(function(v){$("rkon").checked=v!==false}).catch(function(){})}
+$("rks").onclick=function(){rpc("admin_set_rank_owner",{p_show:$("rkon").checked}).then(function(){$("rkm").textContent="Đã lưu ✓"}).catch(function(x){$("rkm").textContent="Lỗi: "+x.message})};
+function start(){view("dash");loadNotice();loadMarquee();loadRankOwner();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();loadChat();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc();loadChat()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  if(lockLeft()>0){$("err").textContent="Sai quá nhiều lần. Thử lại sau "+lockLeft()+" giây.";return}
