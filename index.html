@@ -821,6 +821,11 @@ a.abtn{display:block;text-align:center;text-decoration:none;box-sizing:border-bo
 .tpthx.tpend{margin:12px 0 0;color:#0284c7}
 .fi.tp .tx .tpn{font-size:11.5px;color:var(--muted);margin-top:2px}
 .fi.t1 .tx .tpn{color:#b7791f;font-weight:700}
+.fi.t2{border-color:#9aa5b1!important;background:linear-gradient(90deg,rgba(154,165,177,.20),var(--card))}
+.fi.t3{border-color:#cd7f32!important;background:linear-gradient(90deg,rgba(205,127,50,.18),var(--card))}
+.fi.t2 .tx .tpn{color:#6b7785;font-weight:700}
+.fi.t3 .tx .tpn{color:#a8631e;font-weight:700}
+.fi.tp.t4{border-color:rgba(56,132,244,.35)!important;background:linear-gradient(90deg,rgba(56,132,244,.08),var(--card))}
 .tconf{margin-top:12px;padding:14px;border:2px solid #f59e0b;border-radius:14px;background:rgba(245,158,11,.10);text-align:left}
 .tconf-t{font-weight:900;margin-bottom:6px}
 .tconf-b{font-size:13.5px;line-height:1.55;margin-bottom:12px}
@@ -1703,11 +1708,11 @@ function loadTop(){
   var rk=0;
   r.slice(0,11).forEach(function(o){
    var ow=o.is_owner===true,i=ow?-1:rk++;
-   var d=mk("div","fi tp"+(ow?" own":(i<3?" t"+(i+1):"")));
+   var d=mk("div","fi tp"+(ow?" own":" t"+(i<3?i+1:4)));
    d.appendChild(mk("div","av",ow?"👑":(i<3?["🥇","🥈","🥉"][i]:String(i+1))));
    var tx=mk("div","tx"),b=mk("b","",String(o.name||""));tx.appendChild(b);
    if(ow){tx.appendChild(mk("span","ownbdg","CHỦ SHOP"));tx.appendChild(mk("div","tpn","Chủ shop MANH LUX · cảm ơn mọi người đã ủng hộ 💙"))}
-   else if(i<3)tx.appendChild(mk("div","tpn",(i===0?"👑 Top 1 · ":"")+"Cảm ơn bạn đã ủng hộ shop 💙"));
+   else tx.appendChild(mk("div","tpn",i===0?"👑 Top 1 · Cảm ơn bạn đã ủng hộ shop nhiều nhất 💙":i===1?"🥈 Top 2 · Cảm ơn bạn rất nhiều 💙":i===2?"🥉 Top 3 · Cảm ơn bạn đã luôn đồng hành 💙":"Cảm ơn bạn đã tin tưởng shop 💙"));
    d.appendChild(tx);
    if(!ow||Number(o.total)>0)d.appendChild(mk("div","am",money(o.total)));
    f.appendChild(d);

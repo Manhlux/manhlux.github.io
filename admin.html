@@ -299,7 +299,14 @@ body:has(#login:not(.hide)){background:radial-gradient(ellipse at 50% -10%,#1639
 
   <div class="card" style="margin-bottom:14px"><h2>BẢNG XẾP HẠNG NẠP</h2>
     <div class="muted" style="margin-bottom:8px">Bật: tên bạn hiện ở CUỐI bảng xếp hạng nạp ngoài trang chủ kèm huy hiệu CHỦ SHOP. Bấm LƯU bằng tài khoản admin của bạn thì web mới biết tài khoản nào là chủ shop.</div>
-    <div class="row2"><label><input type="checkbox" id="rkon"> Hiện chủ shop trên bảng xếp hạng</label><button class="pri" id="rks">LƯU</button><span class="empty" id="rkm"></span></div>
+    <div class="row2" style="margin-bottom:8px"><label><input type="checkbox" id="rkon"> Hiện chủ shop trên bảng xếp hạng</label></div>
+    <div class="muted" style="margin-bottom:6px">Số tiền hiện bên cạnh tên chủ shop (chỉ chọn 1 trong 3). Dòng chủ shop luôn có 👑 và huy hiệu CHỦ SHOP:</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
+      <label><input type="radio" name="rkmode" value="hide"> 1. Không hiện tiền</label>
+      <label><input type="radio" name="rkmode" value="balance"> 2. Hiện số dư ví của tài khoản chủ shop</label>
+      <label><input type="radio" name="rkmode" value="real" checked> 3. Hiện tiền nạp thật</label>
+    </div>
+    <div class="row2"><button class="pri" id="rks">LƯU</button><span class="empty" id="rkm"></span></div>
   </div>
 
   <div class="card" style="margin-bottom:14px"><h2>DẢI CHỮ CHẠY TRÊN WEB</h2>
@@ -454,8 +461,9 @@ function loadTopups(){
  }).catch(function(){$("tsm").textContent="chưa cài admin_extra.sql"});
 }
 $("tsb").onclick=loadTopups;$("tsr").onkeydown=function(e){if(e.key==="Enter")loadTopups()};
-function loadRankOwner(){rpc("admin_get_rank_owner",{}).then(function(v){$("rkon").checked=v!==false}).catch(function(){})}
-$("rks").onclick=function(){rpc("admin_set_rank_owner",{p_show:$("rkon").checked}).then(function(){$("rkm").textContent="Đã lưu ✓"}).catch(function(x){$("rkm").textContent="Lỗi: "+x.message})};
+function rkMode(){var r=document.querySelector('input[name="rkmode"]:checked');return r?r.value:"real"}
+function loadRankOwner(){rpc("admin_get_rank_owner",{}).then(function(v){if(!v)return;$("rkon").checked=v.show!==false;Array.prototype.forEach.call(document.getElementsByName("rkmode"),function(r){r.checked=r.value===v.mode})}).catch(function(){})}
+$("rks").onclick=function(){rpc("admin_set_rank_owner",{p_show:$("rkon").checked,p_mode:rkMode()}).then(function(){$("rkm").textContent="Đã lưu ✓"}).catch(function(x){$("rkm").textContent="Lỗi: "+x.message})};
 function start(){view("dash");loadNotice();loadMarquee();loadRankOwner();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();loadChat();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc();loadChat()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
