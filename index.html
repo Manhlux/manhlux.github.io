@@ -2758,7 +2758,14 @@ var EXTRA=[
 "Admin tự chỉnh sửa|Adjusted by admin|Disesuaikan admin",
 "Đặt đơn cày thuê|Boosting order|Pesanan joki",
 "Hoàn tiền đơn|Order refund|Refund pesanan",
-"Cộng tiền|Balance added|Saldo ditambahkan"
+"Cộng tiền|Balance added|Saldo ditambahkan",
+"Chủ shop MANH LUX · cảm ơn mọi người đã ủng hộ 💙|MANH LUX shop owner · thank you everyone for your support 💙|Pemilik toko MANH LUX · terima kasih atas dukungan semuanya 💙",
+"👑 Top 1 · Cảm ơn bạn đã ủng hộ shop nhiều nhất 💙|👑 Top 1 · Thank you for supporting the shop the most 💙|👑 Top 1 · Terima kasih sudah paling banyak mendukung toko 💙",
+"🥈 Top 2 · Cảm ơn bạn rất nhiều 💙|🥈 Top 2 · Thank you so much 💙|🥈 Top 2 · Terima kasih banyak 💙",
+"🥉 Top 3 · Cảm ơn bạn đã luôn đồng hành 💙|🥉 Top 3 · Thank you for always being with us 💙|🥉 Top 3 · Terima kasih sudah selalu menemani 💙",
+"Cảm ơn bạn đã tin tưởng shop 💙|Thank you for trusting the shop 💙|Terima kasih sudah mempercayai toko 💙",
+"CHỦ SHOP|SHOP OWNER|PEMILIK TOKO",
+"Chưa tải được danh sách đơn.|Could not load the order list.|Daftar pesanan tidak bisa dimuat."
 ];
 
 var RAW=[
@@ -2816,15 +2823,20 @@ var D={};RAW.forEach(function(l){var p=l.split("|");if(p.length>=3)D[p[0].trim()
 var PAT=[[/^MUA BẰNG SỐ DƯ · (.*)$/,"BUY WITH BALANCE · $1","BELI DENGAN SALDO · $1"],[/^(\d+) ngày$/,"$1 days","$1 hari"],[/^(\d+) đơn$/,"$1 orders","$1 pesanan"],[/^Số dư ví: (.*)$/,"Wallet balance: $1","Saldo dompet: $1"],[/^(\d+) phút trước$/,"$1 min ago","$1 menit lalu"],[/^(\d+) giờ trước$/,"$1 h ago","$1 jam lalu"],[/^(\d+) ngày trước$/,"$1 days ago","$1 hari lalu"]];
 var L="vi";try{L=localStorage.getItem("lang")||"vi"}catch(e){}
 if(L!=="en"&&L!=="id")L="vi";
-function tr(s){if(L==="vi")return s;var i=L==="en"?0:1,k=s.trim();if(!k)return s;var r=D[k];if(r)return s.replace(k,function(){return r[i]});
+function tr(s){if(s.indexOf("[")>=0&&/\[(?:EN|ID)\]/.test(s)){var P=s.split(/\[(EN|ID)\]/);if(P.length>=3){var M={vi:P[0].trim()};for(var q=1;q<P.length;q+=2)M[P[q].toLowerCase()]=(P[q+1]||"").trim();return M[L]||M.vi}}if(L==="vi")return s;var i=L==="en"?0:1,k=s.trim();if(!k)return s;var r=D[k];if(r)return s.replace(k,function(){return r[i]});
 for(var j=0;j<PAT.length;j++){var p=PAT[j];if(p[0].test(k)){var v=k.replace(p[0],p[i+1]);return s.replace(k,function(){return v})}}return s}
+function buildJ(f,text){text.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(" "));return}var w=document.createElement("span");w.className="w";Array.from(p).forEach(function(c){var x=document.createElement("span");x.className="ch";x.textContent=c;w.appendChild(x)});f.appendChild(w)})}
+function jigRuns(p){var runs=[],cur=null;Array.prototype.slice.call(p.childNodes).forEach(function(n){var w=n.nodeType===1&&n.classList.contains("w"),sp=n.nodeType===3&&!/\S/.test(n.nodeValue);if(w){if(!cur){cur=[];runs.push(cur)}cur.push(n)}else if(sp&&cur)cur.push(n);else cur=null});
+p.__jr=p.__jr||[];runs.forEach(function(run,k){while(run.length&&run[run.length-1].nodeType===3)run.pop();var txt=run.map(function(n){return n.textContent}).join("").replace(/\s+/g," ").trim(),st=p.__jr[k];if(!st||st.s!==txt)st=p.__jr[k]={o:txt,s:txt};var v=tr(st.o);
+if(v!==txt){var f=document.createDocumentFragment();buildJ(f,v);run[0].parentNode.insertBefore(f,run[0]);run.forEach(function(n){n.parentNode.removeChild(n)});st.s=v}})}
+function jigParents(root){if(root.nodeType!==1)return;var ws=Array.prototype.slice.call(root.querySelectorAll(".w"));if(root.classList.contains("w"))ws.push(root);var seen=[];ws.forEach(function(w){var p=w.parentElement;if(p&&seen.indexOf(p)<0){seen.push(p);jigRuns(p)}})}
 function doText(n){if(n.__o===undefined||n.nodeValue!==n.__s)n.__o=n.nodeValue;var v=tr(n.__o);if(v!==n.nodeValue)n.nodeValue=v;n.__s=n.nodeValue}
 var AT=["placeholder","title","aria-label"];
 function doAttr(e){AT.forEach(function(a){if(!e.hasAttribute(a))return;e.__a=e.__a||{};var c=e.getAttribute(a),st=e.__a[a];if(!st||c!==st.s)st={o:c,s:c};var v=tr(st.o);if(v!==c)e.setAttribute(a,v);st.s=v;e.__a[a]=st})}
-function apply(root){if(!root)return;if(root.nodeType===3){if(/\S/.test(root.nodeValue))doText(root);return}if(root.nodeType!==1)return;
+function apply(root){if(!root)return;if(root.nodeType===3){if(/\S/.test(root.nodeValue)&&!(root.parentNode&&root.parentNode.classList&&root.parentNode.classList.contains("ch")))doText(root);return}if(root.nodeType!==1)return;
 var t=root.tagName;if(t==="SCRIPT"||t==="STYLE")return;
-var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.tagName;return(p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA"||!/\S/.test(n.nodeValue))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
-var n;while((n=w.nextNode()))doText(n);
+var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.tagName;return(p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA"||!/\S/.test(n.nodeValue)||(n.parentNode.classList&&n.parentNode.classList.contains("ch")))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+var n;while((n=w.nextNode()))doText(n);jigParents(root);
 doAttr(root);root.querySelectorAll("[placeholder],[title],[aria-label]").forEach(doAttr)}
 var ob=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")doText(m.target);else m.addedNodes.forEach(apply)})});
 var NAMES={vi:"Tiếng Việt",en:"English",id:"Bahasa Indonesia"},SHORT={vi:"Tiếng Việt",en:"English",id:"Indonesia"};
