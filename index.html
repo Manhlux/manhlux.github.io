@@ -2486,11 +2486,11 @@ function cAuto(){
 var BOT=[
  [/robux/,"Robux có loại Quốc tế và VNG, chuyển khoản từ 18.000đ được 40 RB. Xem đủ giá ở bảng ROBUX trên web. Nạp rồi không hoàn tiền."],
  [/\bumo\b|code cloud/,"Code Umo Cloud đồng giá 10K. Mua tự động bằng số dư ví (cần đăng nhập)."],
- [/cay|blox|mastery/,"Shop có cày thuê Blox Fruits (từ 10K) và Steal an Egg (từ 20K). Xem bảng giá trên web. Đang thuê thì không vào acc, vào là không hoàn tiền."],
- [/\bnap\b/,"Nạp ví: chuyển khoản đúng mã nạp NAPxxxxxx trong mục Nạp tiền. Lỡ sai nội dung thì gửi ảnh biên lai cho shop."],
- [/mua acc/,"Vào mục Mua acc, xem kỹ ảnh và mô tả rồi bấm Mua bằng số dư ví. Mua xong nên đổi mật khẩu ngay."],
- [/thanh toan|chuyen khoan|the cao/,"Shop nhận chuyển khoản và thẻ cào (chỉ nhận mệnh giá theo bảng giá)."],
- [/ho tro|lien he|zalo|\bmess|\bloi\b/,"Bạn nhắn Zalo hoặc Mess sẽ được hỗ trợ nhanh nhất, nhớ kèm mã đơn nếu có."]
+ [/cay|blox|mastery|boost|joki/,"Shop có cày thuê Blox Fruits (từ 10K) và Steal an Egg (từ 20K). Xem bảng giá trên web. Đang thuê thì không vào acc, vào là không hoàn tiền."],
+ [/\bnap\b|top ?up|isi saldo|deposit/,"Nạp ví: chuyển khoản đúng mã nạp NAPxxxxxx trong mục Nạp tiền. Lỡ sai nội dung thì gửi ảnh biên lai cho shop."],
+ [/mua acc|buy acc|beli akun/,"Vào mục Mua acc, xem kỹ ảnh và mô tả rồi bấm Mua bằng số dư ví. Mua xong nên đổi mật khẩu ngay."],
+ [/thanh toan|chuyen khoan|the cao|payment|bayar|transfer|garena|card|kartu/,"Shop nhận chuyển khoản và thẻ cào (chỉ nhận mệnh giá theo bảng giá)."],
+ [/ho tro|lien he|zalo|\bmess|\bloi\b|support|help|bantuan|contact|hubungi|error/,"Bạn nhắn Zalo hoặc Mess sẽ được hỗ trợ nhanh nhất, nhớ kèm mã đơn nếu có."]
 ];
 function botReply(v){
  var k=v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
@@ -2676,6 +2676,168 @@ document.getElementById("brandlnk").addEventListener("click",function(e){
   try{if(localStorage.getItem(id)==="0")d.open=false}catch(_){}
   d.addEventListener("toggle",function(){try{localStorage.setItem(id,d.open?"1":"0")}catch(_){}});
  });
+})();
+</script>
+<script>
+(function(){
+var EXTRA=[
+"Cảm ơn các bạn đã tin tưởng và ủng hộ MANH LUX 💙 Mỗi lượt nạp là động lực để shop phát triển hơn.|Thank you for trusting and supporting MANH LUX 💙 Every top-up motivates us to grow.|Terima kasih telah mempercayai dan mendukung MANH LUX 💙 Setiap isi saldo menjadi semangat kami.",
+"Xin cảm ơn tất cả khách đã nạp ủng hộ shop! Nạp càng nhiều, lên top càng cao 🚀|Thank you to everyone who topped up! The more you top up, the higher you rank 🚀|Terima kasih untuk semua yang sudah isi saldo! Makin banyak, makin tinggi peringkatnya 🚀",
+"mỗi code. Mua tự động ở mục Mua acc/Đặt đơn bằng số dư ví.|per code. Buy automatically in Buy accounts / Order using your wallet balance.|per kode. Beli otomatis di menu Beli akun / Pesan menggunakan saldo dompet.",
+"Cày mastery|Mastery boosting|Joki mastery","Lấy tộc|Race unlock|Ambil ras","Tộc người (V2.3)|Human race (V2.3)|Ras Human (V2.3)","Tộc thần (V2.3)|Angel race (V2.3)|Ras Angel (V2.3)","Tộc cá (V2.3)|Fishman race (V2.3)|Ras Fishman (V2.3)","Tộc thỏ thần (V2.3)|Mink race (V2.3)|Ras Mink (V2.3)","Tộc quỷ (V2.3)|Ghoul race (V2.3)|Ras Ghoul (V2.3)","Tộc V4|Race V4|Ras V4",
+"Lấy tộc V4 - 1 gear|Race V4 unlock - 1 gear|Ambil ras V4 - 1 gear","Lấy tộc V4 - full gear|Race V4 unlock - full gear|Ambil ras V4 - full gear",
+"Gạt cần up full gear (không đủ điều kiện soi trăng)|Lever pull to full gear (moon requirement not met)|Tarik tuas ke full gear (syarat bulan tidak terpenuhi)","Gạt cần up full gear (đủ điều kiện soi trăng)|Lever pull to full gear (moon requirement met)|Tarik tuas ke full gear (syarat bulan terpenuhi)",
+"Cày vũ khí|Weapon boosting|Joki senjata","Đinh ba gai|Thorn trident|Trisula berduri","Lưỡi hái|Scythe|Sabit","Kiếm đỏ|Red sword|Pedang merah","Cày Beli|Beli farming|Joki Beli","Cày Fragment (F)|Fragment (F) farming|Joki Fragment (F)",
+"Võ V2|Fighting style V2|Gaya bertarung V2","Võ điện (V2)|Electric (V2)|Electric (V2)","Võ đá (V2)|Dragon Talon / Rock style (V2)|Gaya batu (V2)","Võ ánh sáng (V2)|Light style (V2)|Gaya cahaya (V2)","Võ Godhuman|Godhuman|Godhuman","Võ Superhuman|Superhuman|Superhuman","Lưu ý:|Note:|Catatan:",
+"lúc đang thuê không được vào acc, vào là không hoàn tiền. Chỉ nhận thẻ cào và chuyển khoản.|do not log in to the account during the rental, otherwise no refund. We only accept phone cards and bank transfer.|jangan login ke akun selama masa sewa, jika login tidak ada refund. Hanya menerima kartu dan transfer bank.",
+"Quốc tế & VNG|International & VNG|Internasional & VNG","Robux Quốc tế (Global)|Robux International (Global)|Robux Internasional (Global)","Robux VNG (Việt Nam)|Robux VNG (Vietnam)|Robux VNG (Vietnam)","Nhận RB|Get RB|Dapat RB",
+"Cày thuê 12 giờ|12-hour boosting|Joki 12 jam","Cày thuê 24 giờ|24-hour boosting|Joki 24 jam","1 Divine (không tự chọn)|1 Divine (no choice of fruit)|1 Divine (tidak bisa memilih)","Treo 7 ngày liên tiếp|AFK farming for 7 days straight|AFK farming 7 hari berturut-turut",
+"Bấm vào từng mục để xem bảng giá chi tiết. Cần báo giá khác thì nhắn shop.|Tap each item to see the detailed price table. For other quotes, message the shop.|Klik tiap item untuk melihat daftar harga rinci. Untuk harga lain, hubungi toko.",
+"Tut 0đ xem được luôn, không cần đăng nhập. Tut có phí mua bằng số dư ví, nội dung hiện ngay sau khi mua.|Free (0đ) tuts can be viewed without login. Paid tuts are bought with wallet balance and shown right after purchase.|Tut gratis (0đ) bisa dilihat tanpa login. Tut berbayar dibeli dengan saldo dompet dan langsung tampil setelah pembelian.",
+"TUT ĐÃ LẤY CỦA TÔI|MY TUTS|TUT SAYA","TUT ĐÃ LẤY|MY TUTS|TUT SAYA","TUT XỊN SHOP MẠNH LUX|PREMIUM TUTS FROM MANH LUX|TUT KEREN DARI MANH LUX",
+"Vào mục Mua acc, bấm vào acc để xem đủ ảnh, rồi bấm Mua bằng số dư ví (cần đăng nhập và đã nạp tiền). Bấm xác nhận lần hai, thông tin đăng nhập hiện ngay và lưu ở mục Acc đã mua. Đăng nhập xong bạn nên đổi mật khẩu ngay. Acc đã giao không hoàn tiền, trừ khi sai mô tả hoặc không đăng nhập được, nên xem kỹ ảnh và mô tả trước khi mua.|Go to Buy accounts, tap an account to see all photos, then tap Buy with wallet balance (login and top-up required). Confirm a second time and the login info appears instantly and is saved under Purchased accounts. Change the password right after logging in. Delivered accounts are non-refundable unless the description was wrong or you cannot log in, so check the photos and description carefully before buying.|Buka menu Beli akun, klik akun untuk melihat semua foto, lalu klik Beli dengan saldo dompet (perlu login dan sudah isi saldo). Konfirmasi sekali lagi, info login langsung muncul dan tersimpan di Akun yang dibeli. Ganti kata sandi segera setelah login. Akun yang sudah dikirim tidak bisa refund kecuali deskripsi salah atau tidak bisa login, jadi periksa foto dan deskripsi dengan teliti sebelum membeli.",
+"Đăng ký tài khoản bằng email, nạp tiền vào ví bằng cách chuyển khoản đúng nội dung mã nạp của bạn (số dư tự cộng sau vài giây). Sau đó chọn Neo hoặc Ultra, chọn số lượng và bấm mua: code hiện ngay và được lưu trong mục Lịch sử. Mỗi code chỉ giao cho một đơn. Shop không đổi code qua nút bấm; nếu code không dùng được, bạn gửi ảnh kiểm tra kèm mã đơn qua nút liên hệ hỗ trợ để shop xử lý.|Register with your email, then top up your wallet by bank transfer using your own top-up code as the note (balance is added within seconds). Then choose a plan, pick the quantity and buy: the code appears instantly and is saved in History. Each code is delivered to one order only. The shop does not swap codes via a button; if a code does not work, send a screenshot with your order code through the support button so we can handle it.|Daftar dengan email, lalu isi saldo dengan transfer bank menggunakan kode isi saldo Anda sebagai berita transfer (saldo bertambah dalam beberapa detik). Setelah itu pilih paket, jumlah, lalu beli: kode langsung muncul dan tersimpan di Riwayat. Setiap kode hanya untuk satu pesanan. Toko tidak menukar kode lewat tombol; jika kode tidak bisa dipakai, kirim screenshot beserta kode pesanan lewat tombol bantuan agar kami proses.",
+"Nội dung chuyển khoản phải có mã nạp của bạn (dạng NAPxxxxxx, hiện trong mục Nạp tiền) thì hệ thống mới nhận ra. Nếu lỡ chuyển sai nội dung, bạn nhắn shop kèm ảnh biên lai để được xử lý.|The transfer note must contain your top-up code (format NAPxxxxxx, shown under Top up) for the system to recognize it. If you used the wrong note, message the shop with your receipt photo.|Berita transfer harus berisi kode isi saldo Anda (format NAPxxxxxx, tampil di menu Isi saldo) agar sistem mengenalinya. Jika salah berita, hubungi toko dengan foto bukti transfer.",
+"Trong lúc đang thuê, bạn không đăng nhập vào tài khoản. Nếu vào tài khoản trong thời gian thuê thì không hoàn tiền. Shop sẽ nhắn riêng để hướng dẫn, bạn không nhập mật khẩu vào form đặt đơn.|Do not log in to the account during the rental. If you do, no refund. The shop will message you privately with instructions; never enter your password in the order form.|Jangan login ke akun selama masa sewa. Jika login, tidak ada refund. Toko akan menghubungi Anda secara pribadi; jangan isi kata sandi di formulir pesanan.",
+"NHẬN CODE 1|GET CODE 1|DAPATKAN KODE 1","Thông tin và hướng dẫn tham gia|Info and how to join|Info dan cara bergabung","TÀI KHOẢN & NẠP TIỀN|ACCOUNT & TOP-UP|AKUN & ISI SALDO","Đăng nhập, nạp ví, mua code Umo tự động|Log in, top up, buy Umo codes automatically|Login, isi saldo, beli kode Umo otomatis",
+"ĐỔI THẺ CÀO RA TIỀN|EXCHANGE CARDS FOR CASH|TUKAR KARTU JADI SALDO","Gửi thẻ, tiền cộng tự động vào ví (cần đăng nhập)|Send a card, balance is added to your wallet automatically (login required)|Kirim kartu, saldo otomatis masuk dompet (perlu login)",
+"NHẬN CODE 2|GET CODE 2|DAPATKAN KODE 2","Nhóm Telegram nhận code thứ hai|Second Telegram code group|Grup Telegram kode kedua","Tut, tool, có bản miễn phí|Tuts and tools, free versions available|Tut dan tool, ada versi gratis",
+"NHẮN ZALO|MESSAGE ON ZALO|CHAT ZALO","Nhắn trực tiếp cho shop qua Zalo|Message the shop directly on Zalo|Chat langsung ke toko lewat Zalo","NHÓM ZALO|ZALO GROUP|GRUP ZALO","Vào nhóm Zalo cộng đồng MANH LUX|Join the MANH LUX Zalo community|Gabung komunitas Zalo MANH LUX",
+"NHẮN TIN HỖ TRỢ|CHAT SUPPORT|CHAT BANTUAN","Chat Messenger để được tư vấn|Chat on Messenger for advice|Chat Messenger untuk konsultasi","HỖ TRỢ TELEGRAM|TELEGRAM SUPPORT|BANTUAN TELEGRAM","Nhắn trực tiếp @manhlux|Message @manhlux directly|Chat langsung @manhlux",
+"NHẮN TIN TIKTOK|MESSAGE ON TIKTOK|CHAT TIKTOK","Nhắn trực tiếp qua TikTok MANH LUX|Message MANH LUX on TikTok directly|Chat langsung via TikTok MANH LUX","Theo dõi tin tức và feedback|Follow news and feedback|Ikuti berita dan feedback","CHECK UY TÍN|CHECK REPUTATION|CEK KREDIBILITAS","Xem feedback và đơn hàng trên TikTok|See feedback and orders on TikTok|Lihat feedback dan pesanan di TikTok",
+"Phí|Fee|Biaya","Bạn nhận|You receive|Anda terima","Chọn đúng nhà mạng và mệnh giá. Phí đã gồm thuế. Nhà mạng khác: nhắn shop để báo phí.|Choose the correct carrier and denomination. Fees include tax. For other carriers, message the shop for a quote.|Pilih operator dan nominal yang benar. Biaya sudah termasuk pajak. Operator lain: hubungi toko untuk info biaya.",
+"TRANG CÁ NHÂN|MY PROFILE|PROFIL SAYA","Tổng đã mua|Total purchased|Total pembelian","LƯU TÊN|SAVE NAME|SIMPAN NAMA","ĐỔI MẬT KHẨU|CHANGE PASSWORD|GANTI KATA SANDI","LƯU MẬT KHẨU|SAVE PASSWORD|SIMPAN KATA SANDI","Hoặc nhập số tiền khác (đồng)|Or enter another amount (VND)|Atau masukkan jumlah lain (VND)","QR nạp tiền|Top-up QR|QR isi saldo",
+"Nội dung chuyển khoản (bắt buộc ghi đúng)|Transfer note (must be exact)|Berita transfer (wajib sama persis)",
+"Chuyển đúng nội dung. Tiền về, số dư tự cộng sau vài giây, trang tự cập nhật. Bạn có thể nạp bất kỳ số tiền nào, ví nhận đúng số tiền thực chuyển.|Transfer with the exact note. Once the money arrives, your balance updates within seconds and the page refreshes itself. You can top up any amount; your wallet receives exactly what you transfer.|Transfer dengan berita yang sama persis. Setelah dana masuk, saldo bertambah dalam beberapa detik dan halaman diperbarui otomatis. Anda bebas mengisi nominal berapa pun; dompet menerima sesuai jumlah transfer.",
+"LIÊN HỆ HỖ TRỢ NẾU NẠP MÀ CHƯA THẤY TIỀN|CONTACT SUPPORT IF YOUR TOP-UP HAS NOT ARRIVED|HUBUNGI BANTUAN JIKA SALDO BELUM MASUK","Chưa có giao dịch nào. Bấm NẠP TIỀN để bắt đầu.|No transactions yet. Tap TOP UP to start.|Belum ada transaksi. Klik ISI SALDO untuk memulai.",
+"SAO CHÉP TẤT CẢ CODE|COPY ALL CODES|SALIN SEMUA KODE","LIÊN HỆ HỖ TRỢ (GỬI KÈM MÃ ĐƠN)|CONTACT SUPPORT (INCLUDE ORDER CODE)|HUBUNGI BANTUAN (SERTAKAN KODE PESANAN)",
+"Tạm hết code. Bạn quay lại sau hoặc nhắn shop để được báo khi có hàng.|Codes are out of stock. Come back later or message the shop to be notified when restocked.|Kode sedang habis. Kembali lagi nanti atau hubungi toko agar diberi tahu saat stok tersedia.",
+"XEM MÃ QR CHUYỂN KHOẢN|VIEW TRANSFER QR CODE|LIHAT QR TRANSFER","Mã đơn (ghi vào nội dung chuyển khoản)|Order code (write it in the transfer note)|Kode pesanan (tulis di berita transfer)","Chi tiết gói / số lượng|Plan details / quantity|Detail paket / jumlah",
+"Tôi đã chuyển khoản đúng số tiền và nội dung mã đơn ở trên|I have transferred the exact amount with the order code above as the note|Saya sudah transfer sesuai jumlah dan kode pesanan di atas sebagai berita",
+"Chuyển xong, bạn gửi ảnh biên lai kèm mã đơn qua Messenger hoặc TikTok để được xử lý nhanh nhất.|After transferring, send the receipt photo with your order code via Messenger or TikTok for the fastest handling.|Setelah transfer, kirim foto bukti transfer beserta kode pesanan lewat Messenger atau TikTok agar cepat diproses.",
+"ĐÃ BÁN|SOLD|TERJUAL","Đang bán|On sale|Dijual","CHI TIẾT ACC|ACCOUNT DETAILS|DETAIL AKUN","Acc này đã bán.|This account has been sold.|Akun ini sudah terjual.",
+"Mua bằng số dư ví: nạp tiền một lần, sau đó mua bất cứ lúc nào, thông tin đăng nhập hiện ngay.|Buy with wallet balance: top up once, then buy anytime and get the login info instantly.|Beli dengan saldo dompet: isi saldo sekali, lalu beli kapan saja dan info login langsung muncul.",
+"Chưa có ai nạp trong kỳ này.|No one has topped up this period.|Belum ada yang isi saldo pada periode ini.","Chưa có đơn mua nào gần đây.|No recent purchases.|Belum ada pembelian terbaru.","Bảng xếp hạng đang cập nhật.|Leaderboard is updating.|Papan peringkat sedang diperbarui.",
+"Không tải được bảng giá, bạn thử lại sau.|Could not load the price list, please try again later.|Daftar harga tidak bisa dimuat, coba lagi nanti.","Có lỗi, bạn thử lại sau ít phút hoặc nhắn shop nhé.|Something went wrong. Please try again in a few minutes or message the shop.|Terjadi kesalahan. Coba lagi beberapa menit lagi atau hubungi toko.",
+"Thao tác quá nhanh, bạn đợi một lúc rồi thử lại.|Too fast. Please wait a moment and try again.|Terlalu cepat. Tunggu sebentar lalu coba lagi.","Chọn hạng mục trước nhé.|Please choose an item first.|Pilih item terlebih dahulu.","Nhập tên nhân vật hoặc tên đăng nhập game.|Enter your character name or game username.|Masukkan nama karakter atau username game.",
+"Kho không đủ code cho số lượng này. Bạn chưa bị trừ tiền, hãy giảm số lượng hoặc nhắn shop.|Not enough codes in stock for this quantity. You have not been charged; reduce the quantity or message the shop.|Stok kode tidak cukup untuk jumlah ini. Saldo belum dipotong; kurangi jumlah atau hubungi toko.",
+"SHOP MẠNH LUX|MANH LUX SHOP|MANH LUX SHOP",
+"Nhận code 1|Get code 1|Dapatkan kode 1",
+"Nhận code 2|Get code 2|Dapatkan kode 2",
+"Robux Quốc tế|Robux International|Robux Internasional",
+"Số tiền đã chuyển (đồng)|Amount transferred (VND)|Jumlah yang ditransfer (VND)",
+"Giờ chuyển hoặc 4 số cuối mã giao dịch (không bắt buộc)|Transfer time or last 4 digits of the transaction ID (optional)|Waktu transfer atau 4 digit terakhir ID transaksi (opsional)",
+"Cách liên hệ lại (TikTok / Zalo / Discord + tên hoặc ID)|How to contact you back (TikTok / Zalo / Discord + name or ID)|Cara menghubungi Anda (TikTok / Zalo / Discord + nama atau ID)",
+"Bạn cần đăng nhập để chat với shop. Tin nhắn được lưu lại, shop trả lời ngay trong khung này.|You need to log in to chat with the shop. Messages are saved and the shop replies right in this box.|Anda perlu login untuk chat dengan toko. Pesan tersimpan dan toko membalas langsung di kotak ini.",
+"Quản trị|Admin|Admin",
+"Chào bạn 👋 Shop có thể giúp gì cho bạn? Cứ nhắn vào ô bên dưới nhé. Nhắn qua Zalo hoặc Mess sẽ được hỗ trợ nhanh nhất.|Hi 👋 How can the shop help you? Just type in the box below. Messaging on Zalo or Messenger gets the fastest support.|Halo 👋 Ada yang bisa dibantu toko? Silakan ketik di kolom bawah. Chat lewat Zalo atau Messenger akan dibantu paling cepat.",
+"Liên hệ Zalo của shop tại đây:|Contact the shop on Zalo here:|Hubungi toko lewat Zalo di sini:",
+"💙 Nhắn Zalo|💙 Message on Zalo|💙 Chat Zalo",
+"AE nên tham gia nhóm Zalo cộng đồng, khỏi lo TikTok bị ban:|We recommend joining the Zalo community group, so you don't have to worry if TikTok gets banned:|Sebaiknya gabung grup komunitas Zalo, supaya tidak khawatir jika TikTok diblokir:",
+"👥 Vào nhóm Zalo|👥 Join Zalo group|👥 Gabung grup Zalo",
+"Tham gia Fanpage để cập nhật tin tức:|Join the Fanpage for news updates:|Gabung Fanpage untuk update berita:",
+"📣 Vào Fanpage|📣 Join Fanpage|📣 Gabung Fanpage",
+"Cần hỗ trợ qua Messenger:|Need support via Messenger:|Butuh bantuan lewat Messenger:",
+"💬 Nhắn Messenger|💬 Message on Messenger|💬 Chat Messenger",
+"Hoặc hỗ trợ qua Telegram:|Or get support on Telegram:|Atau minta bantuan lewat Telegram:",
+"✈️ Nhắn Telegram|✈️ Message on Telegram|✈️ Chat Telegram",
+"Robux có loại Quốc tế và VNG, chuyển khoản từ 18.000đ được 40 RB. Xem đủ giá ở bảng ROBUX trên web. Nạp rồi không hoàn tiền.|There are International and VNG Robux types; a bank transfer from 18,000đ gets 40 RB. See all prices in the ROBUX table on the website. No refunds after top-up.|Robux ada tipe Internasional dan VNG, transfer mulai 18.000đ dapat 40 RB. Lihat harga lengkap di tabel ROBUX di web. Tidak ada refund setelah isi.",
+"Code Umo Cloud đồng giá 10K. Mua tự động bằng số dư ví (cần đăng nhập).|Umo Cloud codes are a flat 10K. Buy automatically with your wallet balance (login required).|Kode Umo Cloud harga flat 10K. Beli otomatis dengan saldo dompet (perlu login).",
+"Shop có cày thuê Blox Fruits (từ 10K) và Steal an Egg (từ 20K). Xem bảng giá trên web. Đang thuê thì không vào acc, vào là không hoàn tiền.|We offer Blox Fruits boosting (from 10K) and Steal an Egg (from 20K). See prices on the website. Do not log in to the account during the rental, otherwise no refund.|Kami menyediakan joki Blox Fruits (mulai 10K) dan Steal an Egg (mulai 20K). Lihat harga di web. Jangan login ke akun selama masa sewa, jika login tidak ada refund.",
+"Nạp ví: chuyển khoản đúng mã nạp NAPxxxxxx trong mục Nạp tiền. Lỡ sai nội dung thì gửi ảnh biên lai cho shop.|Top-up: transfer with your exact top-up code NAPxxxxxx shown in the Top up section. If the note was wrong, send the receipt photo to the shop.|Isi saldo: transfer dengan kode isi saldo NAPxxxxxx yang tampil di menu Isi saldo. Jika salah berita, kirim foto bukti transfer ke toko.",
+"Vào mục Mua acc, xem kỹ ảnh và mô tả rồi bấm Mua bằng số dư ví. Mua xong nên đổi mật khẩu ngay.|Go to Buy accounts, check the photos and description carefully, then tap Buy with wallet balance. Change the password right after buying.|Buka menu Beli akun, periksa foto dan deskripsi dengan teliti lalu klik Beli dengan saldo dompet. Ganti kata sandi segera setelah membeli.",
+"Shop nhận chuyển khoản và thẻ cào (chỉ nhận mệnh giá theo bảng giá).|The shop accepts bank transfer and phone cards (only the denominations in the price table).|Toko menerima transfer bank dan kartu (hanya nominal sesuai daftar harga).",
+"Bạn nhắn Zalo hoặc Mess sẽ được hỗ trợ nhanh nhất, nhớ kèm mã đơn nếu có.|Message us on Zalo or Messenger for the fastest support, and include your order code if you have one.|Chat Zalo atau Messenger untuk bantuan tercepat, sertakan kode pesanan jika ada.",
+"Shop đang nhập...|The shop is typing...|Toko sedang mengetik...",
+"Tin này chưa gửi tới shop. Bạn đăng nhập hoặc nhắn Zalo / Mess nhé.|This message was not delivered to the shop. Please log in or message us on Zalo / Messenger.|Pesan ini belum terkirim ke toko. Silakan login atau chat via Zalo / Messenger.",
+"Bạn nhắn nhanh quá, đợi một chút nhé.|You are sending messages too fast, please wait a moment.|Anda mengirim terlalu cepat, tunggu sebentar.",
+"Tin nhắn từ 1 đến 1000 ký tự.|Messages must be 1 to 1000 characters.|Pesan harus 1 sampai 1000 karakter.",
+"BỎ QUA TRONG 2 GIỜ|SKIP FOR 2 HOURS|LEWATI 2 JAM"
+];
+
+var RAW=[
+"Trang chủ|Home|Beranda","Mua acc|Buy accounts|Beli akun","Bảng giá|Prices|Harga","Tut/Tool|Tut/Tools|Tut/Tool","Tài khoản|Account|Akun","Đặt đơn|Order|Pesan","Hỗ trợ|Support|Bantuan",
+"DỊCH VỤ CLOUD PHONE & GAME|CLOUD PHONE & GAME SERVICES|LAYANAN CLOUD PHONE & GAME",
+"Mua code Umo Cloud, acc game, nạp ví và đặt dịch vụ chỉ trong vài bước. Code hiện ngay sau khi mua.|Buy Umo Cloud codes, game accounts, top up your wallet and order services in a few steps. Your code appears instantly after purchase.|Beli kode Umo Cloud, akun game, isi saldo dan pesan layanan hanya dengan beberapa langkah. Kode langsung muncul setelah pembelian.",
+"CHÀO MỪNG QUÝ KHÁCH HÀNG ĐÃ ĐẾN SHOP MẠNH LUX. CẢM ƠN QUÝ KHÁCH VÌ ĐÃ TIN TƯỞNG CHÚNG TÔI!|WELCOME TO MANH LUX SHOP. THANK YOU FOR TRUSTING US!|SELAMAT DATANG DI MANH LUX SHOP. TERIMA KASIH ATAS KEPERCAYAAN ANDA!",
+"KÍNH CHÀO QUÝ KHÁCH ĐẾN VỚI|WELCOME TO|SELAMAT DATANG DI",
+"NHẬN CODE UMO CLOUD 1|GET UMO CLOUD CODE 1|DAPATKAN KODE UMO CLOUD 1","NHẬN CODE UMO CLOUD 2|GET UMO CLOUD CODE 2|DAPATKAN KODE UMO CLOUD 2",
+"ĐẶT ĐƠN NHANH|QUICK ORDER|PESAN CEPAT","BẢNG GIÁ DỊCH VỤ|SERVICE PRICES|DAFTAR HARGA LAYANAN",
+"NHÓM ZALO CỘNG ĐỒNG MANH LUX|MANH LUX ZALO COMMUNITY GROUP|GRUP KOMUNITAS ZALO MANH LUX","NHẮN ZALO SHOP|MESSAGE SHOP ON ZALO|CHAT SHOP DI ZALO",
+"DỊCH VỤ KHÁC|OTHER SERVICES|LAYANAN LAIN","ĐƠN MUA GẦN ĐÂY|RECENT PURCHASES|PEMBELIAN TERBARU","Đang tải...|Loading...|Memuat...","ĐANG TẢI...|LOADING...|MEMUAT...",
+"🏆 TOP NẠP|🏆 TOP TOP-UPS|🏆 TOP ISI SALDO","Tháng này|This month|Bulan ini","Tất cả|All|Semua","LIÊN HỆ NHANH|QUICK CONTACT|KONTAK CEPAT",
+"Đồng giá 10K|Flat price 10K|Harga flat 10K","Gói|Plan|Paket","Thời hạn|Duration|Masa aktif","Cày thuê|Boosting service|Jasa joki","Cày level|Level boosting|Joki level","Hạng mục|Item|Item","Giá|Price|Harga",
+"THẺ CÀO|PHONE CARDS|KARTU","Bảng phí theo nhà mạng|Fees by carrier|Biaya per operator",
+"TÀI KHOẢN & VÍ|ACCOUNT & WALLET|AKUN & DOMPET","Chào mừng trở lại|Welcome back|Selamat datang kembali","Mật khẩu|Password|Kata sandi","Nhập lại mật khẩu|Confirm password|Ulangi kata sandi",
+"Quên mật khẩu?|Forgot password?|Lupa kata sandi?","ĐĂNG NHẬP|LOG IN|MASUK","Đăng nhập bằng Google|Log in with Google|Masuk dengan Google","Đăng xuất|Log out|Keluar",
+"Số dư ví|Wallet balance|Saldo dompet","Mã nạp của bạn|Your top-up code|Kode isi saldo Anda","SAO CHÉP|COPY|SALIN","Đơn đã mua|Purchased orders|Pesanan dibeli","Code đã mua|Purchased codes|Kode dibeli",
+"Nạp tiền|Top up|Isi saldo","Lịch sử|History|Riwayat","Đổi mật khẩu|Change password|Ganti kata sandi","Đổi thẻ cào ra tiền ví (tự động)|Exchange cards for wallet balance (auto)|Tukar kartu jadi saldo (otomatis)",
+"GIAO DỊCH GẦN ĐÂY|RECENT TRANSACTIONS|TRANSAKSI TERBARU","Xem tất cả|View all|Lihat semua","ĐẶT ĐƠN|PLACE ORDER|PESAN","Dịch vụ|Service|Layanan",
+"Cày thuê Blox Fruits|Blox Fruits boosting|Joki Blox Fruits","Cày thuê Steal an Egg|Steal an Egg boosting|Joki Steal an Egg","Dịch vụ khác|Other service|Layanan lain",
+"Mua code Umo Cloud cần đăng nhập. Bạn nạp tiền vào ví một lần, sau đó mua code bất cứ lúc nào, code hiện ngay.|Buying Umo Cloud codes requires login. Top up your wallet once, then buy codes anytime and get them instantly.|Membeli kode Umo Cloud perlu login. Isi saldo sekali, lalu beli kode kapan saja dan kode langsung muncul.",
+"Đặt đơn cày thuê cần đăng nhập. Tiền trừ thẳng vào số dư ví, bạn theo dõi đơn ngay bên dưới.|Boosting orders require login. The cost is deducted from your wallet and you can track the order below.|Pesan joki perlu login. Biaya dipotong dari saldo dompet dan Anda bisa memantau pesanan di bawah.",
+"ĐĂNG NHẬP / ĐĂNG KÝ|LOG IN / SIGN UP|MASUK / DAFTAR","Số lượng|Quantity|Jumlah","Thành tiền|Total|Total","MUA BẰNG SỐ DƯ|BUY WITH BALANCE|BELI DENGAN SALDO","ĐẶT ĐƠN BẰNG SỐ DƯ|ORDER WITH BALANCE|PESAN DENGAN SALDO","ĐƠN CỦA TÔI|MY ORDERS|PESANAN SAYA",
+"Tên nhân vật / tên đăng nhập game|Character name / game username|Nama karakter / username game","Mật khẩu / thông tin đăng nhập (nếu cần)|Password / login info (if needed)|Kata sandi / info login (jika perlu)",
+"Ghi chú cho shop (có gì cần nói thì ghi vào đây)|Note for the shop (write anything you need to say)|Catatan untuk toko (tulis jika ada yang perlu disampaikan)",
+"Thanh toán|Payment|Pembayaran","Chuyển khoản|Bank transfer|Transfer bank","Thẻ cào|Phone card|Kartu","Loại thẻ|Card type|Jenis kartu","Mệnh giá|Denomination|Nominal","Mã thẻ|Card code|Kode kartu","Số seri|Serial number|Nomor seri",
+"GỬI ĐƠN|SUBMIT ORDER|KIRIM PESANAN","GỬI THẺ|SUBMIT CARD|KIRIM KARTU","THẺ ĐÃ GỬI|SUBMITTED CARDS|KARTU TERKIRIM",
+"Chọn đúng nhà mạng và mệnh giá. Không nhận mệnh giá lẻ hoặc thẻ đã dùng. Mã thẻ chỉ gửi cho shop, không hiện lại trên trang.|Choose the correct carrier and denomination. Odd denominations and used cards are not accepted. The card code is only sent to the shop and never shown again.|Pilih operator dan nominal yang benar. Nominal tidak resmi dan kartu bekas tidak diterima. Kode kartu hanya dikirim ke toko dan tidak ditampilkan lagi.",
+"Không nhập mật khẩu hay mã OTP vào form. Nếu cần thông tin đăng nhập, bên mình sẽ nhắn riêng để hướng dẫn.|Never enter passwords or OTP codes in the form. If login info is needed, we will message you privately.|Jangan masukkan kata sandi atau kode OTP di formulir. Jika perlu info login, kami akan menghubungi Anda secara pribadi.",
+"MUA ACC GAME|BUY GAME ACCOUNTS|BELI AKUN GAME","Khác|Other|Lainnya","ACC ĐÃ MUA CỦA TÔI|MY PURCHASED ACCOUNTS|AKUN YANG SAYA BELI","XEM THÊM|SEE MORE|LIHAT LAINNYA","Miễn phí|Free|Gratis","Có phí|Paid|Berbayar",
+"Bấm vào acc để xem đủ ảnh và thông tin. Mua bằng số dư ví, thông tin đăng nhập hiện ngay sau khi mua.|Tap an account to see all photos and details. Buy with wallet balance; login info appears right after purchase.|Klik akun untuk melihat semua foto dan info. Beli dengan saldo dompet; info login muncul setelah pembelian.",
+"HỖ TRỢ & LƯU Ý|SUPPORT & NOTES|BANTUAN & CATATAN",
+"Mua acc game như thế nào?|How do I buy a game account?|Bagaimana cara membeli akun game?","Shop nhận thanh toán thế nào?|How does the shop accept payment?|Bagaimana toko menerima pembayaran?",
+"Chỉ nhận chuyển khoản và thẻ cào. Thẻ cào chỉ nhận các mệnh giá chẵn theo bảng giá, không nhận mệnh giá lẻ.|Only bank transfer and phone cards are accepted. Cards must match the denominations in the price table.|Hanya menerima transfer bank dan kartu. Kartu harus sesuai nominal pada daftar harga.",
+"Code Umo Cloud giao như thế nào?|How are Umo Cloud codes delivered?|Bagaimana kode Umo Cloud dikirim?","Nạp ví có sai nội dung được không?|What if the transfer note is wrong?|Bagaimana jika berita transfer salah?",
+"Cày thuê game cần lưu ý gì?|What should I know about game boosting?|Apa yang perlu diperhatikan soal joki game?","Mua Robux có hoàn tiền không?|Are Robux purchases refundable?|Apakah pembelian Robux bisa refund?",
+"Không hỗ trợ hoàn tiền sau khi đã nạp, nên bạn kiểm tra kỹ thông tin trước khi giao dịch. Giá có thể thay đổi theo thời điểm.|No refunds after top-up, so please check the details carefully first. Prices may change over time.|Tidak ada refund setelah top up, jadi periksa info dengan teliti. Harga dapat berubah sewaktu-waktu.",
+"Cần hỗ trợ thì liên hệ ở đâu?|Where do I get support?|Ke mana saya menghubungi bantuan?",
+"Bạn nhắn qua Telegram, TikTok hoặc Messenger ở các nút phía trên. Khi nhắn, nhớ gửi kèm mã đơn để được xử lý nhanh hơn.|Message us via Telegram or Messenger using the buttons above. Include your order code for faster help.|Hubungi kami lewat Telegram atau Messenger pada tombol di atas. Sertakan kode pesanan agar lebih cepat.",
+"Bán code Umo Cloud, acc game, dịch vụ game và đổi thẻ cào.|Umo Cloud codes, game accounts, game services and card exchange.|Jual kode Umo Cloud, akun game, layanan game dan tukar kartu.",
+"HỖ TRỢ|SUPPORT|BANTUAN","Điều khoản sử dụng|Terms of use|Syarat penggunaan","DỊCH VỤ|SERVICES|LAYANAN","Mua code Umo|Buy Umo codes|Beli kode Umo","Đổi thẻ cào|Exchange cards|Tukar kartu","THÔNG TIN|INFO|INFO","Bảo mật|Privacy|Privasi",
+"Email hỗ trợ:|Support email:|Email bantuan:","Chủ shop: Kh Minh Duc Manh|Shop owner: Kh Minh Duc Manh|Pemilik toko: Kh Minh Duc Manh","Bản quyền © 2026 MANH LUX|© 2026 MANH LUX. All rights reserved.|© 2026 MANH LUX. Hak cipta dilindungi.",
+"Nhắn tin ngay|Chat now|Chat sekarang","Liên hệ chúng tôi|Contact us|Hubungi kami","LIÊN HỆ CHÚNG TÔI|CONTACT US|HUBUNGI KAMI","GỬI|SEND|KIRIM","ĐÓNG ✕|CLOSE ✕|TUTUP ✕","Đóng|Close|Tutup","Hủy|Cancel|Batal",
+"Email của bạn|Your email|Email Anda","Nhập tin nhắn...|Type a message...|Ketik pesan...","Hiện mật khẩu|Show password|Tampilkan kata sandi","Ẩn mật khẩu|Hide password|Sembunyikan kata sandi","Đổi giao diện sáng/tối|Toggle light/dark theme|Ganti tema terang/gelap",
+"Tạo tài khoản mới|Create a new account|Buat akun baru","TẠO TÀI KHOẢN|CREATE ACCOUNT|BUAT AKUN","Chưa có tài khoản?|Don't have an account?|Belum punya akun?","Đăng ký ngay →|Sign up now →|Daftar sekarang →","Đã có tài khoản?|Already have an account?|Sudah punya akun?",
+"Đăng ký bằng email để nạp ví và mua code tự động|Sign up with email to top up and buy codes automatically|Daftar dengan email untuk isi saldo dan beli kode otomatis","Đăng nhập để nạp ví và mua code tự động|Log in to top up and buy codes automatically|Login untuk isi saldo dan beli kode otomatis",
+"ĐANG XỬ LÝ...|PROCESSING...|MEMPROSES...","NẠP TIỀN VÀO VÍ|TOP UP WALLET|ISI SALDO DOMPET","LÀM MỚI MÃ QR|REFRESH QR CODE|PERBARUI KODE QR","Số tiền|Amount|Jumlah","SAO CHÉP CODE|COPY CODE|SALIN KODE","LỊCH SỬ VÍ|WALLET HISTORY|RIWAYAT DOMPET","ĐƠN ĐÃ MUA|PURCHASED ORDERS|PESANAN DIBELI",
+"✅ Mua thành công! Code của bạn:|✅ Purchase successful! Your code:|✅ Pembelian berhasil! Kode Anda:","Số dư không đủ|Insufficient balance|Saldo tidak cukup","Số dư không đủ.|Insufficient balance.|Saldo tidak cukup.","NẠP THÊM TIỀN|TOP UP MORE|ISI SALDO LAGI","ĐĂNG NHẬP ĐỂ MUA|LOG IN TO BUY|LOGIN UNTUK MEMBELI",
+"Sai email hoặc mật khẩu.|Wrong email or password.|Email atau kata sandi salah.","Email chưa đúng định dạng.|Invalid email format.|Format email tidak valid.","Mật khẩu tối thiểu 8 ký tự.|Password must be at least 8 characters.|Kata sandi minimal 8 karakter.","Hai mật khẩu chưa giống nhau.|The two passwords do not match.|Kedua kata sandi tidak sama.",
+"Bạn chưa có đơn nào.|You have no orders yet.|Anda belum punya pesanan.","Hoàn thành|Completed|Selesai","Chờ nhận|Pending|Menunggu","Đang làm|In progress|Sedang dikerjakan","Đang xử lý|Processing|Diproses","Thành công|Success|Berhasil","Thất bại|Failed|Gagal","vừa xong|just now|baru saja",
+"Bot tự động|Auto bot|Bot otomatis","Thông báo|Notice|Pemberitahuan","Chào bạn! Nhắn gì cho shop ở đây nhé, shop sẽ trả lời sớm nhất có thể.|Hi! Message the shop here and we will reply as soon as possible.|Halo! Kirim pesan ke toko di sini, kami akan membalas secepatnya."
+].concat(EXTRA);
+var D={};RAW.forEach(function(l){var p=l.split("|");if(p.length>=3)D[p[0].trim()]=[p[1],p[2]]});
+var PAT=[[/^MUA BẰNG SỐ DƯ · (.*)$/,"BUY WITH BALANCE · $1","BELI DENGAN SALDO · $1"],[/^(\d+) ngày$/,"$1 days","$1 hari"],[/^(\d+) đơn$/,"$1 orders","$1 pesanan"],[/^Số dư ví: (.*)$/,"Wallet balance: $1","Saldo dompet: $1"],[/^(\d+) phút trước$/,"$1 min ago","$1 menit lalu"],[/^(\d+) giờ trước$/,"$1 h ago","$1 jam lalu"],[/^(\d+) ngày trước$/,"$1 days ago","$1 hari lalu"]];
+var L="vi";try{L=localStorage.getItem("lang")||"vi"}catch(e){}
+if(L!=="en"&&L!=="id")L="vi";
+function tr(s){if(L==="vi")return s;var i=L==="en"?0:1,k=s.trim();if(!k)return s;var r=D[k];if(r)return s.replace(k,function(){return r[i]});
+for(var j=0;j<PAT.length;j++){var p=PAT[j];if(p[0].test(k)){var v=k.replace(p[0],p[i+1]);return s.replace(k,function(){return v})}}return s}
+function doText(n){if(n.__o===undefined||n.nodeValue!==n.__s)n.__o=n.nodeValue;var v=tr(n.__o);if(v!==n.nodeValue)n.nodeValue=v;n.__s=n.nodeValue}
+var AT=["placeholder","title","aria-label"];
+function doAttr(e){AT.forEach(function(a){if(!e.hasAttribute(a))return;e.__a=e.__a||{};var c=e.getAttribute(a),st=e.__a[a];if(!st||c!==st.s)st={o:c,s:c};var v=tr(st.o);if(v!==c)e.setAttribute(a,v);st.s=v;e.__a[a]=st})}
+function apply(root){if(!root)return;if(root.nodeType===3){if(/\S/.test(root.nodeValue))doText(root);return}if(root.nodeType!==1)return;
+var t=root.tagName;if(t==="SCRIPT"||t==="STYLE")return;
+var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.tagName;return(p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA"||!/\S/.test(n.nodeValue))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+var n;while((n=w.nextNode()))doText(n);
+doAttr(root);root.querySelectorAll("[placeholder],[title],[aria-label]").forEach(doAttr)}
+var ob=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")doText(m.target);else m.addedNodes.forEach(apply)})});
+var NAMES={vi:"Tiếng Việt",en:"English",id:"Bahasa Indonesia"},SHORT={vi:"Tiếng Việt",en:"English",id:"Indonesia"};
+var GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.5s-1.4 6.8-4.2 9.5c-2.8-2.7-4.2-5.9-4.2-9.5S9.2 5.2 12 2.5z"/></svg>';
+var CSS="#langb{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 9px;border-radius:99px;border:1px solid var(--line,#d5dbe8);background:var(--card,#fff);color:var(--text,#111);font:800 13.5px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}#langb svg{width:22px;height:22px}@media(min-width:900px){#langb{margin-left:6px;font-size:14.5px}}#langm{position:fixed;z-index:99999;min-width:220px;padding:8px;border-radius:16px;border:1px solid var(--line,#d5dbe8);background:var(--card,#fff);color:var(--text,#111);box-shadow:0 12px 32px rgba(0,0,0,.25);display:none}#langm.open{display:block}#langm small{display:block;padding:6px 10px 8px;color:var(--muted,#6b7385);font:700 12px system-ui,sans-serif}#langm button{display:flex;justify-content:space-between;width:100%;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:inherit;font:700 15px system-ui,sans-serif;cursor:pointer;text-align:left}#langm button:hover,#langm button.on{background:var(--soft,#f0f3fa)}#langm button.on{color:var(--cy,#b8860b)}";
+var btn,menu;
+function start(){
+var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+btn=document.createElement("button");btn.type="button";btn.id="langb";btn.title=btn.ariaLabel="Ngôn ngữ / Language / Bahasa";btn.innerHTML=GLOBE+"<span></span>";
+var hd=document.getElementById("top");if(hd)hd.appendChild(btn);else{btn.style.cssText+=";position:fixed;top:10px;right:10px;z-index:98";document.body.appendChild(btn)}
+menu=document.createElement("div");menu.id="langm";var h=document.createElement("small");h.textContent="Ngôn ngữ / Language / Bahasa";menu.appendChild(h);
+["vi","en","id"].forEach(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("data-l",k);b.onclick=function(e){e.stopPropagation();set(k)};menu.appendChild(b)});
+document.body.appendChild(menu);
+btn.onclick=function(e){e.stopPropagation();if(menu.classList.toggle("open")){var r=btn.getBoundingClientRect();menu.style.top=(r.bottom+8)+"px";menu.style.right=Math.max(8,innerWidth-r.right)+"px"}};
+document.addEventListener("click",function(){menu.classList.remove("open")});
+paint();apply(document.body);ob.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function paint(){document.documentElement.lang=L;btn.lastChild.textContent=SHORT[L];menu.querySelectorAll("button").forEach(function(b){var k=b.getAttribute("data-l"),on=k===L;b.classList.toggle("on",on);b.textContent=NAMES[k]+(on?" ✓":"")})}
+function set(l){L=l;try{localStorage.setItem("lang",l)}catch(e){}menu.classList.remove("open");paint();apply(document.body)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
 </body>
