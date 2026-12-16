@@ -309,6 +309,12 @@ body:has(#login:not(.hide)){background:radial-gradient(ellipse at 50% -10%,#1639
     <div class="row2"><button class="pri" id="rks">LƯU</button><span class="empty" id="rkm"></span></div>
   </div>
 
+  <div class="card" style="margin-bottom:14px"><h2>DỊCH VỤ MUA CODE UMO</h2>
+    <div style="margin-bottom:8px">Trạng thái: <span class="bd ok" id="cdst">...</span></div>
+    <div class="empty" style="margin-bottom:10px">Khi ĐÓNG: khách vẫn vào web bình thường, nhưng nút mua code bị khóa và hiện thông báo "tạm đóng" (tự dịch VI/EN/ID). Nạp ví, mua acc, tut, cày thuê... không bị ảnh hưởng.</div>
+    <div class="row2"><button class="pri" id="cdt">...</button><span class="empty" id="cdm"></span></div>
+  </div>
+
   <div class="card" style="margin-bottom:14px"><h2>DẢI CHỮ CHẠY TRÊN WEB</h2>
     <textarea id="mqx" rows="3" maxlength="600" placeholder="Nội dung chữ chạy (để trống = dùng câu mặc định)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;font:inherit"></textarea>
     <div class="row2"><button class="pri" id="mqs">LƯU</button><span class="empty" id="mqm"></span></div>
@@ -583,8 +589,17 @@ $("eye").onclick=function(){var h=!document.body.classList.contains("hide-pii");
 try{if(localStorage.getItem("hidepii")==="1"){document.body.classList.add("hide-pii");$("eye").textContent="🙈 Email"}}catch(e){}
 function loadNotice(){fetch(SB_URL+"/rest/v1/rpc/site_notice_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(n){if(!n)return;$("ntt").value=n.title||"";$("ntb").value=n.body||"";$("nte").checked=!!n.enabled}).catch(function(){})}
 $("nts").onclick=function(){rpc("admin_set_notice",{p_enabled:$("nte").checked,p_title:$("ntt").value,p_body:$("ntb").value}).then(function(){$("ntm").textContent="Đã lưu ✓"}).catch(function(x){$("ntm").textContent="Lỗi: "+x.message})};
-function loadMarquee(){fetch(SB_URL+"/rest/v1/rpc/marquee_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(t){if(typeof t==="string"&&document.activeElement!==$("mqx"))$("mqx").value=t}).catch(function(){})}
-$("mqs").onclick=function(){rpc("admin_set_marquee",{p_text:$("mqx").value}).then(function(){$("mqm").textContent="Đã lưu ✓"}).catch(function(x){$("mqm").textContent="Lỗi: "+x.message})};
+var CODE_TOKEN="[[CODE_OFF]]",CODE_OFF=false;
+function paintCode(){var s=$("cdst");s.textContent=CODE_OFF?"ĐÃ ĐÓNG":"ĐANG MỞ";s.className="bd "+(CODE_OFF?"bad":"ok");$("cdt").textContent=CODE_OFF?"MỞ LẠI DỊCH VỤ MUA CODE":"ĐÓNG DỊCH VỤ MUA CODE";$("cdt").className=CODE_OFF?"pri":""}
+function getMq(){return fetch(SB_URL+"/rest/v1/rpc/marquee_get",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(t){return typeof t==="string"?t:""})}
+function loadMarquee(){getMq().then(function(t){CODE_OFF=t.indexOf(CODE_TOKEN)>=0;paintCode();if(document.activeElement!==$("mqx"))$("mqx").value=t.split(CODE_TOKEN).join("").trim()}).catch(function(){})}
+$("mqs").onclick=function(){var t=$("mqx").value.trim();rpc("admin_set_marquee",{p_text:t+(CODE_OFF?(t?" ":"")+CODE_TOKEN:"")}).then(function(){$("mqm").textContent="Đã lưu ✓"}).catch(function(x){$("mqm").textContent="Lỗi: "+x.message})};
+$("cdt").onclick=function(){var go=!CODE_OFF;if(go&&!confirm("Đóng dịch vụ mua code? Khách sẽ không mua được code cho đến khi bạn mở lại."))return;
+ $("cdm").textContent="Đang lưu...";
+ getMq().then(function(t){var b=t.split(CODE_TOKEN).join("").trim(),nt=b+(go?(b?" ":"")+CODE_TOKEN:"");if(nt.length>600)throw new Error("Dải chữ chạy đang quá dài, hãy rút bớt rồi thử lại.");return rpc("admin_set_marquee",{p_text:nt})})
+ .then(function(){CODE_OFF=go;paintCode();$("cdm").textContent=go?"Đã ĐÓNG ✓":"Đã MỞ ✓";if(!go||true)loadMarquee()})
+ .catch(function(x){$("cdm").textContent="Lỗi: "+x.message})};
+
 $("icb").onclick=function(){
  var raw=$("icr").value.trim();if(!raw){$("icm").textContent="Dán code vào trước.";return}
  var b=this;b.disabled=true;$("icm").textContent="Đang nhập...";
