@@ -2475,7 +2475,9 @@ $("tmgr").onclick=tutManage;
    Tin nhắn lưu ở bảng chat_messages (chạy chat.sql một lần). Web hỏi tin mới mỗi 4 giây khi đang mở khung chat,
    và hỏi số tin chưa đọc mỗi 20 giây khi đóng. */
 var cF=$("chatfab"),cB=$("chatbox"),cM=$("chatmsgs"),cG=$("chatbdg"),cOut=$("chatout"),cFm=$("chatf"),cI=$("chati"),cE=$("chaterr");
-var cLast=0,cT=null,cOpen=false,cSend=false;
+var cLast=0,cT=null,cOpen=false,cSend=false,cPrev=null,cAC=null;
+function cRing(){try{cAC=cAC||new (window.AudioContext||window.webkitAudioContext)();cAC.resume();[[880,0],[1175,.18]].forEach(function(n){var o=cAC.createOscillator(),g=cAC.createGain(),t=cAC.currentTime+n[1];o.frequency.value=n[0];o.connect(g);g.connect(cAC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)})}catch(e){}
+ try{if(window.Notification&&Notification.permission==="granted"&&document.hidden)new Notification("Shop vừa trả lời bạn 💬",{body:"Mở web để xem tin nhắn.",tag:"ml-chat"})}catch(e){}}
 /* SỬA LINK ZALO Ở ĐÂY: dán link vào giữa hai dấu "" */
 var ZALO_CA_NHAN="https://zaloapp.com/qr/p/1t6todold6m2r";   /* dạng https://zalo.me/số_điện_thoại */
 var ZALO_NHOM="https://zalo.me/g/26h3qez2oblkavbskfbe";      /* dạng https://zalo.me/g/mã_nhóm */
@@ -2545,10 +2547,10 @@ function cPoll(reset){
 }
 function cUnread(){
  if(!SES||cOpen){if(!SES)cBadge(0);return}
- rpc("chat_unread",{},true).then(function(n){cBadge(Number(n)||0)}).catch(function(){});
+ rpc("chat_unread",{},true).then(function(n){n=Number(n)||0;if(cPrev!==null&&n>cPrev)cRing();cPrev=n;cBadge(n)}).catch(function(){});
 }
 function cOpenBox(){
- cOpen=true;cB.hidden=false;cShow();
+ cOpen=true;cB.hidden=false;cShow();try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
  if(!SES){var o=cOut.querySelector(".cauto");if(o)o.remove();cOut.insertBefore(cAuto(),cOut.firstChild)}cE.textContent="";clearInterval(cT);cT=null;
  if(!SES)return;
  cPoll(true).then(function(){setTimeout(function(){try{cI.focus()}catch(e){}},50)});

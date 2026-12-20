@@ -222,6 +222,7 @@ body:has(#login:not(.hide)){background:radial-gradient(ellipse at 50% -10%,#1639
   <div class="card" style="margin-bottom:14px"><h2>TIN NHẮN KHÁCH</h2>
     <div class="muted" id="chsm" style="margin-bottom:8px"></div>
     <div class="chw">
+      <div style="display:flex;gap:6px;margin-bottom:8px"><input id="cfq" placeholder="Nhắn chủ động: nhập email khách" autocomplete="off" style="flex:1;min-width:0"><button type="button" id="cfb">TÌM</button></div><div id="cfr" class="muted" style="margin-bottom:8px"></div>
       <div id="cht"><div class="empty" style="padding:10px">Đang tải...</div></div>
       <div class="chp">
         <div class="chhd" id="chhd"><span class="muted">Chọn một khách ở bên trái để xem và trả lời.</span></div>
@@ -378,11 +379,7 @@ function stat(o){
  if(o.status==="pending")return (Date.now()-new Date(o.created_at).getTime()>30*60000)?["Quá hạn","bad"]:["Chờ thanh toán","wn"];
  return [o.status,"wn"];
 }
-function beep(){
- if(mute)return;
- try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5)}catch(e){}
-}
+function beep(){if(mute)return;ding()}
 function render(d){
  var od=d.orders||{},ok=od.delivered||0,fail=(od.underpaid||0)+(od.waiting_stock||0)+(d.pending_stale||0);
  $("rev").textContent=money(d.rev_today);$("revs").textContent=d.orders_today+" đơn hôm nay · tổng "+money(d.rev_total);
@@ -564,7 +561,7 @@ function svSet(o,st){
 function loadSvc(){
  return rpc("admin_list_service_orders",{p_filter:$("sfl").value,p_limit:60}).then(function(d){
   $("ssm").textContent="Đơn đang mở: "+d.open+" (mới chưa nhận: "+d.new+") · Hoàn thành hôm nay: "+money(d.done_today);
-  if(svNew!==null&&d.new>svNew)beep();svNew=d.new;tbadge("don",d.new);
+  if(svNew!==null&&d.new>svNew){beep();notify("🛒 Có đơn cày thuê mới",d.new+" đơn đang chờ nhận")}svNew=d.new;tbadge("don",d.new);
   var tb=$("stb");tb.innerHTML="";
   d.items.forEach(function(o){
    var tr=el("tr"),dt=new Date(o.created_at),s=SVS[o.status]||[o.status,"wn"];
@@ -690,7 +687,7 @@ function chmsg(t){$("chmsg").textContent=t||""}
 function loadChat(){
  return rpc("admin_chat_threads",{}).then(function(l){
   var tot=0;l.forEach(function(x){tot+=Number(x.unread)||0});
-  if(CHTOT!==null&&tot>CHTOT)beep();CHTOT=tot;tbadge("chat",tot);
+  if(CHTOT!==null&&tot>CHTOT){beep();notify("💬 Khách nhắn tin","Có "+tot+" tin chưa đọc")}CHTOT=tot;tbadge("chat",tot);
   $("chsm").textContent=l.length+" cuộc trò chuyện · "+(tot?tot+" tin chưa đọc":"không có tin mới");
   var b=$("cht");b.innerHTML="";
   l.forEach(function(x){
@@ -736,6 +733,29 @@ $("chf").addEventListener("submit",function(e){
   .catch(function(x){chmsg("Lỗi: "+x.message)}).then(function(){b.disabled=false});
 });
 setInterval(function(){if(!document.hidden&&S&&CHU&&document.activeElement!==$("chi"))chPoll(false);else if(!document.hidden&&S&&CHU)chPoll(false)},4000);
+/* ===== thông báo: chuông + banner trình duyệt + nháy tiêu đề; nhắn chủ động ===== */
+var AC=null,TT0=document.title,TTF=null;
+function ding(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ [[880,0],[1175,.18],[880,.36]].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+n[1];o.type="sine";o.frequency.value=n[0];o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)})}catch(e){}}
+function notify(t,b){
+ if(document.hidden){clearInterval(TTF);var on=false;TTF=setInterval(function(){on=!on;document.title=on?"🔴 "+t:TT0},900)}
+ try{if(window.Notification&&Notification.permission==="granted"&&document.hidden){var n=new Notification(t,{body:b,tag:"ml-admin",renotify:true});n.onclick=function(){window.focus();n.close()}}}catch(e){}
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){clearInterval(TTF);document.title=TT0}});
+document.addEventListener("click",function f(){ding0();document.removeEventListener("click",f)});
+function ding0(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
+/* tab bị ẩn vẫn kiểm tra đơn/tin mỗi 30 giây (trình duyệt có thể giãn thời gian) */
+setInterval(function(){if(document.hidden&&S){loadSvc();loadChat()}},30000);
+/* nhắn chủ động: tìm khách theo email rồi mở khung chat */
+function cfFind(){
+ var q=$("cfq").value.trim(),r=$("cfr");if(q.length<3){r.textContent="Nhập ít nhất 3 ký tự.";return}
+ r.textContent="Đang tìm...";
+ rpc("admin_chat_find",{p_q:q}).then(function(l){
+  r.innerHTML="";if(!l.length){r.textContent="Không thấy khách nào.";return}
+  l.forEach(function(x){var b=el("button","",x.email);b.type="button";b.style.cssText="margin:0 6px 6px 0";b.onclick=function(){chOpen(x.user_id,x.email);r.textContent="Đang nhắn: "+x.email};r.appendChild(b)});
+ }).catch(function(x){r.textContent="Lỗi: "+(x.message||"")+" (đã chạy thong-bao.sql chưa?)"});
+}
+$("cfb").onclick=cfFind;$("cfq").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();cfFind()}});
 /* ===== tab + thu gọn mục ===== */
 function tbadge(k,n){var b=$("bg-"+k);if(!b)return;b.textContent=n;b.hidden=!n}
 function tab(k){
