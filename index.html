@@ -517,8 +517,8 @@ html,body{overflow-x:hidden}
 .tnav a.on{background:var(--cy);color:#0b0b0f;border-color:var(--line);box-shadow:0 6px 18px var(--shd)}
 .topcta{margin-left:auto;padding:10px 16px;background:var(--cy);color:#0b0b0f;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px var(--shd);font-weight:900;font-size:13px;letter-spacing:.03em;text-decoration:none;white-space:nowrap;transition:transform .12s,box-shadow .12s}
 .topcta:hover{transform:none;box-shadow:0 1px 3px var(--shd)}
-#thm,#mus{top:auto;left:auto;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
-#mus{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+#thm,#mus{top:auto;left:auto;right:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+#mus{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 
 /* hero */
 .hero{display:grid;gap:26px;text-align:left}
@@ -617,7 +617,7 @@ html.cc input:not([type=checkbox]):not([type=radio]),html.cc textarea{cursor:tex
 </style>
 <style>
 /* ===== CHAT khách <-> shop ===== */
-#chatfab{position:fixed;right:12px;bottom:calc(184px + env(safe-area-inset-bottom,0px));z-index:98;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--cy);color:#0b0b0f;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px var(--shd)}
+#chatfab{position:fixed;right:12px;bottom:calc(208px + env(safe-area-inset-bottom,0px));z-index:98;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--cy);color:#0b0b0f;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px var(--shd)}
 #chatfab:active{transform:none;box-shadow:none}
 #chatbdg{position:absolute;top:-9px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#d93a3a;color:#fff;border:1px solid var(--line);font:800 11px/17px "Be Vietnam Pro",sans-serif;font-style:normal;text-align:center}
 #chatbox{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:130;width:min(390px,calc(100% - 24px));height:min(540px,calc(100vh - 150px));display:flex;flex-direction:column;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 18px var(--shd);overflow:hidden}
@@ -828,8 +828,10 @@ a.abtn{display:block;text-align:center;text-decoration:none;box-sizing:border-bo
 .top2 .wel{margin:0}
 .top2 .wel a.wl{font-size:14.5px}
 .view#v-banggia{max-width:1100px}
-.nav{grid-template-columns:repeat(7,1fr)!important;max-width:560px}
-.nav a{font-size:10px;padding:6px 0}
+.nav{grid-template-columns:repeat(8,1fr)!important;max-width:560px;gap:2px!important;padding-left:4px!important;padding-right:4px!important}
+.nav a{font-size:9.5px;padding:6px 0;min-width:0}
+.nav a svg{width:21px;height:21px}
+.nav a span{white-space:nowrap;letter-spacing:0}
 .nav a span{text-align:center;line-height:1.15}
 .tpthx{text-align:left;margin:-4px 0 12px;font-size:13px;line-height:1.5;color:var(--muted);font-weight:600}
 .tpthx.tpnote{font-size:12.5px;color:var(--muted)}
@@ -1002,8 +1004,6 @@ details.col:not([open])>summary.sec{margin-bottom:0}
 .phd .pi{font-size:34px;line-height:1}.phd b{display:block;font-size:17px;letter-spacing:.4px}.phd small{display:block;color:var(--muted);margin-top:3px;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.chips span{font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--gold2);font-weight:700}</style>
   <div class="sec">MUA CODE</div>
-  <div class="phd"><span class="pi">🔑</span><div><b>Mua code Umo Cloud</b><small>Code hiện ngay sau khi mua, trừ thẳng vào số dư ví.</small></div></div>
-  <div class="chips"><span>Giao tự động</span><span>Mua bằng số dư ví</span></div>
   <form id="of" name="order" class="form">
     <label>Dịch vụ
       <select name="dich_vu" required><option>Umo Cloud (code)</option><option>Cày thuê Blox Fruits</option><option>Cày thuê Steal an Egg</option><option>Dịch vụ khác</option></select></label>
