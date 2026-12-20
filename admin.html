@@ -209,6 +209,21 @@ body:has(#login:not(.hide)) #fx{display:block}
 @keyframes rbw{to{filter:hue-rotate(360deg)}}
 #dash .card.st.pop{animation:popst .5s}
 @keyframes popst{40%{transform:scale(1.04)}}
+
+/* ===== GIẢM TẢI: bỏ hiệu ứng nặng gây lag ===== */
+#login::before,#login::after{animation:none!important;filter:none!important;opacity:.18!important;width:160px!important;height:160px!important}
+#login .bd-glow{animation:none!important;background:linear-gradient(135deg,#3d7be8,#8a5cf6,#22d3ee)!important;opacity:.6!important}
+#login button.pri::after{animation:none!important;display:none}
+#login .lg{animation:none!important}
+#fx .bub{filter:none!important;will-change:transform}
+#fx .st{animation:none!important;opacity:.5}
+.top h1{animation:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--pri2)!important}
+.hello::before{animation:none!important}
+.hello .em{animation:none!important}
+.hello,#dash .card.st{box-shadow:0 4px 12px rgba(40,90,180,.1)!important}
+.pet{animation:none!important;filter:none!important}
+body.rbw{animation:none!important;filter:hue-rotate(160deg)}
+#dash .card.st,.bar i{animation:none!important}
 </style></head><body>
 <div class="wrap">
 
@@ -940,12 +955,12 @@ var $=function(i){return document.getElementById(i)};
 function rnd(a,b){return a+Math.random()*(b-a)}
 /* ---- nền bay: emoji + sao lấp lánh (chỉ hiện ở màn đăng nhập) ---- */
 var fx=document.createElement("div");fx.id="fx";document.body.insertBefore(fx,document.body.firstChild);
-["💎","🔑","⚔️","🎮","🍉","💙","✨","🐉","🥚","🚀"].forEach(function(e,i){
+["💎","🔑","⚔️","🎮","💙","🚀"].forEach(function(e,i){
  var b=document.createElement("span");b.className="bub";b.textContent=e;
  b.style.left=rnd(3,94)+"%";b.style.fontSize=rnd(20,34)+"px";
  b.style.setProperty("--dx",rnd(-70,70)+"px");b.style.setProperty("--rt",rnd(-240,240)+"deg");
  b.style.animationDuration=rnd(11,20)+"s";b.style.animationDelay=(-rnd(0,18))+"s";fx.appendChild(b)});
-for(var i=0;i<40;i++){var s=document.createElement("i");s.className="st";s.style.left=rnd(0,100)+"%";s.style.top=rnd(0,100)+"%";s.style.animationDelay=rnd(0,3)+"s";s.style.animationDuration=rnd(2,5)+"s";fx.appendChild(s)}
+for(var i=0;i<10;i++){var s=document.createElement("i");s.className="st";s.style.left=rnd(0,100)+"%";s.style.top=rnd(0,100)+"%";s.style.animationDelay=rnd(0,3)+"s";s.style.animationDuration=rnd(2,5)+"s";fx.appendChild(s)}
 
 /* ---- toast + confetti ---- */
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);
@@ -1007,7 +1022,7 @@ function dv(){var d=$("dash");return d&&!d.classList.contains("hide")}
 var last=0,E=["✨","💙","⭐","💫"];
 function spark(x,y){var n=Date.now();if(n-last<55)return;last=n;var s=document.createElement("span");s.className="spk";s.textContent=E[Math.floor(Math.random()*E.length)];
  s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",rnd(-24,24)+"px");s.style.setProperty("--dy",rnd(14,42)+"px");document.body.appendChild(s);setTimeout(function(){s.remove()},950)}
-document.addEventListener("pointermove",function(e){if(lv())spark(e.clientX,e.clientY)});
+
 
 /* ---- đếm ngược Tết 2027 (mùng 1 = 06/02/2027) ---- */
 var l=$("login"),clk=$("clk");
