@@ -224,6 +224,16 @@ body:has(#login:not(.hide)) #fx{display:block}
 .pet{animation:none!important;filter:none!important}
 body.rbw{animation:none!important;filter:hue-rotate(160deg)}
 #dash .card.st,.bar i{animation:none!important}
+
+/* ===== LAG FIX 2 ===== */
+#fx{display:none!important}
+#login::before,#login::after{display:none!important}
+#login{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#login .bd-glow{display:none!important}
+#login .badges span{animation:none!important}
+.dot{animation:none!important}
+.pet{display:none!important}
+.hello::before{display:none!important}
 </style></head><body>
 <div class="wrap">
 
@@ -953,15 +963,6 @@ b.onclick=function(){var d=h.getAttribute("data-theme")==="dark"?"light":"dark";
 (function(){
 var $=function(i){return document.getElementById(i)};
 function rnd(a,b){return a+Math.random()*(b-a)}
-/* ---- nền bay: emoji + sao lấp lánh (chỉ hiện ở màn đăng nhập) ---- */
-var fx=document.createElement("div");fx.id="fx";document.body.insertBefore(fx,document.body.firstChild);
-["💎","🔑","⚔️","🎮","💙","🚀"].forEach(function(e,i){
- var b=document.createElement("span");b.className="bub";b.textContent=e;
- b.style.left=rnd(3,94)+"%";b.style.fontSize=rnd(20,34)+"px";
- b.style.setProperty("--dx",rnd(-70,70)+"px");b.style.setProperty("--rt",rnd(-240,240)+"deg");
- b.style.animationDuration=rnd(11,20)+"s";b.style.animationDelay=(-rnd(0,18))+"s";fx.appendChild(b)});
-for(var i=0;i<10;i++){var s=document.createElement("i");s.className="st";s.style.left=rnd(0,100)+"%";s.style.top=rnd(0,100)+"%";s.style.animationDelay=rnd(0,3)+"s";s.style.animationDuration=rnd(2,5)+"s";fx.appendChild(s)}
-
 /* ---- toast + confetti ---- */
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);
  requestAnimationFrame(function(){d.classList.add("on")});setTimeout(function(){d.classList.remove("on");setTimeout(function(){d.remove()},400)},2800)}
@@ -989,7 +990,7 @@ if(lg){
   var e=document.createElement("button");e.type="button";e.className="eyeb";e.textContent="👁";e.setAttribute("aria-label","Hiện mật khẩu");
   e.onclick=function(){var h=pw.type==="password";pw.type=h?"text":"password";e.textContent=h?"🙈":"👁"};w.appendChild(e)}
  var er=$("err"),lf=$("lf");
- if(er&&lf)new MutationObserver(function(){if(er.textContent.trim()){lf.classList.remove("shake");void lf.offsetWidth;lf.classList.add("shake")}}).observe(er,{childList:true,characterData:true,subtree:true});
+
 }
 
 /* ---- dashboard: banner chào + câu vui ---- */
@@ -1065,19 +1066,6 @@ setInterval(function(){pet.classList.toggle("hide",!dv());if(dv()&&!sy.classList
 setTimeout(function(){pet.classList.toggle("hide",!dv())},1500);
 pet.classList.toggle("hide",!dv());
 var tg=$("tabs");if(tg)tg.addEventListener("click",function(){pet.classList.toggle("hide",!dv())});
-
-/* ---- đếm số chạy khi dữ liệu cập nhật ---- */
-["rev","ot","us","wt","tp","sk"].forEach(function(id){
- var el=$(id);if(!el)return;var busy=false,prev="";
- new MutationObserver(function(){
-  if(busy)return;var tx=el.textContent;if(tx===prev)return;prev=tx;
-  var m=/^(\D*)([\d.,]+)(.*)$/.exec(tx);if(!m)return;
-  var to=parseInt(m[2].replace(/[^\d]/g,""),10);if(isNaN(to)||to<=0)return;
-  var pre=m[1],suf=m[3],sep=m[2].indexOf(".")>=0?".":(m[2].indexOf(",")>=0?",":""),t0=performance.now(),dur=900;
-  function fmt(n){var s=String(n);return sep?s.replace(/\B(?=(\d{3})+(?!\d))/g,sep):s}
-  (function f(t){var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);busy=true;el.textContent=pre+fmt(Math.round(to*k))+suf;busy=false;
-   if(k<1)requestAnimationFrame(f);else{busy=true;el.textContent=tx;busy=false;prev=tx}})(t0)
- }).observe(el,{childList:true,characterData:true,subtree:true})});
 
 /* ---- nhắc uống nước + đồng hồ trực ca ---- */
 var t0=Date.now(),h=document.querySelector(".hello .tx");
