@@ -755,13 +755,42 @@ $("clc").onclick=function(){var t=clList.join("\n");
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("clm").textContent="Đã sao chép "+clList.length+" code"}).catch(function(){
   var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");$("clm").textContent="Đã sao chép "+clList.length+" code"}catch(e){$("clm").textContent="Không sao chép được"}document.body.removeChild(x)})};
 var bcList=[];
-function bcKey(c){return c.found?c.status:"none"}
+function bcKey(c){return c.found?c.status:(c.mark?"used":"none")}
+/* lấy phần ghi chú/ký hiệu nằm sau code trên cùng dòng (không phân biệt hoa thường) */
+function bcEnrich(l,raw){
+ var lines=raw.split(/\r?\n/).map(function(s){return s.toLowerCase()}),orig=raw.split(/\r?\n/);
+ l.forEach(function(c){
+  var lc=String(c.code).toLowerCase();c.mark="";
+  for(var i=0;i<lines.length;i++){var p=lines[i].indexOf(lc);
+   if(p>=0){var t=orig[i].slice(p+lc.length).replace(/^[\s,;:|.\-–—]+/,"").trim();if(t){c.mark=t;break}}}
+ });
+ return l;
+}
+/* server báo "không có" thì tự tra lại không phân biệt hoa/thường (n/N) */
+function bcLookup(c){
+ var lc=String(c.code).toLowerCase(),vs=[lc];if(String(c.code).toUpperCase()!==lc)vs.push(String(c.code).toUpperCase());
+ function tryV(i){if(i>=vs.length)return Promise.resolve(null);
+  return rpc("admin_list_codes",{p_status:"",p_plan:"",p_search:vs[i],p_limit:50}).then(function(d){
+   var it=(d.items||[]).filter(function(x){return String(x.code).toLowerCase()===lc})[0];
+   return it||tryV(i+1)})}
+ return tryV(0);
+}
+function bcFix(l){
+ var miss=l.filter(function(c){return !c.found}),i=0;
+ function worker(){if(i>=miss.length)return Promise.resolve();var c=miss[i++];
+  return bcLookup(c).then(function(it){if(it){var mk=c.mark;Object.keys(it).forEach(function(k){c[k]=it[k]});c.found=true;c.mark=mk}}).catch(function(){}).then(worker)}
+ var ws=[];for(var k=0;k<4;k++)ws.push(worker());
+ return Promise.all(ws).then(function(){return l});
+}
 function bcDraw(){
  var f=$("bcf").value,tb=$("bctb");tb.innerHTML="";var shown=bcList.filter(function(c){return !f||bcKey(c)===f});
  shown.forEach(function(c){var tr=el("tr"),k=bcKey(c),dt=c.sold_at?new Date(c.sold_at):null;
   var cd=el("td","",c.code);cd.style.fontFamily="monospace";tr.appendChild(cd);
   var m={available:["Còn kho","ok"],sold:["Đã bán","bad"],used:["Đã dùng","wn"],none:["Không có trong kho","wn"]}[k]||[k,"wn"];
-  var td=el("td");td.appendChild(el("span","bd "+m[1],m[0]));if(c.by_admin)td.appendChild(el("span","bd wn","ADMIN MUA")).style.marginLeft="6px";tr.appendChild(td);
+  if(k==="used"&&!c.found)m=["Đã dùng (có ký hiệu)","wn"];
+  var td=el("td");td.appendChild(el("span","bd "+m[1],m[0]));
+  if(c.mark){var mk=el("span","muted"," "+(k==="available"?"⚠ có ký hiệu: ":"")+c.mark);mk.style.whiteSpace="normal";td.appendChild(mk)}
+  if(c.by_admin)td.appendChild(el("span","bd wn","ADMIN MUA")).style.marginLeft="6px";tr.appendChild(td);
   tr.appendChild(el("td","",c.plan?String(c.plan).toUpperCase():"–"));tr.appendChild(el("td","pii",c.email||"–"));tr.appendChild(el("td","",c.order_code||"–"));
   tr.appendChild(el("td","",dt?pad(dt.getHours())+":"+pad(dt.getMinutes())+" "+pad(dt.getDate())+"/"+pad(dt.getMonth()+1):"–"));tb.appendChild(tr)});
  if(!shown.length){var tr=el("tr"),td=el("td","empty",bcList.length?"Không có code nào ở mục này.":"Chưa kiểm tra.");td.colSpan=6;tr.appendChild(td);tb.appendChild(tr)}
@@ -770,7 +799,7 @@ function bcDraw(){
 $("bcb").onclick=function(){
  var raw=$("bcr").value;if(!raw.trim()){$("bcm").textContent="Dán code vào trước.";return}
  var b=this;b.disabled=true;$("bcm").textContent="Đang kiểm tra...";
- rpc("admin_check_codes",{p_raw:raw}).then(function(l){bcList=l;var n={available:0,sold:0,used:0,none:0};l.forEach(function(c){n[bcKey(c)]++});
+ rpc("admin_check_codes",{p_raw:raw}).then(function(l){return bcFix(bcEnrich(l,raw))}).then(function(l){bcList=l;var n={available:0,sold:0,used:0,none:0};l.forEach(function(c){n[bcKey(c)]++});
   $("bcm").textContent="Lấy được "+l.length+" code · còn kho "+n.available+" · đã bán "+n.sold+" · đã dùng "+n.used+" · không có trong kho "+n.none;bcDraw()})
  .catch(function(x){$("bcm").textContent="Lỗi: "+x.message+" (đã chạy admin-kiem-tra-code.sql chưa?)"}).then(function(){b.disabled=false});
 };
