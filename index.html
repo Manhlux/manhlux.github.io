@@ -1668,7 +1668,12 @@ function openTop(prefill){
   var ok=topAmt>=10000&&topAmt<=50000000;
   qr.style.display=ok?"":"none";warn.textContent=ok?"":topAmt?"Số tiền nạp từ 10.000đ đến 50.000.000đ.":"Chọn hoặc nhập số tiền để tạo mã QR.";
   amt.row.style.display=ok?"":"none";
-  if(ok){qr.src=qrUrl(topAmt,W.topup_code);amt.val.textContent=money(topAmt)}
+  if(ok){
+   qr.onerror=function(){
+    if(qr.src.indexOf("img.vietqr.io")<0)qr.src="https://img.vietqr.io/image/TPB-"+ACC+"-compact.png?amount="+topAmt+"&addInfo="+encodeURIComponent(W.topup_code)+"&accountName="+encodeURIComponent("KHONG MINH DUC MANH");
+    else{qr.style.display="none";warn.textContent="Không tải được mã QR, bạn chuyển khoản theo thông tin bên dưới nhé."}
+   };
+   qr.src=qrUrl(topAmt,W.topup_code);amt.val.textContent=money(topAmt)}
   if(ok)qrStart();else{clearInterval(qrT);qrBox.style.display="none";rb.style.display="none";qr.removeAttribute("src")}
  }
  var qrT=null,qrEnd=0,qrBox=mk("div","unt");qrBox.style.cssText="text-align:center;font-weight:700";
