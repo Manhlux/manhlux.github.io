@@ -2992,7 +2992,7 @@ function step(k,i){
 }
 document.getElementById("gdm").onclick=function(){box.hidden?menu():close()};
 var seen=false;try{seen=!!localStorage.getItem("gd_seen")}catch(e){}
-if(!seen)setTimeout(function(){if(box.hidden)say("Chào bạn 👋 Lần đầu đến shop hả? Cần mình chỉ cách dùng không?",[["Chỉ mình với",menu,1],["Thôi, mình biết rồi",close]])},3000);
+if(!seen)setTimeout(function(){if(box.hidden){say("Chào bạn 👋 Cần chỉ cách dùng thì bấm vào mình nha.",[]);setTimeout(function(){if(!box.querySelector("button"))close()},4000)}},3000);
 
 /* ---------- đánh giá của khách (dữ liệu thật trên Supabase, cần chạy danhgia.sql) ---------- */
 var U="https://vljtfvukylwsoxkwfpvo.supabase.co",K="sb_publishable_QcD_eymXtMtD_kXUbZH_dA_op5lDAv4";
@@ -3031,7 +3031,7 @@ sec.querySelector("#rvo").onclick=function(){
  form.hidden=!form.hidden};
 sec.querySelector("#rvs").onclick=function(){
  var b=this,t=form.querySelector("textarea").value.trim();msg.style.color="#d93a3a";
- if(t.length<10){msg.textContent="Bạn viết ít nhất 10 ký tự nhé.";return}
+ if(t.length<2){msg.textContent="Bạn viết vài chữ đã nhé.";return}
  b.disabled=true;msg.textContent="";
  rpc("add_review",{p_stars:stars,p_body:t},true).then(function(){form.hidden=true;form.querySelector("textarea").value="";msg.style.color="#1f9d57";msg.textContent="✅ Cảm ơn bạn đã đánh giá! Đã cộng 999đ vào ví.";load()})
  .catch(function(e){var m=e.message;msg.textContent=/NO_PURCHASE/.test(m)?"Bạn cần mua thêm một lần nữa mới viết tiếp được.":/JWT|LOGGED/i.test(m)?"Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.":"Chưa gửi được, bạn thử lại sau."})
@@ -3388,5 +3388,24 @@ setTimeout(show,800);setInterval(function(){if(box.hidden&&!document.hidden){n++
 #rvsec.few .rvc{width:min(320px,100%);margin:0}
 #rvsec .rvc.inv{border:2px dashed #8b5cf6;background:transparent;color:var(--text);font-weight:800;text-align:center;cursor:pointer;min-height:130px}
 </style>
+<style>
+@media(max-width:700px){#gdm{width:48px!important}#gdb{margin-bottom:8px!important}}
+#top #thm{position:static!important;flex:none;margin-left:2px;width:36px;height:36px;padding:0;border:0!important;background:none!important;box-shadow:none!important;font-size:0!important;color:var(--text)!important;display:grid;place-items:center}
+#top #mus{position:static!important;flex:none;margin-left:auto;width:36px;height:36px;padding:0;border:0!important;background:none!important;box-shadow:none!important;font-size:0!important;color:var(--text)!important;display:grid;place-items:center}
+#mus::before,#thm::before{content:"";width:21px;height:21px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E") center/contain no-repeat}
+#mus.on::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l11-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='17' cy='16' r='3'/%3E%3C/svg%3E")}
+#thm::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z'/%3E%3C/svg%3E")}
+html[data-theme=dark] #thm::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.500 17.5L5 19'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.500 17.5L5 19'/%3E%3C/svg%3E")}
+#top #langb{margin-left:2px;width:36px;height:36px;padding:0;justify-content:center;border:0;background:none;box-shadow:none}
+#top #langb span{display:none}
+#top #langb svg{width:21px;height:21px}
+</style>
+<script>
+window.addEventListener("load",function(){
+ var top=document.getElementById("top");if(!top)return;
+ var lang=document.getElementById("langb");
+ ["mus","thm"].forEach(function(id){var e=document.getElementById(id);if(e)top.insertBefore(e,lang)});
+});
+</script>
 </body>
 </html>
