@@ -410,6 +410,10 @@ body.rbw{animation:none!important;filter:hue-rotate(160deg)}
   <div class="card" style="margin-bottom:14px"><h2>ĐƠN MUA GẦN ĐÂY</h2>
     <div class="row2"><label><input type="checkbox" id="fha"> Ẩn đơn của ADMIN (mua test, mua dùng) ngoài trang chủ</label><span class="empty" id="fham"></span></div>
   </div>
+  <div class="card" style="margin-bottom:14px"><h2>ĐÁNH GIÁ CỦA KHÁCH</h2>
+    <div class="row2"><button id="rvr">TẢI LẠI</button><span class="empty" id="rvam"></span></div>
+    <div id="rval"></div>
+  </div>
   <div class="card" style="margin-bottom:14px"><h2>BẢNG XẾP HẠNG NẠP</h2>
     <div class="muted" style="margin-bottom:8px">Bật: tên bạn hiện ở CUỐI bảng xếp hạng nạp ngoài trang chủ kèm huy hiệu CHỦ SHOP. Bấm LƯU bằng tài khoản admin của bạn thì web mới biết tài khoản nào là chủ shop.</div>
     <div class="row2" style="margin-bottom:8px"><label><input type="checkbox" id="rkon"> Hiện chủ shop trên bảng xếp hạng</label></div>
@@ -581,7 +585,15 @@ $("fha").onchange=function(){var c=this;rpc("admin_set_feed_hide_admin",{p_hide:
 function rkMode(){var r=document.querySelector('input[name="rkmode"]:checked');return r?r.value:"real"}
 function loadRankOwner(){rpc("admin_get_rank_owner",{}).then(function(v){if(!v)return;$("rkon").checked=v.show!==false;Array.prototype.forEach.call(document.getElementsByName("rkmode"),function(r){r.checked=r.value===v.mode})}).catch(function(){})}
 $("rks").onclick=function(){rpc("admin_set_rank_owner",{p_show:$("rkon").checked,p_mode:rkMode()}).then(function(){$("rkm").textContent="Đã lưu ✓"}).catch(function(x){$("rkm").textContent="Lỗi: "+x.message})};
-function start(){view("dash");loadNotice();loadMarquee();loadRankOwner();loadFha();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();loadChat();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc();loadChat()}},POLL)}
+function loadReviews(){rpc("list_reviews",{}).then(function(l){
+ var box=$("rval");box.innerHTML="";$("rvam").textContent=l&&l.length?l.length+" đánh giá mới nhất":"Chưa có đánh giá.";
+ (l||[]).forEach(function(r){var d=el("div","");d.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.25)";
+  var t=el("div","",r.name+" · "+r.stars+"★ · "+r.item+" — "+r.body);t.style.cssText="flex:1;min-width:0;word-break:break-word";d.appendChild(t);
+  var b=el("button","","XÓA");b.type="button";b.onclick=function(){if(!confirm("Xóa đánh giá này?"))return;b.disabled=true;
+   rpc("admin_hide_review",{p_id:r.id}).then(loadReviews).catch(function(x){b.disabled=false;$("rvam").textContent="Lỗi: "+x.message})};
+  d.appendChild(b);box.appendChild(d)})}).catch(function(x){$("rvam").textContent="Lỗi: "+x.message})}
+$("rvr").onclick=loadReviews;
+function start(){view("dash");loadReviews();loadNotice();loadMarquee();loadRankOwner();loadFha();refresh();loadManual();loadTopups();loadRecent();loadCodes();loadCards();loadWallets();loadSvc();loadChat();clearInterval(timer);timer=setInterval(function(){if(!document.hidden){refresh();loadManual();if(document.activeElement!==$("tsr"))loadTopups();loadRecent();loadCards();loadWallets();loadSvc();loadChat()}},POLL)}
 $("lf").addEventListener("submit",function(e){
  e.preventDefault();$("err").textContent="";
  if(lockLeft()>0){$("err").textContent="Sai quá nhiều lần. Thử lại sau "+lockLeft()+" giây.";return}

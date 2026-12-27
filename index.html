@@ -3407,5 +3407,43 @@ window.addEventListener("load",function(){
  ["mus","thm"].forEach(function(id){var e=document.getElementById(id);if(e)top.insertBefore(e,lang)});
 });
 </script>
+<style>
+/* ===== Máy tính: menu trên 1 dòng ===== */
+@media(min-width:900px){
+ #top .tnav{margin:0 4px 0 auto;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+ #top .tnav a{white-space:nowrap;padding:8px 10px;font-size:14px}
+ #top .brand{flex:none;white-space:nowrap}
+ #top #mus{margin-left:0!important}
+}
+</style>
+<style>
+/* ===== Điện thoại: 4 nút chính + Thêm ===== */
+#navmore{display:none}
+@media(max-width:899px){
+ #nav{grid-template-columns:repeat(5,1fr)!important}
+ #nav a[data-v=banggia],#nav a[data-v=tut],#nav a[data-v=caythue],#nav a[data-v=hotro]{display:none}
+ #nav a[data-v=datdon]{order:2}#nav a[data-v=banacc]{order:3}#nav a[data-v=taikhoan]{order:4}#nav a[data-v=home]{order:1}
+ #navmore{order:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}
+ #navmore svg{width:22px;height:22px}
+ #navmore.on{color:var(--gold2)}
+ #nav.open{z-index:140!important;overflow:visible!important}
+ #nav.open a[data-v=banggia],#nav.open a[data-v=tut],#nav.open a[data-v=caythue],#nav.open a[data-v=hotro]{display:flex;position:absolute;right:8px;width:170px;height:48px;flex-direction:row;justify-content:flex-start;gap:10px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
+ #nav.open a[data-v=banggia]{bottom:calc(100% + 164px)}#nav.open a[data-v=tut]{bottom:calc(100% + 112px)}
+ #nav.open a[data-v=caythue]{bottom:calc(100% + 60px)}#nav.open a[data-v=hotro]{bottom:calc(100% + 8px)}
+}
+</style>
+<script>
+(function(){
+ var n=document.getElementById("nav");if(!n)return;
+ var b=document.createElement("button");b.type="button";b.id="navmore";b.setAttribute("aria-expanded","false");
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Thêm</span>';
+ n.appendChild(b);
+ function set(o){n.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}
+ function mark(){b.classList.toggle("on",/^#(banggia|tut|caythue|hotro)/.test(location.hash))}
+ b.onclick=function(e){e.stopPropagation();set(!n.classList.contains("open"))};
+ document.addEventListener("click",function(){set(false)});
+ window.addEventListener("hashchange",function(){set(false);mark()});mark();
+})();
+</script>
 </body>
 </html>
