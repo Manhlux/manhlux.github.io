@@ -1933,7 +1933,7 @@ function ago(t){var s=(Date.now()-new Date(t).getTime())/1000;if(!(s>=0))s=0;if(
 function askReview(item){
  window.__bought=item;var old=document.getElementById("askrv");if(old)old.remove();
  var d=mk("div","");d.id="askrv";d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:2000;width:min(340px,calc(100% - 24px));padding:14px;border-radius:16px;background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:center";
- d.appendChild(mk("div","","🎉 Mua thành công "+item+"! Lưu code xong, bạn đánh giá shop giúp mình nha."));
+ d.appendChild(mk("div","","🎉 Mua thành công "+item+"! Lưu code xong, bạn đánh giá shop nha, nhận 999đ vào ví."));
  [["⭐ Đánh giá",1],["Để sau",0]].forEach(function(x){var b=mk("button","abtn"+(x[1]?" pri":""),x[0]);b.type="button";b.onclick=function(){d.remove();if(!x[1])return;
   Array.prototype.forEach.call(document.querySelectorAll(".ov"),function(o){if(o.offsetParent!==null||getComputedStyle(o).display!=="none"){var c=document.querySelector(".x");if(c&&getComputedStyle(c).display!=="none")c.click()}});
   location.hash="home";setTimeout(function(){var f=document.getElementById("rvf"),o=document.getElementById("rvo");if(f&&f.hidden&&o)o.click();if(f)f.scrollIntoView({behavior:"smooth",block:"center"})},400)};d.appendChild(b)});
@@ -2050,7 +2050,7 @@ $("dcopy").onclick=function(){var t=$("dcode").textContent;if(t&&t!=="—")cp(t,
 $("dall").onclick=function(){$("bhis").click()};
 
 /* ---------------- quản trị (chỉ hiện với admin, quyền kiểm tra ở database) ---------------- */
-function rs(l){return l.reason==="topup"?"Nạp tiền":l.reason==="admin_adjust"?"Admin chỉnh số dư":l.reason==="admin_self"?"Admin tự chỉnh sửa":l.reason==="purchase_acc"?"Thuê acc":l.reason==="card_exchange"?"Đổi thẻ cào":l.reason==="service_order"?"Đặt đơn cày thuê":l.reason==="service_refund"?"Hoàn tiền đơn":(Number(l.delta)<0?"Mua code":"Cộng tiền")}
+function rs(l){return l.reason==="topup"?"Nạp tiền":l.reason==="admin_adjust"?"Admin chỉnh số dư":l.reason==="admin_self"?"Admin tự chỉnh sửa":l.reason==="purchase_acc"?"Thuê acc":l.reason==="card_exchange"?"Đổi thẻ cào":l.reason==="service_order"?"Đặt đơn cày thuê":l.reason==="service_refund"?"Hoàn tiền đơn":l.reason==="review_reward"?"Thưởng đánh giá":(Number(l.delta)<0?"Mua code":"Cộng tiền")}
 ["btop","bhis","bpf","bpw"].forEach(function(id){$(id).addEventListener("click",function(){$("aadm").style.display="none";$("acard").style.display="none"})});
 $("badm").addEventListener("click",function(){$("acard").style.display="none"});
 $("badm").onclick=function(){
@@ -3004,7 +3004,7 @@ function rpc(n,a,auth){
   return r.text().then(function(t){var j=t?JSON.parse(t):null;if(!r.ok)throw new Error((j&&j.message)||r.status);return j})})}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var sec=el("div");sec.id="rvsec";sec.hidden=true;
-sec.innerHTML='<h2>Khách đánh giá</h2><div id="rvsum"></div><p>Chỉ khách đã mua mới viết được.</p><div class="rvw"><div class="rvt"></div></div><button type="button" class="abtn" id="rvo">✍️ Viết đánh giá</button><div id="rvf" hidden><div class="st"></div><textarea rows="2" maxlength="200" placeholder="Shop làm thế nào, bạn nói thử..."></textarea><button type="button" class="abtn pri" id="rvs">GỬI ĐÁNH GIÁ</button></div><div id="rvm"></div>';
+sec.innerHTML='<h2>Khách đánh giá</h2><div id="rvsum"></div><p>Chỉ khách đã mua mới viết được. Viết đánh giá nhận 999đ vào ví.</p><div class="rvw"><div class="rvt"></div></div><button type="button" class="abtn" id="rvo">✍️ Viết đánh giá</button><div id="rvf" hidden><div class="st"></div><textarea rows="2" maxlength="200" placeholder="Shop làm thế nào, bạn nói thử..."></textarea><button type="button" class="abtn pri" id="rvs">GỬI ĐÁNH GIÁ</button></div><div id="rvm"></div>';
 var fs=document.getElementById("feed-sec"),at=fs&&(fs.closest(".fb")||fs);if(at)at.parentNode.insertBefore(sec,at);else document.getElementById("v-home").appendChild(sec);
 var track=sec.querySelector(".rvt"),form=sec.querySelector("#rvf"),msg=sec.querySelector("#rvm"),stars=5,admin=false;
 for(var i=1;i<=5;i++)(function(n){var b=el("button","on","★");b.type="button";b.onclick=function(){stars=n;[].forEach.call(b.parentNode.children,function(x,j){x.classList.toggle("on",j<n)})};sec.querySelector(".st").appendChild(b)})(i);
@@ -3031,9 +3031,9 @@ sec.querySelector("#rvo").onclick=function(){
  form.hidden=!form.hidden};
 sec.querySelector("#rvs").onclick=function(){
  var b=this,t=form.querySelector("textarea").value.trim();msg.style.color="#d93a3a";
- if(t.length<2){msg.textContent="Bạn viết vài chữ đã nhé.";return}
+ if(t.length<10){msg.textContent="Bạn viết ít nhất 10 ký tự nhé.";return}
  b.disabled=true;msg.textContent="";
- rpc("add_review",{p_stars:stars,p_body:t},true).then(function(){form.hidden=true;form.querySelector("textarea").value="";msg.style.color="#1f9d57";msg.textContent="✅ Cảm ơn bạn đã đánh giá!";load()})
+ rpc("add_review",{p_stars:stars,p_body:t},true).then(function(){form.hidden=true;form.querySelector("textarea").value="";msg.style.color="#1f9d57";msg.textContent="✅ Cảm ơn bạn đã đánh giá! Đã cộng 999đ vào ví.";load()})
  .catch(function(e){var m=e.message;msg.textContent=/NO_PURCHASE/.test(m)?"Bạn cần mua thêm một lần nữa mới viết tiếp được.":/JWT|LOGGED/i.test(m)?"Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.":"Chưa gửi được, bạn thử lại sau."})
  .then(function(){b.disabled=false})};
 if(ses())rpc("is_admin",{},true).then(function(v){admin=v===true;if(admin)load()}).catch(function(){});
